@@ -1,0 +1,29 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Original datasheets (kept locally, not versioned)
+datasheets/*.pdf
+
+# Build / temp / IDE
+*.log
+*.tmp
+~$*.xlsx
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
