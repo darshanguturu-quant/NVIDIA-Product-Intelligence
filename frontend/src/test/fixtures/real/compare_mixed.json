@@ -1,0 +1,2182 @@
+{
+ "products": [
+  {
+   "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+   "name": "Jetson Xavier NX 16GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Xavier NX",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0323",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "16 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "16 GB",
+      "spec_id": "S0323"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0322",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "10–20 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "10–20 W",
+      "spec_id": "S0322"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0333",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "260-pin SO-DIMM (69.6x45mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "260-pin SO-DIMM (69.6x45mm)",
+      "spec_id": "S0333"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "21 TOPS",
+     "number": 21.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": null,
+      "mode": null,
+      "source": "summary",
+      "text": "21 INT8 TOPS"
+     },
+     "spec": {
+      "spec_id": "S0334",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "21 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "21 TOPS",
+       "spec_id": "S0334"
+      },
+      "flag_ids": [
+       "F031"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.845 TFLOPS",
+     "number": 0.845,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0335",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.845 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.845 TFLOPS",
+       "spec_id": "S0335"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+   "name": "reComputer Industrial J2012",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "Seeed Studio",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Xavier NX",
+   "product_line": "Seeed reComputer Industrial",
+   "lifecycle": "EOL",
+   "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 3,
+   "key_specs": [
+    {
+     "spec_id": "S0416",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "16 GB",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "16 GB",
+      "spec_id": "S0416"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0420",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-20 °C",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-20 °C",
+      "spec_id": "S0420"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0419",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "60 °C",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "60 °C",
+      "spec_id": "S0419"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "21 TOPS",
+     "number": 21.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0435",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "21 TOPS",
+      "source": {
+       "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "21 TOPS",
+       "spec_id": "S0435"
+      },
+      "flag_ids": [
+       "F035"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.845 TFLOPS",
+     "number": 0.845,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0436",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.845 TFLOPS",
+      "source": {
+       "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.845 TFLOPS",
+       "spec_id": "S0436"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "spec_type": "Power",
+   "attribute": "Power Envelope",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "10–20 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "10–20 W",
+      "spec_id": "S0322"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Memory",
+   "attribute": "Memory",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "16 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "16 GB",
+      "spec_id": "S0323"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "16 GB",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "16 GB",
+      "spec_id": "S0416"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": false,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Memory",
+   "attribute": "Memory Type",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "LPDDR4x",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory Type",
+      "value": "LPDDR4x",
+      "spec_id": "S0324"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Memory",
+   "attribute": "Memory Bandwidth (GB/s)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "59.7",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory Bandwidth (GB/s)",
+      "value": "59.7",
+      "spec_id": "S0325"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "CPU Cores",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "6",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "CPU Cores",
+      "value": "6",
+      "spec_id": "S0326"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "Tensor Cores",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "48",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Tensor Cores",
+      "value": "48",
+      "spec_id": "S0327"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "NVDLA Engines",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "2",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "NVDLA Engines",
+      "value": "2",
+      "spec_id": "S0328"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "GPU CUDA Cores",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "384",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "GPU CUDA Cores",
+      "value": "384",
+      "spec_id": "S0329"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "GPU Architecture",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "Volta",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "GPU Architecture",
+      "value": "Volta",
+      "spec_id": "S0330"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Thermal",
+   "attribute": "Module Max Junction Temperature",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "90 °C",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Module Max Junction Temperature",
+      "value": "90 °C",
+      "spec_id": "S0331"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Identity",
+   "attribute": "Device Type",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "System-on-Module",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Device Type",
+      "value": "System-on-Module",
+      "spec_id": "S0332"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Mechanical",
+   "attribute": "Form Factor",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "260-pin SO-DIMM (69.6x45mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "260-pin SO-DIMM (69.6x45mm)",
+      "spec_id": "S0333"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Performance",
+   "attribute": "Max AI Performance (TOPS)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "21 TOPS",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "21 TOPS",
+      "spec_id": "S0334"
+     },
+     "flag_ids": [
+      "F031"
+     ]
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "21 TOPS",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "21 TOPS",
+      "spec_id": "S0435"
+     },
+     "flag_ids": [
+      "F035"
+     ]
+    }
+   ],
+   "differs": false,
+   "directly_comparable": false,
+   "comparability_note": "Precision/sparsity basis differs or is not stated: NVIDIA_Jetson_Xavier_NX_16GB: 21 INT8 TOPS; Seeed_Studio_reComputer_Industrial_J2012: not stated",
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Performance",
+   "attribute": "Max FP32 TFLOPS",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "0.845 TFLOPS",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.845 TFLOPS",
+      "spec_id": "S0335"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "0.845 TFLOPS",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.845 TFLOPS",
+      "spec_id": "S0436"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": false,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compatibility",
+   "attribute": "Compute Platforms",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "NVIDIA Jetson",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Compute Platforms",
+      "value": "NVIDIA Jetson",
+      "spec_id": "S0336"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "NVIDIA Jetson",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Compute Platforms",
+      "value": "NVIDIA Jetson",
+      "spec_id": "S0440"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": false,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compatibility",
+   "attribute": "Compute Module Families",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": true,
+     "value": "Jetson Xavier NX",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Compute Module Families",
+      "value": "Jetson Xavier NX",
+      "spec_id": "S0337"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Jetson Xavier NX",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Compute Module Families",
+      "value": "Jetson Xavier NX",
+      "spec_id": "S0441"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": false,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "PoE",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Yes",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "PoE",
+      "value": "Yes",
+      "spec_id": "S0392"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "HDMI",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Yes",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "HDMI",
+      "value": "Yes",
+      "spec_id": "S0393"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "mPCIe",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Yes",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "mPCIe",
+      "value": "Yes",
+      "spec_id": "S0394"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "CAN Bus",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Yes",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "CAN Bus",
+      "value": "Yes",
+      "spec_id": "S0395"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "M.2 Slot",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Yes",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "M.2 Slot",
+      "value": "Yes",
+      "spec_id": "S0396"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "M.2 Slots (Key / Size)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "B-key, M-key",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "M.2 Slots (Key / Size)",
+      "value": "B-key, M-key",
+      "spec_id": "S0397"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "SIM Slot",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Yes",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "SIM Slot",
+      "value": "Yes",
+      "spec_id": "S0398"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "USB Ports",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "5",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "USB Ports",
+      "value": "5",
+      "spec_id": "S0399"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "Digital IO",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Yes",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Digital IO",
+      "value": "Yes",
+      "spec_id": "S0400"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "Serial COM",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Yes",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Serial COM",
+      "value": "Yes",
+      "spec_id": "S0401"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "MIPI Camera Inputs",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "2",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "MIPI Camera Inputs",
+      "value": "2",
+      "spec_id": "S0402"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "PCIe Max Generation",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "4",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "PCIe Max Generation",
+      "value": "4",
+      "spec_id": "S0403"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "M.2 Slot Count",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "2",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "M.2 Slot Count",
+      "value": "2",
+      "spec_id": "S0404"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "CAN Port Count",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "1",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "CAN Port Count",
+      "value": "1",
+      "spec_id": "S0405"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "Ethernet Ports",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "2",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Ethernet Ports",
+      "value": "2",
+      "spec_id": "S0406"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "PoE Port Count",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "1",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "PoE Port Count",
+      "value": "1",
+      "spec_id": "S0407"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "Mini-PCIe Slot Count",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "1",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Mini-PCIe Slot Count",
+      "value": "1",
+      "spec_id": "S0408"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "Digital I/O Channels (Total)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "8",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Digital I/O Channels (Total)",
+      "value": "8",
+      "spec_id": "S0409"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "Serial Port Count",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "1",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Serial Port Count",
+      "value": "1",
+      "spec_id": "S0410"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "Max Ethernet Speed",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "1GbE",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Ethernet Speed",
+      "value": "1GbE",
+      "spec_id": "S0411"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "Digital Input Channels",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "4",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Digital Input Channels",
+      "value": "4",
+      "spec_id": "S0412"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "I/O",
+   "attribute": "Digital Output Channels",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "4",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Digital Output Channels",
+      "value": "4",
+      "spec_id": "S0413"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Power",
+   "attribute": "PoE Standard",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "802.3af",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "PoE Standard",
+      "value": "802.3af",
+      "spec_id": "S0414"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Power",
+   "attribute": "Power Input",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "12–24 V",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Input",
+      "value": "12–24 V",
+      "spec_id": "S0415"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Storage",
+   "attribute": "Onboard Storage",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "128 GB",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Onboard Storage",
+      "value": "128 GB",
+      "spec_id": "S0417"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Thermal",
+   "attribute": "Cooling",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Fanless",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Cooling",
+      "value": "Fanless",
+      "spec_id": "S0418"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Thermal",
+   "attribute": "Max Operating Temp (device)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "60 °C",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "60 °C",
+      "spec_id": "S0419"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Thermal",
+   "attribute": "Min Operating Temp (device)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "-20 °C",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-20 °C",
+      "spec_id": "S0420"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Thermal",
+   "attribute": "Operating Temp Condition",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Requires airflow",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Operating Temp Condition",
+      "value": "Requires airflow",
+      "spec_id": "S0421"
+     },
+     "flag_ids": [
+      "F036"
+     ]
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Identity",
+   "attribute": "Manufacturer",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Seeed Studio",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Manufacturer",
+      "value": "Seeed Studio",
+      "spec_id": "S0422"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Identity",
+   "attribute": "Product Line",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Seeed reComputer Industrial",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Product Line",
+      "value": "Seeed reComputer Industrial",
+      "spec_id": "S0423"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Identity",
+   "attribute": "Lifecycle Status",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "EOL",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Lifecycle Status",
+      "value": "EOL",
+      "spec_id": "S0424"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Software",
+   "attribute": "SDK Support",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "JetPack 5.1.3",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "SDK Support",
+      "value": "JetPack 5.1.3",
+      "spec_id": "S0425"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Ecosystem",
+   "attribute": "Marketplace Listings",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "NVIDIA Jetson Marketplace",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Marketplace Listings",
+      "value": "NVIDIA Jetson Marketplace",
+      "spec_id": "S0426"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Ecosystem",
+   "attribute": "Partner Programs",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "NVIDIA Jetson Partner Network",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Partner Programs",
+      "value": "NVIDIA Jetson Partner Network",
+      "spec_id": "S0427"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compliance",
+   "attribute": "Certifications",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "CE, FCC, KC, REACH, RoHS, UKCA",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Certifications",
+      "value": "CE, FCC, KC, REACH, RoHS, UKCA",
+      "spec_id": "S0428"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Mechanical",
+   "attribute": "Weight",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "1,570 g",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Weight",
+      "value": "1,570 g",
+      "spec_id": "S0429"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Mechanical",
+   "attribute": "IP Rating",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "IP40",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "IP Rating",
+      "value": "IP40",
+      "spec_id": "S0430"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Mechanical",
+   "attribute": "Shock Rating",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "50G peak acceleration (11 msec)",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Shock Rating",
+      "value": "50G peak acceleration (11 msec)",
+      "spec_id": "S0431"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Mechanical",
+   "attribute": "Dimensions",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "155 × 159 × 57 mm",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Dimensions",
+      "value": "155 × 159 × 57 mm",
+      "spec_id": "S0432"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Mechanical",
+   "attribute": "Mounting Type",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Desktop, DIN rail, Wall mount, VESA",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Mounting Type",
+      "value": "Desktop, DIN rail, Wall mount, VESA",
+      "spec_id": "S0433"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Mechanical",
+   "attribute": "Vibration Rating",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "3 Grms @ 5 ~ 500 Hz, random, 1 hr/axis",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Vibration Rating",
+      "value": "3 Grms @ 5 ~ 500 Hz, random, 1 hr/axis",
+      "spec_id": "S0434"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Connectivity",
+   "attribute": "WiFi/Bluetooth",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Yes",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "WiFi/Bluetooth",
+      "value": "Yes",
+      "spec_id": "S0437"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Connectivity",
+   "attribute": "Cellular",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "5G",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Cellular",
+      "value": "5G",
+      "spec_id": "S0438"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compatibility",
+   "attribute": "Compute Modules",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "Jetson Xavier NX 16GB",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Compute Modules",
+      "value": "Jetson Xavier NX 16GB",
+      "spec_id": "S0439"
+     },
+     "flag_ids": [
+      "F037"
+     ]
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Environmental",
+   "attribute": "Humidity Rating",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+     "present": true,
+     "value": "95% @ 40 °C (non-condensing)",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 2,
+      "attribute": "Humidity Rating",
+      "value": "95% @ 40 °C (non-condensing)",
+      "spec_id": "S0442"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  }
+ ],
+ "warnings": [
+  "Products belong to different categories (Jetson Xavier NX 16GB: NVIDIA module, reComputer Industrial J2012: complete third-party system). Module, kit and complete-system figures describe different things and are not directly equivalent.",
+  "3 conflict/ambiguity flag(s) apply to the compared values; see `flags`."
+ ],
+ "flags": [
+  {
+   "flag_id": "F031",
+   "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+   "severity": "AMBIGUOUS",
+   "kind": "PERF_FORMAT_ONLY_IN_SUMMARY",
+   "attribute": "Max AI Performance (TOPS)",
+   "message": "Table lists 'Max AI Performance (TOPS)' = 21 TOPS without a precision/sparsity basis; the summary qualifies it as '21 INT8 TOPS'. Use the summary wording for precision/sparsity.",
+   "source_pdf": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+   "page": 1
+  },
+  {
+   "flag_id": "F035",
+   "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+   "severity": "AMBIGUOUS",
+   "kind": "PERF_BASIS_UNSTATED",
+   "attribute": "Max AI Performance (TOPS)",
+   "message": "'Max AI Performance (TOPS)' = 21 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+   "source_pdf": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+   "page": 2
+  },
+  {
+   "flag_id": "F036",
+   "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+   "severity": "AMBIGUOUS",
+   "kind": "TEMP_RANGE_CONDITIONAL",
+   "attribute": "Operating Temp Condition",
+   "message": "Operating temperature range is conditional: Requires airflow",
+   "source_pdf": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+   "page": 1
+  }
+ ]
+}

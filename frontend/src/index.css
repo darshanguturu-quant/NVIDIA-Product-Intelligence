@@ -1,0 +1,22 @@
+@import "@fontsource-variable/inter";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-ink-50 text-ink-800 antialiased; font-feature-settings: "cv11", "ss01"; }
+  body { @apply min-h-screen font-sans; }
+  h1, h2, h3 { @apply tracking-tight text-ink-900; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-nv; outline-style: solid; }
+  ::selection { background: #76B90055; }
+}
+@layer components {
+  .card { @apply rounded-xl border border-ink-200 bg-white shadow-card; }
+  .input { @apply w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-nv focus:outline-none focus:ring-2 focus:ring-nv/30 disabled:bg-ink-100; }
+  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-ink-500; }
+  .flash { animation: flash 1.4s ease-out; }
+}
+@keyframes flash { 0% { background: #76B90055; } 100% { background: transparent; } }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton { background: linear-gradient(90deg, #eef0f1 25%, #f8f9f9 37%, #eef0f1 63%); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; }
+@media (prefers-reduced-motion: reduce) { .skeleton, .flash { animation: none; } * { scroll-behavior: auto !important; } }

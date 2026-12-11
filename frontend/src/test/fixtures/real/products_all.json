@@ -1,0 +1,2581 @@
+{
+ "total": 20,
+ "limit": 100,
+ "offset": 0,
+ "items": [
+  {
+   "product_id": "Aetina_AIB_MN33_S1",
+   "name": "AIB-MN33-S1",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "Aetina",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Orin NX",
+   "product_line": "Mini Series",
+   "lifecycle": "Active",
+   "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 5,
+   "key_specs": [
+    {
+     "spec_id": "S0058",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "8 GB",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "8 GB",
+      "spec_id": "S0058"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0057",
+     "spec_type": "Power",
+     "attribute": "Max Power Consumption",
+     "value": "78 W",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Power Consumption",
+      "value": "78 W",
+      "spec_id": "S0057"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0061",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "spec_id": "S0061"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0060",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "80 °C",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "80 °C",
+      "spec_id": "S0060"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "70 TOPS",
+     "number": 70.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0073",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "70 TOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "70 TOPS",
+       "spec_id": "S0073"
+      },
+      "flag_ids": [
+       "F002"
+      ]
+     }
+    },
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance, Super mode (TOPS)",
+     "value": "117 TOPS",
+     "number": 117.0,
+     "unit": "TOPS",
+     "mode": "super",
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": "super",
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0075",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance, Super mode (TOPS)",
+      "value": "117 TOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance, Super mode (TOPS)",
+       "value": "117 TOPS",
+       "spec_id": "S0075"
+      },
+      "flag_ids": [
+       "F003"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "1.56 TFLOPS",
+     "number": 1.56,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0074",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "1.56 TFLOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "1.56 TFLOPS",
+       "spec_id": "S0074"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS, Super mode",
+     "value": "2.4 TFLOPS",
+     "number": 2.4,
+     "unit": "TFLOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": "super",
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS, Super mode"
+     },
+     "spec": {
+      "spec_id": "S0076",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS, Super mode",
+      "value": "2.4 TFLOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS, Super mode",
+       "value": "2.4 TFLOPS",
+       "spec_id": "S0076"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "AI_Blox_Blox_MX1010_1",
+   "name": "Blox - MX1010-1",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "AI Blox",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Nano",
+   "product_line": "BLOX",
+   "lifecycle": null,
+   "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0020",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "source": {
+      "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "spec_id": "S0020"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0019",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "60 °C",
+     "source": {
+      "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "60 °C",
+      "spec_id": "S0019"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.236 TFLOPS",
+     "number": 0.236,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0031",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.236 TFLOPS",
+      "source": {
+       "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.236 TFLOPS",
+       "spec_id": "S0031"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "Vecow_EAC_2100",
+   "name": "EAC-2100",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "Vecow",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Xavier NX",
+   "product_line": "Vecow EAC-2000",
+   "lifecycle": "Active",
+   "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 3,
+   "key_specs": [
+    {
+     "spec_id": "S0463",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "8 GB",
+     "source": {
+      "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "8 GB",
+      "spec_id": "S0463"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0467",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-20 °C",
+     "source": {
+      "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-20 °C",
+      "spec_id": "S0467"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0466",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "65 °C",
+     "source": {
+      "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "65 °C",
+      "spec_id": "S0466"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "21 TOPS",
+     "number": 21.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0481",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "21 TOPS",
+      "source": {
+       "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "21 TOPS",
+       "spec_id": "S0481"
+      },
+      "flag_ids": [
+       "F038"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.845 TFLOPS",
+     "number": 0.845,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0482",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.845 TFLOPS",
+      "source": {
+       "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.845 TFLOPS",
+       "spec_id": "S0482"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_IGX_Orin_700",
+   "name": "IGX Orin 700",
+   "category": "board_kit",
+   "category_basis": "Device Type = 'Board Kit'",
+   "device_type": "Board Kit",
+   "manufacturer": null,
+   "platform": "NVIDIA IGX",
+   "module_family": "IGX Orin",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_IGX_Orin_700_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 4,
+   "key_specs": [
+    {
+     "spec_id": "S0084",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "64 GB",
+     "source": {
+      "datasheet": "NVIDIA_IGX_Orin_700_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "64 GB",
+      "spec_id": "S0084"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "1,705 TOPS",
+     "number": 1705.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0091",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "1,705 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_IGX_Orin_700_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "1,705 TOPS",
+       "spec_id": "S0091"
+      },
+      "flag_ids": [
+       "F007"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_IGX_T5000",
+   "name": "IGX T5000",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA IGX",
+   "module_family": "IGX Thor",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_IGX_T5000_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 0,
+   "key_specs": [
+    {
+     "spec_id": "S0096",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "128 GB",
+     "source": {
+      "datasheet": "NVIDIA_IGX_T5000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "128 GB",
+      "spec_id": "S0096"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0095",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "40–130 W",
+     "source": {
+      "datasheet": "NVIDIA_IGX_T5000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "40–130 W",
+      "spec_id": "S0095"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0103",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_IGX_T5000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0103"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "FP4_TFLOPS",
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "2,070 TFLOPS",
+     "number": 2070.0,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP4",
+      "sparsity": "sparse",
+      "mode": null,
+      "source": "summary",
+      "text": "Max FP4 AI Performance (TFLOPS)"
+     },
+     "spec": {
+      "spec_id": "S0104",
+      "spec_type": "Performance",
+      "attribute": "Max FP4 AI Performance (TFLOPS)",
+      "value": "2,070 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_IGX_T5000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP4 AI Performance (TFLOPS)",
+       "value": "2,070 TFLOPS",
+       "spec_id": "S0104"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_IGX_Thor_Developer_Kit_Mini",
+   "name": "IGX Thor Developer Kit Mini",
+   "category": "developer_kit",
+   "category_basis": "Device Type = 'Developer Kit'",
+   "device_type": "Developer Kit",
+   "manufacturer": null,
+   "platform": "NVIDIA IGX",
+   "module_family": "IGX Thor",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0111",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "128 GB",
+     "source": {
+      "datasheet": "NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "128 GB",
+      "spec_id": "S0111"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0110",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "40–130 W",
+     "source": {
+      "datasheet": "NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "40–130 W",
+      "spec_id": "S0110"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0118",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0118"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "FP4_TFLOPS",
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "2,070 TFLOPS",
+     "number": 2070.0,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP4",
+      "sparsity": "sparse",
+      "mode": null,
+      "source": "summary",
+      "text": "Max FP4 AI Performance (TFLOPS)"
+     },
+     "spec": {
+      "spec_id": "S0120",
+      "spec_type": "Performance",
+      "attribute": "Max FP4 AI Performance (TFLOPS)",
+      "value": "2,070 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP4 AI Performance (TFLOPS)",
+       "value": "2,070 TFLOPS",
+       "spec_id": "S0120"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_32GB",
+   "name": "Jetson AGX Orin 32GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson AGX Orin",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0126",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "32 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "32 GB",
+      "spec_id": "S0126"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0124",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "15–40 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "15–40 W",
+      "spec_id": "S0124"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0125",
+     "spec_type": "Power",
+     "attribute": "Power Envelope, Super mode",
+     "value": "15–60 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope, Super mode",
+      "value": "15–60 W",
+      "spec_id": "S0125"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0136",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0136"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "200 TOPS",
+     "number": 200.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": "sparse",
+      "mode": "base",
+      "source": "table",
+      "text": "INT8 TOPS (sparse, Base)"
+     },
+     "spec": {
+      "spec_id": "S0137",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "200 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "200 TOPS",
+       "spec_id": "S0137"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance, Super mode (TOPS)",
+     "value": "241 TOPS",
+     "number": 241.0,
+     "unit": "TOPS",
+     "mode": "super",
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": "super",
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0140",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance, Super mode (TOPS)",
+      "value": "241 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance, Super mode (TOPS)",
+       "value": "241 TOPS",
+       "spec_id": "S0140"
+      },
+      "flag_ids": [
+       "F012"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "3.8 TFLOPS",
+     "number": 3.8,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0139",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "3.8 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "3.8 TFLOPS",
+       "spec_id": "S0139"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+   "name": "Jetson AGX Orin 64GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson AGX Orin",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0145",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "64 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "64 GB",
+      "spec_id": "S0145"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0144",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "15–60 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "15–60 W",
+      "spec_id": "S0144"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0155",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0155"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "275 TOPS",
+     "number": 275.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": "sparse",
+      "mode": null,
+      "source": "summary",
+      "text": "275 INT8 TOPS (sparse)"
+     },
+     "spec": {
+      "spec_id": "S0156",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "275 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "275 TOPS",
+       "spec_id": "S0156"
+      },
+      "flag_ids": [
+       "F013"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "5.3 TFLOPS",
+     "number": 5.3,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0157",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "5.3 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "5.3 TFLOPS",
+       "spec_id": "S0157"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_Industrial",
+   "name": "Jetson AGX Orin Industrial",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson AGX Orin",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0162",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "64 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "64 GB",
+      "spec_id": "S0162"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0161",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "15–75 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "15–75 W",
+      "spec_id": "S0161"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0172",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0172"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "248 TOPS",
+     "number": 248.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": null,
+      "mode": null,
+      "source": "summary",
+      "text": "248 INT8 TOPS"
+     },
+     "spec": {
+      "spec_id": "S0173",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "248 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "248 TOPS",
+       "spec_id": "S0173"
+      },
+      "flag_ids": [
+       "F014"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "4.8 TFLOPS",
+     "number": 4.8,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0174",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "4.8 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "4.8 TFLOPS",
+       "spec_id": "S0174"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Thor_T5000",
+   "name": "Jetson AGX Thor T5000",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Thor",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0179",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "128 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "128 GB",
+      "spec_id": "S0179"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0178",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "40–130 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "40–130 W",
+      "spec_id": "S0178"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "1,035 TOPS",
+     "number": 1035.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0188",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "1,035 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "1,035 TOPS",
+       "spec_id": "S0188"
+      },
+      "flag_ids": [
+       "F015"
+      ]
+     }
+    },
+    {
+     "metric": "FP4_TFLOPS",
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "2,070 TFLOPS",
+     "number": 2070.0,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP4",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP4 AI Performance (TFLOPS)"
+     },
+     "spec": {
+      "spec_id": "S0189",
+      "spec_type": "Performance",
+      "attribute": "Max FP4 AI Performance (TFLOPS)",
+      "value": "2,070 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP4 AI Performance (TFLOPS)",
+       "value": "2,070 TFLOPS",
+       "spec_id": "S0189"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "8.064 TFLOPS",
+     "number": 8.064,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0190",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "8.064 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "8.064 TFLOPS",
+       "spec_id": "S0190"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Xavier_32GB",
+   "name": "Jetson AGX Xavier 32GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson AGX Xavier",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0195",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "32 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "32 GB",
+      "spec_id": "S0195"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0194",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "10–30 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "10–30 W",
+      "spec_id": "S0194"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0205",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0205"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "32 TOPS",
+     "number": 32.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": null,
+      "mode": null,
+      "source": "summary",
+      "text": "32 INT8 TOPS"
+     },
+     "spec": {
+      "spec_id": "S0206",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "32 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "32 TOPS",
+       "spec_id": "S0206"
+      },
+      "flag_ids": [
+       "F016"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "1.41 TFLOPS",
+     "number": 1.41,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0207",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "1.41 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "1.41 TFLOPS",
+       "spec_id": "S0207"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Nano",
+   "name": "Jetson Nano",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Nano",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_Nano_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0212",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "4 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Nano_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "4 GB",
+      "spec_id": "S0212"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0211",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "5–10 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Nano_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "5–10 W",
+      "spec_id": "S0211"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0221",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "260-pin SO-DIMM (69.6x45mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Nano_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "260-pin SO-DIMM (69.6x45mm)",
+      "spec_id": "S0221"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.236 TFLOPS",
+     "number": 0.236,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0222",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.236 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Nano_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.236 TFLOPS",
+       "spec_id": "S0222"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Orin_Nano_8GB",
+   "name": "Jetson Orin Nano 8GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Orin Nano",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 4,
+   "key_specs": [
+    {
+     "spec_id": "S0249",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "8 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "8 GB",
+      "spec_id": "S0249"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0247",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "7–15 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "7–15 W",
+      "spec_id": "S0247"
+     },
+     "flag_ids": [
+      "F023"
+     ]
+    },
+    {
+     "spec_id": "S0248",
+     "spec_type": "Power",
+     "attribute": "Power Envelope, Super mode",
+     "value": "7–25 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope, Super mode",
+      "value": "7–25 W",
+      "spec_id": "S0248"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0260",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "260-pin SO-DIMM (69.6x45mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "260-pin SO-DIMM (69.6x45mm)",
+      "spec_id": "S0260"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "40 TOPS",
+     "number": 40.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0261",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "40 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "40 TOPS",
+       "spec_id": "S0261"
+      },
+      "flag_ids": [
+       "F021"
+      ]
+     }
+    },
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance, Super mode (TOPS)",
+     "value": "67 TOPS",
+     "number": 67.0,
+     "unit": "TOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "INT8",
+      "sparsity": null,
+      "mode": "super",
+      "source": "summary",
+      "text": "67 INT8 TOPS (Super mode)"
+     },
+     "spec": {
+      "spec_id": "S0262",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance, Super mode (TOPS)",
+      "value": "67 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance, Super mode (TOPS)",
+       "value": "67 TOPS",
+       "spec_id": "S0262"
+      },
+      "flag_ids": [
+       "F022"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS, Super mode",
+     "value": "2.1 TFLOPS",
+     "number": 2.1,
+     "unit": "TFLOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": "super",
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS, Super mode"
+     },
+     "spec": {
+      "spec_id": "S0263",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS, Super mode",
+      "value": "2.1 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS, Super mode",
+       "value": "2.1 TFLOPS",
+       "spec_id": "S0263"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit",
+   "name": "Jetson Orin Nano Super Developer Kit",
+   "category": "developer_kit",
+   "category_basis": "Device Type = 'Developer Kit'",
+   "device_type": "Developer Kit",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Orin Nano",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 4,
+   "key_specs": [
+    {
+     "spec_id": "S0270",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "8 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "8 GB",
+      "spec_id": "S0270"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0268",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "7–15 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "7–15 W",
+      "spec_id": "S0268"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0269",
+     "spec_type": "Power",
+     "attribute": "Power Envelope, Super mode",
+     "value": "7–25 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope, Super mode",
+      "value": "7–25 W",
+      "spec_id": "S0269"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0280",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "0 °C",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "0 °C",
+      "spec_id": "S0280"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0279",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "35 °C",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "35 °C",
+      "spec_id": "S0279"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0282",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "260-pin SO-DIMM (69.6x45mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "260-pin SO-DIMM (69.6x45mm)",
+      "spec_id": "S0282"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "40 TOPS",
+     "number": 40.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0283",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "40 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "40 TOPS",
+       "spec_id": "S0283"
+      },
+      "flag_ids": [
+       "F025"
+      ]
+     }
+    },
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance, Super mode (TOPS)",
+     "value": "67 TOPS",
+     "number": 67.0,
+     "unit": "TOPS",
+     "mode": "super",
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": "super",
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0284",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance, Super mode (TOPS)",
+      "value": "67 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance, Super mode (TOPS)",
+       "value": "67 TOPS",
+       "spec_id": "S0284"
+      },
+      "flag_ids": [
+       "F026"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS, Super mode",
+     "value": "2.1 TFLOPS",
+     "number": 2.1,
+     "unit": "TFLOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": "super",
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS, Super mode"
+     },
+     "spec": {
+      "spec_id": "S0285",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS, Super mode",
+      "value": "2.1 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS, Super mode",
+       "value": "2.1 TFLOPS",
+       "spec_id": "S0285"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+   "name": "Jetson Orin NX 16GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Orin NX",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 3,
+   "key_specs": [
+    {
+     "spec_id": "S0228",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "16 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "16 GB",
+      "spec_id": "S0228"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0226",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "10–25 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "10–25 W",
+      "spec_id": "S0226"
+     },
+     "flag_ids": [
+      "F020"
+     ]
+    },
+    {
+     "spec_id": "S0227",
+     "spec_type": "Power",
+     "attribute": "Power Envelope, Super mode",
+     "value": "10–40 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope, Super mode",
+      "value": "10–40 W",
+      "spec_id": "S0227"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0239",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "260-pin SO-DIMM (69.6x45mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "260-pin SO-DIMM (69.6x45mm)",
+      "spec_id": "S0239"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "100 TOPS",
+     "number": 100.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0240",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "100 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "100 TOPS",
+       "spec_id": "S0240"
+      },
+      "flag_ids": [
+       "F018"
+      ]
+     }
+    },
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance, Super mode (TOPS)",
+     "value": "157 TOPS",
+     "number": 157.0,
+     "unit": "TOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "INT8",
+      "sparsity": null,
+      "mode": "super",
+      "source": "summary",
+      "text": "157 INT8 TOPS (Super mode)"
+     },
+     "spec": {
+      "spec_id": "S0242",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance, Super mode (TOPS)",
+      "value": "157 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance, Super mode (TOPS)",
+       "value": "157 TOPS",
+       "spec_id": "S0242"
+      },
+      "flag_ids": [
+       "F019"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "1.88 TFLOPS",
+     "number": 1.88,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0241",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "1.88 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "1.88 TFLOPS",
+       "spec_id": "S0241"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS, Super mode",
+     "value": "2.4 TFLOPS",
+     "number": 2.4,
+     "unit": "TFLOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": "super",
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS, Super mode"
+     },
+     "spec": {
+      "spec_id": "S0243",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS, Super mode",
+      "value": "2.4 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS, Super mode",
+       "value": "2.4 TFLOPS",
+       "spec_id": "S0243"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_T4000",
+   "name": "Jetson T4000",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Thor",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0290",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "64 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "64 GB",
+      "spec_id": "S0290"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0289",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "40–70 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "40–70 W",
+      "spec_id": "S0289"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "600 TOPS",
+     "number": 600.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0299",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "600 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "600 TOPS",
+       "spec_id": "S0299"
+      },
+      "flag_ids": [
+       "F029"
+      ]
+     }
+    },
+    {
+     "metric": "FP4_TFLOPS",
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "1,200 TFLOPS",
+     "number": 1200.0,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP4",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP4 AI Performance (TFLOPS)"
+     },
+     "spec": {
+      "spec_id": "S0300",
+      "spec_type": "Performance",
+      "attribute": "Max FP4 AI Performance (TFLOPS)",
+      "value": "1,200 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP4 AI Performance (TFLOPS)",
+       "value": "1,200 TFLOPS",
+       "spec_id": "S0300"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "4.7 TFLOPS",
+     "number": 4.7,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0301",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "4.7 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "4.7 TFLOPS",
+       "spec_id": "S0301"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_TX2",
+   "name": "Jetson TX2",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson TX2",
+   "product_line": null,
+   "lifecycle": "EOL",
+   "datasheet": "NVIDIA_Jetson_TX2_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0306",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "8 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_TX2_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "8 GB",
+      "spec_id": "S0306"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0305",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "7.5–15 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_TX2_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "7.5–15 W",
+      "spec_id": "S0305"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0317",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "400-pin B2B (50x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_TX2_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "400-pin B2B (50x87mm)",
+      "spec_id": "S0317"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.666 TFLOPS",
+     "number": 0.666,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0318",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.666 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_TX2_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.666 TFLOPS",
+       "spec_id": "S0318"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+   "name": "Jetson Xavier NX 16GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Xavier NX",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0323",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "16 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "16 GB",
+      "spec_id": "S0323"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0322",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "10–20 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "10–20 W",
+      "spec_id": "S0322"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0333",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "260-pin SO-DIMM (69.6x45mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "260-pin SO-DIMM (69.6x45mm)",
+      "spec_id": "S0333"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "21 TOPS",
+     "number": 21.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": null,
+      "mode": null,
+      "source": "summary",
+      "text": "21 INT8 TOPS"
+     },
+     "spec": {
+      "spec_id": "S0334",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "21 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "21 TOPS",
+       "spec_id": "S0334"
+      },
+      "flag_ids": [
+       "F031"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.845 TFLOPS",
+     "number": 0.845,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0335",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.845 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.845 TFLOPS",
+       "spec_id": "S0335"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "Neousys_NRU_120S",
+   "name": "NRU-120S",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "Neousys",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson AGX Xavier",
+   "product_line": "NRU-120S Series",
+   "lifecycle": "EOL",
+   "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 3,
+   "key_specs": [
+    {
+     "spec_id": "S0363",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "32 GB",
+     "source": {
+      "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "32 GB",
+      "spec_id": "S0363"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0362",
+     "spec_type": "Power",
+     "attribute": "Max Power Consumption",
+     "value": "30 W",
+     "source": {
+      "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Power Consumption",
+      "value": "30 W",
+      "spec_id": "S0362"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0368",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "source": {
+      "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "spec_id": "S0368"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0367",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "70 °C",
+     "source": {
+      "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "70 °C",
+      "spec_id": "S0367"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "22 TOPS",
+     "number": 22.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": "dense",
+      "mode": null,
+      "source": "table",
+      "text": "INT8 TOPS (dense)"
+     },
+     "spec": {
+      "spec_id": "S0382",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "22 TOPS",
+      "source": {
+       "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "22 TOPS",
+       "spec_id": "S0382"
+      },
+      "flag_ids": [
+       "F034"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "1.41 TFLOPS",
+     "number": 1.41,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0384",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "1.41 TFLOPS",
+      "source": {
+       "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "1.41 TFLOPS",
+       "spec_id": "S0384"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
+   "name": "reComputer Industrial J2012",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "Seeed Studio",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Xavier NX",
+   "product_line": "Seeed reComputer Industrial",
+   "lifecycle": "EOL",
+   "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 3,
+   "key_specs": [
+    {
+     "spec_id": "S0416",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "16 GB",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "16 GB",
+      "spec_id": "S0416"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0420",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-20 °C",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-20 °C",
+      "spec_id": "S0420"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0419",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "60 °C",
+     "source": {
+      "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "60 °C",
+      "spec_id": "S0419"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "21 TOPS",
+     "number": 21.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0435",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "21 TOPS",
+      "source": {
+       "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "21 TOPS",
+       "spec_id": "S0435"
+      },
+      "flag_ids": [
+       "F035"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.845 TFLOPS",
+     "number": 0.845,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0436",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.845 TFLOPS",
+      "source": {
+       "datasheet": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.845 TFLOPS",
+       "spec_id": "S0436"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  }
+ ],
+ "unverified": [],
+ "criteria": {
+  "Aetina_AIB_MN33_S1": [],
+  "AI_Blox_Blox_MX1010_1": [],
+  "Vecow_EAC_2100": [],
+  "NVIDIA_IGX_Orin_700": [],
+  "NVIDIA_IGX_T5000": [],
+  "NVIDIA_IGX_Thor_Developer_Kit_Mini": [],
+  "NVIDIA_Jetson_AGX_Orin_32GB": [],
+  "NVIDIA_Jetson_AGX_Orin_64GB": [],
+  "NVIDIA_Jetson_AGX_Orin_Industrial": [],
+  "NVIDIA_Jetson_AGX_Thor_T5000": [],
+  "NVIDIA_Jetson_AGX_Xavier_32GB": [],
+  "NVIDIA_Jetson_Nano": [],
+  "NVIDIA_Jetson_Orin_Nano_8GB": [],
+  "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit": [],
+  "NVIDIA_Jetson_Orin_NX_16GB": [],
+  "NVIDIA_Jetson_T4000": [],
+  "NVIDIA_Jetson_TX2": [],
+  "NVIDIA_Jetson_Xavier_NX_16GB": [],
+  "Neousys_NRU_120S": [],
+  "Seeed_Studio_reComputer_Industrial_J2012": []
+ }
+}

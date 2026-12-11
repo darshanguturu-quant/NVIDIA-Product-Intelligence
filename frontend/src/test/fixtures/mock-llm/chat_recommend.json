@@ -1,0 +1,482 @@
+{
+ "answer": "**Answer** Confirmed match: EAC-2100.\n\n**Key specifications**\n- EAC-2100: Manufacturer = Vecow [1]\n- EAC-2100: GMSL Camera Inputs = 4 [2]\n- AIB-MN33-S1: Manufacturer = Aetina [3] (not a confirmed match; could not be verified)\n- Blox - MX1010-1: Manufacturer = AI Blox [4] (not a confirmed match; could not be verified)\n\n**Limitations**\n- AIB-MN33-S1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match.\n- Blox - MX1010-1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match.\n\n**Sources**\n[1] Vecow_EAC_2100_datasheet.pdf, page 1 - Manufacturer: Vecow\n[2] Vecow_EAC_2100_datasheet.pdf, page 1 - GMSL Camera Inputs: 4\n[3] Aetina_AIB_MN33_S1_datasheet.pdf, page 1 - Manufacturer: Aetina\n[4] AI_Blox_Blox_MX1010_1_datasheet.pdf, page 1 - Manufacturer: AI Blox",
+ "intent": "recommend",
+ "products": [
+  {
+   "product_id": "Vecow_EAC_2100",
+   "name": "EAC-2100",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "Vecow",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Xavier NX",
+   "product_line": "Vecow EAC-2000",
+   "lifecycle": "Active",
+   "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 3,
+   "key_specs": [
+    {
+     "spec_id": "S0463",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "8 GB",
+     "source": {
+      "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "8 GB",
+      "spec_id": "S0463"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0467",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-20 °C",
+     "source": {
+      "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-20 °C",
+      "spec_id": "S0467"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0466",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "65 °C",
+     "source": {
+      "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "65 °C",
+      "spec_id": "S0466"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "21 TOPS",
+     "number": 21.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0481",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "21 TOPS",
+      "source": {
+       "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "21 TOPS",
+       "spec_id": "S0481"
+      },
+      "flag_ids": [
+       "F038"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.845 TFLOPS",
+     "number": 0.845,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0482",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.845 TFLOPS",
+      "source": {
+       "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.845 TFLOPS",
+       "spec_id": "S0482"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "Aetina_AIB_MN33_S1",
+   "name": "AIB-MN33-S1",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "Aetina",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Orin NX",
+   "product_line": "Mini Series",
+   "lifecycle": "Active",
+   "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 5,
+   "key_specs": [
+    {
+     "spec_id": "S0058",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "8 GB",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "8 GB",
+      "spec_id": "S0058"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0057",
+     "spec_type": "Power",
+     "attribute": "Max Power Consumption",
+     "value": "78 W",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Power Consumption",
+      "value": "78 W",
+      "spec_id": "S0057"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0061",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "spec_id": "S0061"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0060",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "80 °C",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "80 °C",
+      "spec_id": "S0060"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "70 TOPS",
+     "number": 70.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0073",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "70 TOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "70 TOPS",
+       "spec_id": "S0073"
+      },
+      "flag_ids": [
+       "F002"
+      ]
+     }
+    },
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance, Super mode (TOPS)",
+     "value": "117 TOPS",
+     "number": 117.0,
+     "unit": "TOPS",
+     "mode": "super",
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": "super",
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0075",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance, Super mode (TOPS)",
+      "value": "117 TOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance, Super mode (TOPS)",
+       "value": "117 TOPS",
+       "spec_id": "S0075"
+      },
+      "flag_ids": [
+       "F003"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "1.56 TFLOPS",
+     "number": 1.56,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0074",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "1.56 TFLOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "1.56 TFLOPS",
+       "spec_id": "S0074"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS, Super mode",
+     "value": "2.4 TFLOPS",
+     "number": 2.4,
+     "unit": "TFLOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": "super",
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS, Super mode"
+     },
+     "spec": {
+      "spec_id": "S0076",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS, Super mode",
+      "value": "2.4 TFLOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS, Super mode",
+       "value": "2.4 TFLOPS",
+       "spec_id": "S0076"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "AI_Blox_Blox_MX1010_1",
+   "name": "Blox - MX1010-1",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "AI Blox",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Nano",
+   "product_line": "BLOX",
+   "lifecycle": null,
+   "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0020",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "source": {
+      "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "spec_id": "S0020"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0019",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "60 °C",
+     "source": {
+      "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "60 °C",
+      "spec_id": "S0019"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.236 TFLOPS",
+     "number": 0.236,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0031",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.236 TFLOPS",
+      "source": {
+       "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.236 TFLOPS",
+       "spec_id": "S0031"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "product_id": "Vecow_EAC_2100",
+   "product_name": "EAC-2100",
+   "source": {
+    "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+    "page": 1,
+    "attribute": "Manufacturer",
+    "value": "Vecow",
+    "spec_id": "S0469"
+   }
+  },
+  {
+   "n": 2,
+   "product_id": "Vecow_EAC_2100",
+   "product_name": "EAC-2100",
+   "source": {
+    "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+    "page": 1,
+    "attribute": "GMSL Camera Inputs",
+    "value": "4",
+    "spec_id": "S0459"
+   }
+  },
+  {
+   "n": 3,
+   "product_id": "Aetina_AIB_MN33_S1",
+   "product_name": "AIB-MN33-S1",
+   "source": {
+    "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+    "page": 1,
+    "attribute": "Manufacturer",
+    "value": "Aetina",
+    "spec_id": "S0063"
+   }
+  },
+  {
+   "n": 4,
+   "product_id": "AI_Blox_Blox_MX1010_1",
+   "product_name": "Blox - MX1010-1",
+   "source": {
+    "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+    "page": 1,
+    "attribute": "Manufacturer",
+    "value": "AI Blox",
+    "spec_id": "S0021"
+   }
+  }
+ ],
+ "limitations": [
+  "AIB-MN33-S1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match.",
+  "Blox - MX1010-1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match."
+ ],
+ "grounding": {
+  "status": "verified",
+  "checks": [
+   "citations_resolve",
+   "numbers_in_evidence",
+   "unverified_not_presented_as_match"
+  ],
+  "attempts": 1
+ },
+ "clarification": null,
+ "understanding": {
+  "intent": "recommend",
+  "product_names": [],
+  "requirements": {
+   "category": [
+    "system"
+   ],
+   "min_gmsl_inputs": 4
+  },
+  "rank_by": [],
+  "order": "desc",
+  "limit": 3
+ },
+ "trace": [
+  "understand: intent=recommend",
+  "retrieve: recommend -> 4 catalog facts",
+  "generate: attempts=1",
+  "verify: passed"
+ ],
+ "model": "MOCK-LLM (dev only)"
+}

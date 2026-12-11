@@ -1,0 +1,460 @@
+{
+ "product_id": "NVIDIA_Jetson_AGX_Orin_32GB",
+ "name": "Jetson AGX Orin 32GB",
+ "category": "module",
+ "category_basis": "Device Type = 'System-on-Module'",
+ "device_type": "System-on-Module",
+ "manufacturer": null,
+ "platform": "NVIDIA Jetson",
+ "module_family": "Jetson AGX Orin",
+ "product_line": null,
+ "lifecycle": null,
+ "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+ "pages": 1,
+ "flag_count": 1,
+ "key_specs": [
+  {
+   "spec_id": "S0126",
+   "spec_type": "Memory",
+   "attribute": "Memory",
+   "value": "32 GB",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Memory",
+    "value": "32 GB",
+    "spec_id": "S0126"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0124",
+   "spec_type": "Power",
+   "attribute": "Power Envelope",
+   "value": "15–40 W",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Power Envelope",
+    "value": "15–40 W",
+    "spec_id": "S0124"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0125",
+   "spec_type": "Power",
+   "attribute": "Power Envelope, Super mode",
+   "value": "15–60 W",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Power Envelope, Super mode",
+    "value": "15–60 W",
+    "spec_id": "S0125"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0136",
+   "spec_type": "Mechanical",
+   "attribute": "Form Factor",
+   "value": "699-pin B2B (100x87mm)",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Form Factor",
+    "value": "699-pin B2B (100x87mm)",
+    "spec_id": "S0136"
+   },
+   "flag_ids": []
+  }
+ ],
+ "figures": [
+  {
+   "metric": "AI_TOPS",
+   "attribute": "Max AI Performance (TOPS)",
+   "value": "200 TOPS",
+   "number": 200.0,
+   "unit": "TOPS",
+   "mode": null,
+   "basis": {
+    "precision": "INT8",
+    "sparsity": "sparse",
+    "mode": "base",
+    "source": "table",
+    "text": "INT8 TOPS (sparse, Base)"
+   },
+   "spec": {
+    "spec_id": "S0137",
+    "spec_type": "Performance",
+    "attribute": "Max AI Performance (TOPS)",
+    "value": "200 TOPS",
+    "source": {
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "200 TOPS",
+     "spec_id": "S0137"
+    },
+    "flag_ids": []
+   }
+  },
+  {
+   "metric": "AI_TOPS",
+   "attribute": "Max AI Performance, Super mode (TOPS)",
+   "value": "241 TOPS",
+   "number": 241.0,
+   "unit": "TOPS",
+   "mode": "super",
+   "basis": {
+    "precision": null,
+    "sparsity": null,
+    "mode": "super",
+    "source": "unstated",
+    "text": null
+   },
+   "spec": {
+    "spec_id": "S0140",
+    "spec_type": "Performance",
+    "attribute": "Max AI Performance, Super mode (TOPS)",
+    "value": "241 TOPS",
+    "source": {
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance, Super mode (TOPS)",
+     "value": "241 TOPS",
+     "spec_id": "S0140"
+    },
+    "flag_ids": [
+     "F012"
+    ]
+   }
+  },
+  {
+   "metric": "FP32_TFLOPS",
+   "attribute": "Max FP32 TFLOPS",
+   "value": "3.8 TFLOPS",
+   "number": 3.8,
+   "unit": "TFLOPS",
+   "mode": null,
+   "basis": {
+    "precision": "FP32",
+    "sparsity": null,
+    "mode": null,
+    "source": "attribute",
+    "text": "Max FP32 TFLOPS"
+   },
+   "spec": {
+    "spec_id": "S0139",
+    "spec_type": "Performance",
+    "attribute": "Max FP32 TFLOPS",
+    "value": "3.8 TFLOPS",
+    "source": {
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max FP32 TFLOPS",
+     "value": "3.8 TFLOPS",
+     "spec_id": "S0139"
+    },
+    "flag_ids": []
+   }
+  }
+ ],
+ "summary": {
+  "spec_id": "S0123",
+  "spec_type": "Datasheet Summary",
+  "attribute": "Summary (page text above table)",
+  "value": "Ampere SoM; up to 200 INT8 TOPS (sparse), 1792 CUDA + 56 Tensor cores, 8-core Cortex-A78AE, 32GB LPDDR5, 15–40W.",
+  "source": {
+   "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+   "page": 1,
+   "attribute": "Summary (page text above table)",
+   "value": "Ampere SoM; up to 200 INT8 TOPS (sparse), 1792 CUDA + 56 Tensor cores, 8-core Cortex-A78AE, 32GB LPDDR5, 15–40W.",
+   "spec_id": "S0123"
+  },
+  "flag_ids": []
+ },
+ "specs": [
+  {
+   "spec_id": "S0124",
+   "spec_type": "Power",
+   "attribute": "Power Envelope",
+   "value": "15–40 W",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Power Envelope",
+    "value": "15–40 W",
+    "spec_id": "S0124"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0125",
+   "spec_type": "Power",
+   "attribute": "Power Envelope, Super mode",
+   "value": "15–60 W",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Power Envelope, Super mode",
+    "value": "15–60 W",
+    "spec_id": "S0125"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0126",
+   "spec_type": "Memory",
+   "attribute": "Memory",
+   "value": "32 GB",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Memory",
+    "value": "32 GB",
+    "spec_id": "S0126"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0127",
+   "spec_type": "Memory",
+   "attribute": "Memory Type",
+   "value": "LPDDR5",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Memory Type",
+    "value": "LPDDR5",
+    "spec_id": "S0127"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0128",
+   "spec_type": "Memory",
+   "attribute": "Memory Bandwidth (GB/s)",
+   "value": "204.8",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Memory Bandwidth (GB/s)",
+    "value": "204.8",
+    "spec_id": "S0128"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0129",
+   "spec_type": "Compute",
+   "attribute": "CPU Cores",
+   "value": "8",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "CPU Cores",
+    "value": "8",
+    "spec_id": "S0129"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0130",
+   "spec_type": "Compute",
+   "attribute": "Tensor Cores",
+   "value": "56",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Tensor Cores",
+    "value": "56",
+    "spec_id": "S0130"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0131",
+   "spec_type": "Compute",
+   "attribute": "NVDLA Engines",
+   "value": "2",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "NVDLA Engines",
+    "value": "2",
+    "spec_id": "S0131"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0132",
+   "spec_type": "Compute",
+   "attribute": "GPU CUDA Cores",
+   "value": "1,792",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "GPU CUDA Cores",
+    "value": "1,792",
+    "spec_id": "S0132"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0133",
+   "spec_type": "Compute",
+   "attribute": "GPU Architecture",
+   "value": "Ampere",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "GPU Architecture",
+    "value": "Ampere",
+    "spec_id": "S0133"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0134",
+   "spec_type": "Thermal",
+   "attribute": "Module Max TTP Temperature",
+   "value": "80 °C",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Module Max TTP Temperature",
+    "value": "80 °C",
+    "spec_id": "S0134"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0135",
+   "spec_type": "Identity",
+   "attribute": "Device Type",
+   "value": "System-on-Module",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Device Type",
+    "value": "System-on-Module",
+    "spec_id": "S0135"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0136",
+   "spec_type": "Mechanical",
+   "attribute": "Form Factor",
+   "value": "699-pin B2B (100x87mm)",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Form Factor",
+    "value": "699-pin B2B (100x87mm)",
+    "spec_id": "S0136"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0137",
+   "spec_type": "Performance",
+   "attribute": "Max AI Performance (TOPS)",
+   "value": "200 TOPS",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Max AI Performance (TOPS)",
+    "value": "200 TOPS",
+    "spec_id": "S0137"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0138",
+   "spec_type": "Performance",
+   "attribute": "AI Performance Basis",
+   "value": "INT8 TOPS (sparse, Base)",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "AI Performance Basis",
+    "value": "INT8 TOPS (sparse, Base)",
+    "spec_id": "S0138"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0139",
+   "spec_type": "Performance",
+   "attribute": "Max FP32 TFLOPS",
+   "value": "3.8 TFLOPS",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Max FP32 TFLOPS",
+    "value": "3.8 TFLOPS",
+    "spec_id": "S0139"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0140",
+   "spec_type": "Performance",
+   "attribute": "Max AI Performance, Super mode (TOPS)",
+   "value": "241 TOPS",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Max AI Performance, Super mode (TOPS)",
+    "value": "241 TOPS",
+    "spec_id": "S0140"
+   },
+   "flag_ids": [
+    "F012"
+   ]
+  },
+  {
+   "spec_id": "S0141",
+   "spec_type": "Compatibility",
+   "attribute": "Compute Platforms",
+   "value": "NVIDIA Jetson",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Compute Platforms",
+    "value": "NVIDIA Jetson",
+    "spec_id": "S0141"
+   },
+   "flag_ids": []
+  },
+  {
+   "spec_id": "S0142",
+   "spec_type": "Compatibility",
+   "attribute": "Compute Module Families",
+   "value": "Jetson AGX Orin",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Compute Module Families",
+    "value": "Jetson AGX Orin",
+    "spec_id": "S0142"
+   },
+   "flag_ids": []
+  }
+ ],
+ "flags": [
+  {
+   "flag_id": "F012",
+   "product_id": "NVIDIA_Jetson_AGX_Orin_32GB",
+   "severity": "AMBIGUOUS",
+   "kind": "PERF_BASIS_UNSTATED",
+   "attribute": "Max AI Performance, Super mode (TOPS)",
+   "message": "'Max AI Performance, Super mode (TOPS)' = 241 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis (the table's basis row 'INT8 TOPS (sparse, Base)' covers only the base mode).",
+   "source_pdf": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+   "page": 1
+  }
+ ]
+}

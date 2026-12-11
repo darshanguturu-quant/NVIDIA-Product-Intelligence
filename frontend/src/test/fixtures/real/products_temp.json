@@ -1,0 +1,633 @@
+{
+ "total": 3,
+ "limit": 50,
+ "offset": 0,
+ "items": [
+  {
+   "product_id": "Aetina_AIB_MN33_S1",
+   "name": "AIB-MN33-S1",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "Aetina",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Orin NX",
+   "product_line": "Mini Series",
+   "lifecycle": "Active",
+   "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 5,
+   "key_specs": [
+    {
+     "spec_id": "S0058",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "8 GB",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "8 GB",
+      "spec_id": "S0058"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0057",
+     "spec_type": "Power",
+     "attribute": "Max Power Consumption",
+     "value": "78 W",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Power Consumption",
+      "value": "78 W",
+      "spec_id": "S0057"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0061",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "spec_id": "S0061"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0060",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "80 °C",
+     "source": {
+      "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "80 °C",
+      "spec_id": "S0060"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "70 TOPS",
+     "number": 70.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0073",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "70 TOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "70 TOPS",
+       "spec_id": "S0073"
+      },
+      "flag_ids": [
+       "F002"
+      ]
+     }
+    },
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance, Super mode (TOPS)",
+     "value": "117 TOPS",
+     "number": 117.0,
+     "unit": "TOPS",
+     "mode": "super",
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": "super",
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0075",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance, Super mode (TOPS)",
+      "value": "117 TOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance, Super mode (TOPS)",
+       "value": "117 TOPS",
+       "spec_id": "S0075"
+      },
+      "flag_ids": [
+       "F003"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "1.56 TFLOPS",
+     "number": 1.56,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0074",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "1.56 TFLOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "1.56 TFLOPS",
+       "spec_id": "S0074"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS, Super mode",
+     "value": "2.4 TFLOPS",
+     "number": 2.4,
+     "unit": "TFLOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": "super",
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS, Super mode"
+     },
+     "spec": {
+      "spec_id": "S0076",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS, Super mode",
+      "value": "2.4 TFLOPS",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS, Super mode",
+       "value": "2.4 TFLOPS",
+       "spec_id": "S0076"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "AI_Blox_Blox_MX1010_1",
+   "name": "Blox - MX1010-1",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "AI Blox",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Nano",
+   "product_line": "BLOX",
+   "lifecycle": null,
+   "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0020",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "source": {
+      "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "spec_id": "S0020"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0019",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "60 °C",
+     "source": {
+      "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "60 °C",
+      "spec_id": "S0019"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "0.236 TFLOPS",
+     "number": 0.236,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0031",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "0.236 TFLOPS",
+      "source": {
+       "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "0.236 TFLOPS",
+       "spec_id": "S0031"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "Neousys_NRU_120S",
+   "name": "NRU-120S",
+   "category": "system",
+   "category_basis": "no Device Type; third-party Manufacturer listed (complete system)",
+   "device_type": null,
+   "manufacturer": "Neousys",
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson AGX Xavier",
+   "product_line": "NRU-120S Series",
+   "lifecycle": "EOL",
+   "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+   "pages": 2,
+   "flag_count": 3,
+   "key_specs": [
+    {
+     "spec_id": "S0363",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "32 GB",
+     "source": {
+      "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "32 GB",
+      "spec_id": "S0363"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0362",
+     "spec_type": "Power",
+     "attribute": "Max Power Consumption",
+     "value": "30 W",
+     "source": {
+      "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Power Consumption",
+      "value": "30 W",
+      "spec_id": "S0362"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0368",
+     "spec_type": "Thermal",
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "source": {
+      "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+      "page": 1,
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "spec_id": "S0368"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0367",
+     "spec_type": "Thermal",
+     "attribute": "Max Operating Temp (device)",
+     "value": "70 °C",
+     "source": {
+      "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max Operating Temp (device)",
+      "value": "70 °C",
+      "spec_id": "S0367"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "22 TOPS",
+     "number": 22.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": "dense",
+      "mode": null,
+      "source": "table",
+      "text": "INT8 TOPS (dense)"
+     },
+     "spec": {
+      "spec_id": "S0382",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "22 TOPS",
+      "source": {
+       "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "22 TOPS",
+       "spec_id": "S0382"
+      },
+      "flag_ids": [
+       "F034"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "1.41 TFLOPS",
+     "number": 1.41,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0384",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "1.41 TFLOPS",
+      "source": {
+       "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+       "page": 2,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "1.41 TFLOPS",
+       "spec_id": "S0384"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  {
+   "product_id": "NVIDIA_IGX_Orin_700",
+   "name": "IGX Orin 700",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_IGX_T5000",
+   "name": "IGX T5000",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_IGX_Thor_Developer_Kit_Mini",
+   "name": "IGX Thor Developer Kit Mini",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_32GB",
+   "name": "Jetson AGX Orin 32GB",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+   "name": "Jetson AGX Orin 64GB",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_Industrial",
+   "name": "Jetson AGX Orin Industrial",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Thor_T5000",
+   "name": "Jetson AGX Thor T5000",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Xavier_32GB",
+   "name": "Jetson AGX Xavier 32GB",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Nano",
+   "name": "Jetson Nano",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+   "name": "Jetson Orin NX 16GB",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Orin_Nano_8GB",
+   "name": "Jetson Orin Nano 8GB",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_T4000",
+   "name": "Jetson T4000",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_TX2",
+   "name": "Jetson TX2",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+   "name": "Jetson Xavier NX 16GB",
+   "requirements": [
+    "Operates down to -21 °C or colder"
+   ]
+  }
+ ],
+ "criteria": {
+  "Aetina_AIB_MN33_S1": [
+   {
+    "requirement": "min_temp_c_lte",
+    "label": "Operates down to -21 °C or colder",
+    "status": "MET",
+    "detail": "Min Operating Temp (device) = -25 °C.",
+    "evidence": [
+     {
+      "spec_id": "S0061",
+      "spec_type": "Thermal",
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 1,
+       "attribute": "Min Operating Temp (device)",
+       "value": "-25 °C",
+       "spec_id": "S0061"
+      },
+      "flag_ids": []
+     },
+     {
+      "spec_id": "S0062",
+      "spec_type": "Thermal",
+      "attribute": "Operating Temp Condition",
+      "value": "Depends on power mode",
+      "source": {
+       "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+       "page": 1,
+       "attribute": "Operating Temp Condition",
+       "value": "Depends on power mode",
+       "spec_id": "S0062"
+      },
+      "flag_ids": [
+       "F004"
+      ]
+     }
+    ],
+    "caveats": [
+     "Operating range is conditional: Depends on power mode."
+    ],
+    "flag_ids": [
+     "F004"
+    ]
+   }
+  ],
+  "AI_Blox_Blox_MX1010_1": [
+   {
+    "requirement": "min_temp_c_lte",
+    "label": "Operates down to -21 °C or colder",
+    "status": "MET",
+    "detail": "Min Operating Temp (device) = -25 °C.",
+    "evidence": [
+     {
+      "spec_id": "S0020",
+      "spec_type": "Thermal",
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "source": {
+       "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+       "page": 1,
+       "attribute": "Min Operating Temp (device)",
+       "value": "-25 °C",
+       "spec_id": "S0020"
+      },
+      "flag_ids": []
+     }
+    ],
+    "caveats": [],
+    "flag_ids": []
+   }
+  ],
+  "Neousys_NRU_120S": [
+   {
+    "requirement": "min_temp_c_lte",
+    "label": "Operates down to -21 °C or colder",
+    "status": "MET",
+    "detail": "Min Operating Temp (device) = -25 °C.",
+    "evidence": [
+     {
+      "spec_id": "S0368",
+      "spec_type": "Thermal",
+      "attribute": "Min Operating Temp (device)",
+      "value": "-25 °C",
+      "source": {
+       "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+       "page": 1,
+       "attribute": "Min Operating Temp (device)",
+       "value": "-25 °C",
+       "spec_id": "S0368"
+      },
+      "flag_ids": []
+     },
+     {
+      "spec_id": "S0369",
+      "spec_type": "Thermal",
+      "attribute": "Operating Temp Condition",
+      "value": "Depends on power mode, Depends on installed peripherals",
+      "source": {
+       "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+       "page": 1,
+       "attribute": "Operating Temp Condition",
+       "value": "Depends on power mode, Depends on installed peripherals",
+       "spec_id": "S0369"
+      },
+      "flag_ids": [
+       "F032"
+      ]
+     }
+    ],
+    "caveats": [
+     "Operating range is conditional: Depends on power mode, Depends on installed peripherals."
+    ],
+    "flag_ids": [
+     "F032"
+    ]
+   }
+  ]
+ }
+}

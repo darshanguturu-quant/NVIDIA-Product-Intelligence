@@ -73,7 +73,7 @@ class QuerySpec(BaseModel):
 class ProductQuery(QuerySpec):
     """GET /api/products query parameters."""
     q: str | None = Field(None, description="Free-text search (name, manufacturer, platform, specs)")
-    sort: Literal["name", "ai_tops", "fp4_tflops", "fp32_tflops", "ram_gb", "power_w"] = "name"
+    sort: Literal["name", "relevance", "ai_tops", "fp4_tflops", "fp32_tflops", "ram_gb", "power_w"] = "name"
     order: Literal["asc", "desc"] = "asc"
     include_unverified: bool = Field(False, description="Also return products whose catalog lacks the data to "
                                      "confirm a requirement (they are listed under `unverified` otherwise)")

@@ -1,0 +1,107 @@
+{
+ "total": 0,
+ "limit": 50,
+ "offset": 0,
+ "items": [],
+ "unverified": [
+  {
+   "product_id": "NVIDIA_IGX_Orin_700",
+   "name": "IGX Orin 700",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_IGX_T5000",
+   "name": "IGX T5000",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_IGX_Thor_Developer_Kit_Mini",
+   "name": "IGX Thor Developer Kit Mini",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_32GB",
+   "name": "Jetson AGX Orin 32GB",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+   "name": "Jetson AGX Orin 64GB",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_Industrial",
+   "name": "Jetson AGX Orin Industrial",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Thor_T5000",
+   "name": "Jetson AGX Thor T5000",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Xavier_32GB",
+   "name": "Jetson AGX Xavier 32GB",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Nano",
+   "name": "Jetson Nano",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+   "name": "Jetson Orin NX 16GB",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Orin_Nano_8GB",
+   "name": "Jetson Orin Nano 8GB",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_T4000",
+   "name": "Jetson T4000",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_TX2",
+   "name": "Jetson TX2",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
+   "name": "Jetson Xavier NX 16GB",
+   "requirements": [
+    "Operates down to -99 °C or colder"
+   ]
+  }
+ ],
+ "criteria": {}
+}

@@ -1,0 +1,159 @@
+{
+ "answer": "**Answer** The catalog has no 'price' for Jetson AGX Orin 64GB.\n\n**Key specifications**\n\n**Limitations**\n- The catalog has no 'price' for Jetson AGX Orin 64GB. Attributes available for it: CPU Cores, Compute Module Families, Compute Platforms, Device Type, Form Factor, GPU Architecture, GPU CUDA Cores, Max AI Performance (TOPS), Max FP32 TFLOPS, Memory, Memory Bandwidth (GB/s), Memory Type, Module Max TTP Temperature, NVDLA Engines....",
+ "intent": "spec_lookup",
+ "products": [
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+   "name": "Jetson AGX Orin 64GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson AGX Orin",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0145",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "64 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "64 GB",
+      "spec_id": "S0145"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0144",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "15–60 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "15–60 W",
+      "spec_id": "S0144"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0155",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0155"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "275 TOPS",
+     "number": 275.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": "sparse",
+      "mode": null,
+      "source": "summary",
+      "text": "275 INT8 TOPS (sparse)"
+     },
+     "spec": {
+      "spec_id": "S0156",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "275 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "275 TOPS",
+       "spec_id": "S0156"
+      },
+      "flag_ids": [
+       "F013"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "5.3 TFLOPS",
+     "number": 5.3,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0157",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "5.3 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "5.3 TFLOPS",
+       "spec_id": "S0157"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [],
+ "limitations": [
+  "The catalog has no 'price' for Jetson AGX Orin 64GB. Attributes available for it: CPU Cores, Compute Module Families, Compute Platforms, Device Type, Form Factor, GPU Architecture, GPU CUDA Cores, Max AI Performance (TOPS), Max FP32 TFLOPS, Memory, Memory Bandwidth (GB/s), Memory Type, Module Max TTP Temperature, NVDLA Engines...."
+ ],
+ "grounding": {
+  "status": "verified",
+  "checks": [
+   "citations_resolve",
+   "numbers_in_evidence",
+   "unverified_not_presented_as_match"
+  ],
+  "attempts": 1
+ },
+ "clarification": null,
+ "understanding": {
+  "intent": "spec_lookup",
+  "product_names": [
+   "Jetson AGX Orin 64GB"
+  ],
+  "attribute": "price",
+  "requirements": {},
+  "rank_by": [],
+  "order": "desc",
+  "limit": 3
+ },
+ "trace": [
+  "understand: intent=spec_lookup",
+  "retrieve: spec_lookup -> 0 catalog facts",
+  "generate: attempts=1",
+  "verify: passed"
+ ],
+ "model": "MOCK-LLM (dev only)"
+}

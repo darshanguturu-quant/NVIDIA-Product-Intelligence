@@ -1,0 +1,9 @@
+{
+ "configured": true,
+ "model": "MOCK-LLM (dev only)",
+ "model_available": true,
+ "available_models": [
+  "MOCK-LLM (dev only)"
+ ],
+ "message": "Model is available."
+}

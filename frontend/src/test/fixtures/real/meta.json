@@ -1,0 +1,64 @@
+{
+ "categories": [
+  "module",
+  "developer_kit",
+  "board_kit",
+  "system"
+ ],
+ "platforms": [
+  "NVIDIA IGX",
+  "NVIDIA Jetson"
+ ],
+ "manufacturers": [
+  "AI Blox",
+  "Aetina",
+  "Neousys",
+  "Seeed Studio",
+  "Vecow"
+ ],
+ "lifecycles": [
+  "Active",
+  "EOL"
+ ],
+ "features": {
+  "poe": "PoE",
+  "hdmi": "HDMI",
+  "mpcie": "mPCIe",
+  "can_bus": "CAN Bus",
+  "m2": "M.2 Slot",
+  "sim": "SIM Slot",
+  "wifi_bluetooth": "WiFi/Bluetooth",
+  "displayport": "DisplayPort",
+  "serial": "Serial COM",
+  "digital_io": "Digital IO",
+  "sd_card": "SD/TF Card"
+ },
+ "cellular": [
+  "4G/LTE",
+  "5G"
+ ],
+ "ai_metrics": {
+  "AI_TOPS": "Max AI Performance (TOPS)",
+  "FP4_TFLOPS": "Max FP4 AI Performance (TFLOPS)",
+  "FP32_TFLOPS": "Max FP32 TFLOPS"
+ },
+ "modes": [
+  "any",
+  "base",
+  "super"
+ ],
+ "sort": [
+  "name",
+  "relevance",
+  "ai_tops",
+  "fp4_tflops",
+  "fp32_tflops",
+  "ram_gb",
+  "power_w"
+ ],
+ "notes": [
+  "AI metrics are never converted between each other.",
+  "Operating-temperature filters use 'Min/Max Operating Temp (device)' only; NVIDIA module TTP/junction limits are not operating ranges.",
+  "Manufacturer is listed only for third-party systems."
+ ]
+}

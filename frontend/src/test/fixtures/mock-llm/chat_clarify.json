@@ -1,0 +1,43 @@
+{
+ "answer": "'Orin Nano' matches several catalog products. Which one do you mean?",
+ "intent": "compare",
+ "products": [],
+ "sources": [],
+ "limitations": [],
+ "grounding": {
+  "status": "deterministic",
+  "checks": [
+   "no_llm_wording_needed"
+  ],
+  "attempts": 0
+ },
+ "clarification": {
+  "question": "'Orin Nano' matches several catalog products. Which one do you mean?",
+  "options": [
+   {
+    "product_id": "NVIDIA_Jetson_Orin_Nano_8GB",
+    "name": "Jetson Orin Nano 8GB"
+   },
+   {
+    "product_id": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit",
+    "name": "Jetson Orin Nano Super Developer Kit"
+   }
+  ]
+ },
+ "understanding": {
+  "intent": "compare",
+  "product_names": [
+   "Orin Nano",
+   "Jetson Orin NX 16GB"
+  ],
+  "requirements": {},
+  "rank_by": [],
+  "order": "desc",
+  "limit": 3
+ },
+ "trace": [
+  "understand: intent=compare",
+  "retrieve: compare -> 0 catalog facts"
+ ],
+ "model": "MOCK-LLM (dev only)"
+}

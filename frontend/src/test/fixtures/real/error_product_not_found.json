@@ -1,0 +1,10 @@
+{
+ "error": {
+  "code": "PRODUCT_NOT_FOUND",
+  "message": "No product with id 'ghost'.",
+  "details": {
+   "valid_ids_hint": "GET /api/products",
+   "product_id": "ghost"
+  }
+ }
+}

@@ -338,3 +338,11 @@ def test_recommend_caveats_for_unstated_basis(client):
 ])
 def test_recommend_validation(client, body, status):
     assert client.post("/api/recommend", json=body).status_code == status
+
+
+def test_products_relevance_sort(client):
+    j = client.get("/api/products", params={"q": "orin nx", "sort": "relevance"}).json()
+    assert ids(j)[0] == "NVIDIA_Jetson_Orin_NX_16GB"           # name match outranks products that merely mention it
+    assert "Aetina_AIB_MN33_S1" in ids(j)                        # ...but those are still returned
+    j = client.get("/api/products", params={"sort": "relevance"}).json()  # no q: stable name order
+    assert ids(j) == sorted(ids(j), key=lambda i: next(x["name"].lower() for x in j["items"] if x["product_id"] == i))

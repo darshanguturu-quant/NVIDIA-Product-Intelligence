@@ -1,0 +1,143 @@
+import { Lightbulb, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { AssistantMessage } from "@/components/chat/AssistantMessage";
+import { RecommendationCard } from "@/components/product/RecommendationCard";
+import { Badge, Button, EmptyState, ErrorBanner, PageHeader, Skeleton, Spinner } from "@/components/ui";
+import { useAsync } from "@/hooks/useAsync";
+import { CATEGORIES, CATEGORY_LABEL, METRIC_LABEL } from "@/lib/format";
+import { ApiError, api } from "@/services/api";
+import type { AiMetric, Category, ChatResponse, RecommendResponse, Requirements } from "@/types/api";
+
+interface Form {
+  categories: Category[]; platform: string; aiMetric: "" | AiMetric; minAi: string; mode: "any" | "base" | "super";
+  minRam: string; maxPower: string; tempDown: string; features: string[]; cellular: string;
+  gmsl: string; mipi: string; eth: string; lifecycle: string;
+}
+const EMPTY: Form = { categories: [], platform: "", aiMetric: "", minAi: "", mode: "any", minRam: "", maxPower: "", tempDown: "", features: [], cellular: "", gmsl: "", mipi: "", eth: "", lifecycle: "" };
+const n = (s: string) => (s.trim() === "" || Number.isNaN(Number(s)) ? undefined : Number(s));
+const s = (v: number | undefined) => (v === undefined ? "" : String(v));
+
+export function formToReq(f: Form): Requirements {
+  const r: Requirements = {};
+  if (f.categories.length) r.category = f.categories;
+  if (f.platform) r.platform = f.platform;
+  if (f.lifecycle) r.lifecycle = f.lifecycle;
+  if (f.aiMetric && n(f.minAi) !== undefined) { r.ai_metric = f.aiMetric; r.min_ai_performance = n(f.minAi); }
+  if (f.mode !== "any") r.mode = f.mode;
+  if (n(f.minRam) !== undefined) r.min_ram_gb = n(f.minRam);
+  if (n(f.maxPower) !== undefined) r.max_power_w = n(f.maxPower);
+  if (n(f.tempDown) !== undefined) r.min_temp_c_lte = n(f.tempDown);
+  if (f.features.length) r.features = f.features;
+  if (f.cellular) r.cellular = f.cellular;
+  if (n(f.gmsl) !== undefined) r.min_gmsl_inputs = n(f.gmsl);
+  if (n(f.mipi) !== undefined) r.min_mipi_inputs = n(f.mipi);
+  if (n(f.eth) !== undefined) r.min_ethernet_ports = n(f.eth);
+  return r;
+}
+/** Requirements extracted by the assistant are shown in the form so the user can see and edit exactly what was searched. */
+export function reqToForm(r: Requirements): Form {
+  return {
+    ...EMPTY, categories: r.category ?? [], platform: r.platform ?? "", lifecycle: r.lifecycle ?? "", aiMetric: r.ai_metric ?? "", minAi: s(r.min_ai_performance),
+    mode: r.mode ?? "any", minRam: s(r.min_ram_gb), maxPower: s(r.max_power_w), tempDown: s(r.min_temp_c_lte ?? r.min_temp_c_lt), features: r.features ?? [],
+    cellular: r.cellular ?? "", gmsl: s(r.min_gmsl_inputs), mipi: s(r.min_mipi_inputs), eth: s(r.min_ethernet_ports),
+  };
+}
+const hasReq = (r: Requirements | undefined): r is Requirements => !!r && Object.keys(r).filter((k) => k !== "mode").length > 0;
+
+const EXAMPLES = ["Industrial edge AI system with four GMSL2 camera inputs", "Fanless system that works at -20°C with PoE and CAN bus", "Jetson module with at least 32 GB memory under 40 W"];
+
+export default function RecommendPage() {
+  const [nl, setNl] = useState("");
+  const [form, setForm] = useState<Form>(EMPTY);
+  const [busy, setBusy] = useState<"nl" | "form" | null>(null);
+  const [result, setResult] = useState<RecommendResponse | null>(null);
+  const [error, setError] = useState<ApiError | null>(null);
+  const [aiError, setAiError] = useState<ApiError | null>(null);
+  const [aiAnswer, setAiAnswer] = useState<ChatResponse | null>(null);
+  const [aiNote, setAiNote] = useState<string | null>(null);
+  const meta = useAsync((sg) => api.meta(sg), []);
+  const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((x) => ({ ...x, [k]: v }));
+
+  const run = async (req: Requirements, from: "nl" | "form") => {
+    setBusy(from); setError(null);
+    try { setResult(await api.recommend(req)); } catch (e) { setError(e as ApiError); setResult(null); } finally { setBusy(null); }
+  };
+  const submitForm = () => { setAiAnswer(null); setAiNote(null); const r = formToReq(form); if (!hasReq(r)) { setError(new ApiError(422, "NO_REQUIREMENTS", "Provide at least one requirement.")); return; } run(r, "form"); };
+
+  const askAi = async () => {
+    if (!nl.trim()) return;
+    setBusy("nl"); setAiError(null); setAiAnswer(null); setAiNote(null); setError(null);
+    try {
+      const r = await api.chat(nl.trim(), []);
+      setAiAnswer(r);
+      const req = r.understanding.requirements as Requirements | undefined;
+      if (hasReq(req) && ["recommend", "filter", "rank"].includes(r.intent)) {
+        setForm(reqToForm(req));
+        await run(req, "nl");
+      } else setAiNote("The assistant answered but didn't extract searchable requirements. Refine your description or use the form below.");
+    } catch (e) { setAiError(e as ApiError); } finally { setBusy((b) => (b === "nl" ? null : b)); }
+  };
+
+  const chk = <T extends string>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
+  const full = result?.recommendations.filter((r) => r.fit === "FULL_MATCH") ?? [];
+  return (
+    <>
+      <PageHeader title="Product recommendations" subtitle="Describe what you need. Each product is checked against the catalog: confirmed, unverifiable from the catalog, or not met — with the datasheet evidence." />
+      <section className="card mb-6 p-5">
+        <label htmlFor="nl" className="mb-2 flex items-center gap-2 text-sm font-semibold"><Sparkles className="h-4 w-4 text-nv-dark" />Describe your requirements</label>
+        <textarea id="nl" className="input min-h-[5rem]" maxLength={1000} placeholder="e.g. A rugged fanless edge AI system with four GMSL2 cameras that works at -20°C" value={nl} onChange={(e) => setNl(e.target.value)} />
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <Button variant="primary" onClick={askAi} disabled={busy !== null || !nl.trim()}>{busy === "nl" ? <Spinner className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}Find products</Button>
+          {EXAMPLES.map((x) => <button key={x} onClick={() => setNl(x)} className="rounded-full border border-ink-200 px-3 py-1 text-xs text-ink-600 hover:border-nv hover:bg-nv-tint">{x}</button>)}
+        </div>
+        {aiError && (
+          <div className="mt-3" role="status">
+            <ErrorBanner error={aiError} title={aiError.code === "LLM_RATE_LIMITED" ? "AI rate limit reached" : aiError.isLlmError ? "The AI assistant is unavailable" : undefined}>
+              <p className="mt-1 text-sm">{aiError.retryAfter ? `Retry in about ${Math.ceil(aiError.retryAfter)}s. ` : ""}You can still get recommendations with the requirement form below — it does not use the AI service.</p>
+            </ErrorBanner>
+          </div>
+        )}
+        {aiNote && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{aiNote}</p>}
+      </section>
+
+      {aiAnswer && <section className="card mb-6 p-5" aria-label="Assistant summary"><h2 className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ink-500"><Lightbulb className="h-4 w-4" />Assistant summary</h2><AssistantMessage id="rec" r={aiAnswer} onSend={(t) => setNl(t)} /></section>}
+
+      <section className="card mb-8 p-5" aria-label="Requirement form">
+        <div className="mb-4 flex items-center justify-between"><h2 className="text-sm font-semibold uppercase tracking-wide text-ink-500">Requirements</h2>{JSON.stringify(form) !== JSON.stringify(EMPTY) && <Button size="sm" variant="ghost" onClick={() => setForm(EMPTY)}>Reset</Button>}</div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <fieldset className="sm:col-span-2 lg:col-span-4"><legend className="label">Category</legend><div className="flex flex-wrap gap-x-5 gap-y-1.5">{CATEGORIES.map((c) => <label key={c} className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-[#76B900]" checked={form.categories.includes(c)} onChange={() => set("categories", chk(form.categories, c))} />{CATEGORY_LABEL[c]}</label>)}</div></fieldset>
+          <label><span className="label">Platform</span><select className="input" value={form.platform} onChange={(e) => set("platform", e.target.value)}><option value="">Any</option>{meta.data?.platforms.map((p) => <option key={p}>{p}</option>)}</select></label>
+          <label><span className="label">AI metric</span><select className="input" value={form.aiMetric} onChange={(e) => set("aiMetric", e.target.value as Form["aiMetric"])}><option value="">—</option>{Object.entries(METRIC_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+          <label><span className="label">Min. AI performance</span><input className="input" inputMode="decimal" value={form.minAi} onChange={(e) => set("minAi", e.target.value)} /></label>
+          <label><span className="label">Mode</span><select className="input" value={form.mode} onChange={(e) => set("mode", e.target.value as Form["mode"])}><option value="any">Base or Super</option><option value="base">Base</option><option value="super">Super only</option></select></label>
+          <label><span className="label">Min. memory (GB)</span><input className="input" inputMode="decimal" value={form.minRam} onChange={(e) => set("minRam", e.target.value)} /></label>
+          <label><span className="label">Max. power (W)</span><input className="input" inputMode="decimal" value={form.maxPower} onChange={(e) => set("maxPower", e.target.value)} /></label>
+          <label><span className="label">Operates down to (°C)</span><input className="input" inputMode="decimal" placeholder="-20" value={form.tempDown} onChange={(e) => set("tempDown", e.target.value)} /></label>
+          <label><span className="label">Lifecycle</span><select className="input" value={form.lifecycle} onChange={(e) => set("lifecycle", e.target.value)}><option value="">Any</option>{meta.data?.lifecycles.map((p) => <option key={p}>{p}</option>)}</select></label>
+          <label><span className="label">GMSL camera inputs ≥</span><input className="input" inputMode="numeric" value={form.gmsl} onChange={(e) => set("gmsl", e.target.value)} /></label>
+          <label><span className="label">MIPI camera inputs ≥</span><input className="input" inputMode="numeric" value={form.mipi} onChange={(e) => set("mipi", e.target.value)} /></label>
+          <label><span className="label">Ethernet ports ≥</span><input className="input" inputMode="numeric" value={form.eth} onChange={(e) => set("eth", e.target.value)} /></label>
+          <label><span className="label">Cellular</span><select className="input" value={form.cellular} onChange={(e) => set("cellular", e.target.value)}><option value="">Not required</option><option value="any">Any</option>{meta.data?.cellular.map((c) => <option key={c}>{c}</option>)}</select></label>
+          <fieldset className="sm:col-span-2 lg:col-span-4"><legend className="label">Required features</legend><div className="flex flex-wrap gap-x-5 gap-y-1.5">{Object.entries(meta.data?.features ?? {}).map(([k, v]) => <label key={k} className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-[#76B900]" checked={form.features.includes(k)} onChange={() => set("features", chk(form.features, k))} />{v}</label>)}</div></fieldset>
+        </div>
+        <div className="mt-5 flex items-center gap-3"><Button variant="dark" onClick={submitForm} disabled={busy !== null}>{busy === "form" && <Spinner className="h-4 w-4" />}Recommend from requirements</Button><span className="text-xs text-ink-400">Works without the AI service.</span></div>
+      </section>
+
+      {error && <ErrorBanner error={error} />}
+      {busy && !result && <div aria-busy="true" aria-label="Finding products" className="space-y-3">{[0, 1].map((i) => <div key={i} className="card space-y-3 p-5"><Skeleton className="h-6 w-1/3" /><Skeleton className="h-20" /></div>)}</div>}
+      {result && (
+        <section aria-label="Recommendations" className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-lg font-semibold">Results</h2><Badge tone={full.length ? "green" : "amber"}>{full.length} confirmed match{full.length === 1 ? "" : "es"}</Badge>
+            <span className="text-xs text-ink-400">from {result.evaluated} products</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5" aria-label="Requirements applied">{result.requirements_applied.map((r) => <Badge key={r} tone="dark">{r}</Badge>)}</div>
+          {result.recommendations.length === 0 && <EmptyState title="No products to recommend">Nothing in the catalog meets or partially meets these requirements. Try relaxing one.</EmptyState>}
+          {full.length === 0 && result.recommendations.length > 0 && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">No product is fully confirmed by the catalog. The candidates below need verification or miss a requirement.</p>}
+          {result.recommendations.map((r) => <RecommendationCard key={r.product.product_id} rec={r} />)}
+          <ul className="space-y-1 text-xs text-ink-400">{result.notes.map((x) => <li key={x}>{x}</li>)}</ul>
+        </section>
+      )}
+    </>
+  );
+}

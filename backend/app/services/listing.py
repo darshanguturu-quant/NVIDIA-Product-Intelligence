@@ -33,11 +33,15 @@ def run_query(catalog: Catalog, query: ProductQuery) -> ProductList:
     tokens = tokenize(query.q) if query.q else []
     has_criteria = bool(query.active().keys() - {"q"})
     items: list[Product] = []
+    scores: dict[str, float] = {}
     unverified: list[UnverifiedItem] = []
     crit: dict = {}
     for p in catalog.products.values():
-        if tokens and search_product(p, tokens) is None:
-            continue
+        if tokens:
+            hit = search_product(p, tokens)
+            if hit is None:
+                continue
+            scores[p.product_id] = hit[0]
         if has_criteria:
             res = evaluate(p, query)
             if any(r.status == "NOT_MET" for r in res):
@@ -49,7 +53,9 @@ def run_query(catalog: Catalog, query: ProductQuery) -> ProductList:
                 continue
             crit[p.product_id] = [pr.criterion_out(r) for r in res]
         items.append(p)
-    if query.sort == "name":
+    if query.sort == "relevance":  # text-search score (falls back to name order when there is no q)
+        items.sort(key=lambda p: (-scores.get(p.product_id, 0), p.name.lower()))
+    elif query.sort == "name":
         items.sort(key=lambda p: p.name.lower(), reverse=query.order == "desc")
     else:
         have = [(p, _sort_value(p, query.sort)) for p in items]

@@ -86,3 +86,34 @@ all other endpoints keep working.
 Request: `{"message": "...", "history": [{"role": "user", "content": "..."}]}`. Response includes `answer`
 (markdown with `[n]` citations, **Limitations**, **Sources**), `intent`, `products`, `sources` (datasheet file + page +
 attribute + value), `limitations`, `grounding`, `clarification` and a `trace`. Tests mock Groq and use no credits.
+
+## Frontend (React + TypeScript + Vite + Tailwind)
+Separate app in `frontend/`; it only talks to the FastAPI backend over REST (`/api`, proxied by Vite in development).
+No product data is hardcoded, no business logic is duplicated, and no API keys exist in the browser (Groq is called by the backend only).
+
+**Run locally** (two terminals, from the project root):
+```bash
+# 1) backend
+cd backend && .venv\Scripts\activate && uvicorn app.main:app --reload --port 8000
+# 2) frontend (Node 18+)
+cd frontend
+npm install
+npm run dev            # http://localhost:5173
+```
+Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 32 tests).
+Set `VITE_BACKEND_URL` to point the dev proxy at a different backend (default `http://127.0.0.1:8000`).
+
+| Page | Route | Backend |
+|---|---|---|
+| AI Assistant (chat, history, citations, limitations, sources) | `/` | `POST /api/assistant/chat`, `GET /api/assistant/status` |
+| Catalog (search, filters, sort) and product detail | `/catalog`, `/catalog/:id` | `GET /api/products`, `/api/products/{id}`, `/api/meta/filters`, `/api/datasheets/{id}` |
+| Compare 2-6 products | `/compare?ids=a,b` | `GET /api/products`, `POST /api/compare` |
+| Recommendations (natural language + requirement form) | `/recommend` | `POST /api/assistant/chat` (requirement extraction), `POST /api/recommend` |
+
+If Groq is missing, rate limited or down, the assistant shows the backend's error code and message (with a retry countdown for
+rate limits) and never an invented answer; Catalog, Compare and the Recommend form keep working because they use only deterministic endpoints.
+
+**Testing without a Groq key** (development only; clearly separate from the real backend):
+`python scripts/dev_mock_assistant.py` runs the real backend on port 8001 with a scripted fake LLM; start the UI against it with
+`set VITE_BACKEND_URL=http://127.0.0.1:8001 && npm run dev`. Test fixtures: `frontend/src/test/fixtures/real` (real deterministic
+responses) and `.../mock-llm` (fake-LLM assistant responses); regenerate with `python scripts/gen_frontend_fixtures.py`.

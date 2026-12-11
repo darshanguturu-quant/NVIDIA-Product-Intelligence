@@ -1,0 +1,1113 @@
+{
+ "products": [
+  {
+   "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+   "name": "Jetson Orin NX 16GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Orin NX",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 3,
+   "key_specs": [
+    {
+     "spec_id": "S0228",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "16 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "16 GB",
+      "spec_id": "S0228"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0226",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "10–25 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "10–25 W",
+      "spec_id": "S0226"
+     },
+     "flag_ids": [
+      "F020"
+     ]
+    },
+    {
+     "spec_id": "S0227",
+     "spec_type": "Power",
+     "attribute": "Power Envelope, Super mode",
+     "value": "10–40 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope, Super mode",
+      "value": "10–40 W",
+      "spec_id": "S0227"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0239",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "260-pin SO-DIMM (69.6x45mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "260-pin SO-DIMM (69.6x45mm)",
+      "spec_id": "S0239"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "100 TOPS",
+     "number": 100.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0240",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "100 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "100 TOPS",
+       "spec_id": "S0240"
+      },
+      "flag_ids": [
+       "F018"
+      ]
+     }
+    },
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance, Super mode (TOPS)",
+     "value": "157 TOPS",
+     "number": 157.0,
+     "unit": "TOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "INT8",
+      "sparsity": null,
+      "mode": "super",
+      "source": "summary",
+      "text": "157 INT8 TOPS (Super mode)"
+     },
+     "spec": {
+      "spec_id": "S0242",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance, Super mode (TOPS)",
+      "value": "157 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance, Super mode (TOPS)",
+       "value": "157 TOPS",
+       "spec_id": "S0242"
+      },
+      "flag_ids": [
+       "F019"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "1.88 TFLOPS",
+     "number": 1.88,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0241",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "1.88 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "1.88 TFLOPS",
+       "spec_id": "S0241"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS, Super mode",
+     "value": "2.4 TFLOPS",
+     "number": 2.4,
+     "unit": "TFLOPS",
+     "mode": "super",
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": "super",
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS, Super mode"
+     },
+     "spec": {
+      "spec_id": "S0243",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS, Super mode",
+      "value": "2.4 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS, Super mode",
+       "value": "2.4 TFLOPS",
+       "spec_id": "S0243"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+   "name": "Jetson AGX Orin 64GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson AGX Orin",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0145",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "64 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "64 GB",
+      "spec_id": "S0145"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0144",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "15–60 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "15–60 W",
+      "spec_id": "S0144"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0155",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0155"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "275 TOPS",
+     "number": 275.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": "sparse",
+      "mode": null,
+      "source": "summary",
+      "text": "275 INT8 TOPS (sparse)"
+     },
+     "spec": {
+      "spec_id": "S0156",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "275 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "275 TOPS",
+       "spec_id": "S0156"
+      },
+      "flag_ids": [
+       "F013"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "5.3 TFLOPS",
+     "number": 5.3,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0157",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "5.3 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "5.3 TFLOPS",
+       "spec_id": "S0157"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "spec_type": "Power",
+   "attribute": "Power Envelope",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "10–25 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "10–25 W",
+      "spec_id": "S0226"
+     },
+     "flag_ids": [
+      "F020"
+     ]
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "15–60 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "15–60 W",
+      "spec_id": "S0144"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ]
+  },
+  {
+   "spec_type": "Power",
+   "attribute": "Power Envelope, Super mode",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "10–40 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope, Super mode",
+      "value": "10–40 W",
+      "spec_id": "S0227"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Memory",
+   "attribute": "Memory",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "16 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "16 GB",
+      "spec_id": "S0228"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "64 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "64 GB",
+      "spec_id": "S0145"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ]
+  },
+  {
+   "spec_type": "Memory",
+   "attribute": "Memory Type",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "LPDDR5",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory Type",
+      "value": "LPDDR5",
+      "spec_id": "S0229"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "LPDDR5",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory Type",
+      "value": "LPDDR5",
+      "spec_id": "S0146"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": false,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Memory",
+   "attribute": "Memory Bandwidth (GB/s)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "102",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory Bandwidth (GB/s)",
+      "value": "102",
+      "spec_id": "S0230"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "204.8",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory Bandwidth (GB/s)",
+      "value": "204.8",
+      "spec_id": "S0147"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ]
+  },
+  {
+   "spec_type": "Memory",
+   "attribute": "Memory Bandwidth, Super mode (GB/s)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "102",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory Bandwidth, Super mode (GB/s)",
+      "value": "102",
+      "spec_id": "S0231"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "CPU Cores",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "8",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "CPU Cores",
+      "value": "8",
+      "spec_id": "S0232"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "12",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "CPU Cores",
+      "value": "12",
+      "spec_id": "S0148"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ]
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "Tensor Cores",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "32",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Tensor Cores",
+      "value": "32",
+      "spec_id": "S0233"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "64",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Tensor Cores",
+      "value": "64",
+      "spec_id": "S0149"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ]
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "NVDLA Engines",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "2",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "NVDLA Engines",
+      "value": "2",
+      "spec_id": "S0234"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "2",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "NVDLA Engines",
+      "value": "2",
+      "spec_id": "S0150"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": false,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "GPU CUDA Cores",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "1,024",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "GPU CUDA Cores",
+      "value": "1,024",
+      "spec_id": "S0235"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "2,048",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "GPU CUDA Cores",
+      "value": "2,048",
+      "spec_id": "S0151"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ]
+  },
+  {
+   "spec_type": "Compute",
+   "attribute": "GPU Architecture",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "Ampere",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "GPU Architecture",
+      "value": "Ampere",
+      "spec_id": "S0236"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "Ampere",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "GPU Architecture",
+      "value": "Ampere",
+      "spec_id": "S0152"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": false,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Thermal",
+   "attribute": "Module Max Junction Temperature",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "105 °C",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Module Max Junction Temperature",
+      "value": "105 °C",
+      "spec_id": "S0237"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Identity",
+   "attribute": "Device Type",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "System-on-Module",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Device Type",
+      "value": "System-on-Module",
+      "spec_id": "S0238"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "System-on-Module",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Device Type",
+      "value": "System-on-Module",
+      "spec_id": "S0154"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": false,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Mechanical",
+   "attribute": "Form Factor",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "260-pin SO-DIMM (69.6x45mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "260-pin SO-DIMM (69.6x45mm)",
+      "spec_id": "S0239"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0155"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ]
+  },
+  {
+   "spec_type": "Performance",
+   "attribute": "Max AI Performance (TOPS)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "100 TOPS",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "100 TOPS",
+      "spec_id": "S0240"
+     },
+     "flag_ids": [
+      "F018"
+     ]
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "275 TOPS",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "275 TOPS",
+      "spec_id": "S0156"
+     },
+     "flag_ids": [
+      "F013"
+     ]
+    }
+   ],
+   "differs": true,
+   "directly_comparable": false,
+   "comparability_note": "Precision/sparsity basis differs or is not stated: NVIDIA_Jetson_Orin_NX_16GB: not stated; NVIDIA_Jetson_AGX_Orin_64GB: 275 INT8 TOPS (sparse)",
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Performance",
+   "attribute": "Max FP32 TFLOPS",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "1.88 TFLOPS",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max FP32 TFLOPS",
+      "value": "1.88 TFLOPS",
+      "spec_id": "S0241"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "5.3 TFLOPS",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max FP32 TFLOPS",
+      "value": "5.3 TFLOPS",
+      "spec_id": "S0157"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ]
+  },
+  {
+   "spec_type": "Performance",
+   "attribute": "Max AI Performance, Super mode (TOPS)",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "157 TOPS",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max AI Performance, Super mode (TOPS)",
+      "value": "157 TOPS",
+      "spec_id": "S0242"
+     },
+     "flag_ids": [
+      "F019"
+     ]
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Performance",
+   "attribute": "Max FP32 TFLOPS, Super mode",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "2.4 TFLOPS",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Max FP32 TFLOPS, Super mode",
+      "value": "2.4 TFLOPS",
+      "spec_id": "S0243"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compatibility",
+   "attribute": "Compute Platforms",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "NVIDIA Jetson",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Compute Platforms",
+      "value": "NVIDIA Jetson",
+      "spec_id": "S0244"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "NVIDIA Jetson",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Compute Platforms",
+      "value": "NVIDIA Jetson",
+      "spec_id": "S0158"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": false,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Compatibility",
+   "attribute": "Compute Module Families",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": true,
+     "value": "Jetson Orin NX",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Compute Module Families",
+      "value": "Jetson Orin NX",
+      "spec_id": "S0245"
+     },
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "Jetson AGX Orin",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Compute Module Families",
+      "value": "Jetson AGX Orin",
+      "spec_id": "S0159"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  },
+  {
+   "spec_type": "Thermal",
+   "attribute": "Module Max TTP Temperature",
+   "cells": [
+    {
+     "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+     "present": false,
+     "value": null,
+     "source": null,
+     "flag_ids": []
+    },
+    {
+     "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+     "present": true,
+     "value": "80 °C",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Module Max TTP Temperature",
+      "value": "80 °C",
+      "spec_id": "S0153"
+     },
+     "flag_ids": []
+    }
+   ],
+   "differs": true,
+   "directly_comparable": true,
+   "comparability_note": null,
+   "highest_product_ids": []
+  }
+ ],
+ "warnings": [
+  "4 conflict/ambiguity flag(s) apply to the compared values; see `flags`."
+ ],
+ "flags": [
+  {
+   "flag_id": "F018",
+   "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+   "severity": "AMBIGUOUS",
+   "kind": "PERF_BASIS_UNSTATED",
+   "attribute": "Max AI Performance (TOPS)",
+   "message": "'Max AI Performance (TOPS)' = 100 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+   "source_pdf": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+   "page": 1
+  },
+  {
+   "flag_id": "F019",
+   "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+   "severity": "AMBIGUOUS",
+   "kind": "PERF_FORMAT_ONLY_IN_SUMMARY",
+   "attribute": "Max AI Performance, Super mode (TOPS)",
+   "message": "Table lists 'Max AI Performance, Super mode (TOPS)' = 157 TOPS without a precision/sparsity basis; the summary qualifies it as '157 INT8 TOPS (Super mode)'. Use the summary wording for precision/sparsity.",
+   "source_pdf": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+   "page": 1
+  },
+  {
+   "flag_id": "F020",
+   "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
+   "severity": "AMBIGUOUS",
+   "kind": "SUMMARY_USES_SUPER_MODE_VALUE",
+   "attribute": "Power Envelope",
+   "message": "Summary power '10–40W' equals the Super-mode envelope (10–40 W); base mode is 10–25 W.",
+   "source_pdf": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+   "page": 1
+  },
+  {
+   "flag_id": "F013",
+   "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+   "severity": "AMBIGUOUS",
+   "kind": "PERF_FORMAT_ONLY_IN_SUMMARY",
+   "attribute": "Max AI Performance (TOPS)",
+   "message": "Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity.",
+   "source_pdf": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+   "page": 1
+  }
+ ]
+}

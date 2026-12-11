@@ -1,0 +1,504 @@
+{
+ "answer": "**Answer** By AI performance (TOPS): Jetson AGX Thor T5000 (Max AI Performance (TOPS) = 1,035 TOPS) | By FP4 AI performance (TFLOPS): Jetson AGX Thor T5000 (Max FP4 AI Performance (TFLOPS) = 2,070 TFLOPS)\n\n**Key specifications**\n- Jetson AGX Thor T5000: Max AI Performance (TOPS) = 1,035 TOPS [1]\n- Jetson T4000: Max AI Performance (TOPS) = 600 TOPS [2]\n- Jetson AGX Orin 64GB: Max AI Performance (TOPS) = 275 TOPS [3]\n- Jetson AGX Thor T5000: Max FP4 AI Performance (TFLOPS) = 2,070 TFLOPS [4]\n- Jetson T4000: Max FP4 AI Performance (TFLOPS) = 1,200 TFLOPS [5]\n\n**Limitations**\n- Jetson AGX Thor T5000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.\n- Jetson T4000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.\n- 2 product(s) in scope list no AI performance (TOPS) figure and are not ranked by it.\n- 9 product(s) in scope list no FP4 AI performance (TFLOPS) figure and are not ranked by it.\n- Each metric is ranked separately; INT8/other TOPS, FP4 TFLOPS and FP32 TFLOPS are different measures and are never converted or merged into one ranking.\n- [Ambiguous] Jetson AGX Thor T5000: 'Max AI Performance (TOPS)' = 1,035 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.\n- [Ambiguous] Jetson T4000: 'Max AI Performance (TOPS)' = 600 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.\n- [Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity.\n\n**Sources**\n[1] NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, page 1 - Max AI Performance (TOPS): 1,035 TOPS\n[2] NVIDIA_Jetson_T4000_datasheet.pdf, page 1 - Max AI Performance (TOPS): 600 TOPS\n[3] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - Max AI Performance (TOPS): 275 TOPS\n[4] NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, page 1 - Max FP4 AI Performance (TFLOPS): 2,070 TFLOPS\n[5] NVIDIA_Jetson_T4000_datasheet.pdf, page 1 - Max FP4 AI Performance (TFLOPS): 1,200 TFLOPS",
+ "intent": "rank",
+ "products": [
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Thor_T5000",
+   "name": "Jetson AGX Thor T5000",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Thor",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0179",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "128 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "128 GB",
+      "spec_id": "S0179"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0178",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "40–130 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "40–130 W",
+      "spec_id": "S0178"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "1,035 TOPS",
+     "number": 1035.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0188",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "1,035 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "1,035 TOPS",
+       "spec_id": "S0188"
+      },
+      "flag_ids": [
+       "F015"
+      ]
+     }
+    },
+    {
+     "metric": "FP4_TFLOPS",
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "2,070 TFLOPS",
+     "number": 2070.0,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP4",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP4 AI Performance (TFLOPS)"
+     },
+     "spec": {
+      "spec_id": "S0189",
+      "spec_type": "Performance",
+      "attribute": "Max FP4 AI Performance (TFLOPS)",
+      "value": "2,070 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP4 AI Performance (TFLOPS)",
+       "value": "2,070 TFLOPS",
+       "spec_id": "S0189"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "8.064 TFLOPS",
+     "number": 8.064,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0190",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "8.064 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "8.064 TFLOPS",
+       "spec_id": "S0190"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_T4000",
+   "name": "Jetson T4000",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson Thor",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0290",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "64 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "64 GB",
+      "spec_id": "S0290"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0289",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "40–70 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "40–70 W",
+      "spec_id": "S0289"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "600 TOPS",
+     "number": 600.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": null,
+      "sparsity": null,
+      "mode": null,
+      "source": "unstated",
+      "text": null
+     },
+     "spec": {
+      "spec_id": "S0299",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "600 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "600 TOPS",
+       "spec_id": "S0299"
+      },
+      "flag_ids": [
+       "F029"
+      ]
+     }
+    },
+    {
+     "metric": "FP4_TFLOPS",
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "1,200 TFLOPS",
+     "number": 1200.0,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP4",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP4 AI Performance (TFLOPS)"
+     },
+     "spec": {
+      "spec_id": "S0300",
+      "spec_type": "Performance",
+      "attribute": "Max FP4 AI Performance (TFLOPS)",
+      "value": "1,200 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP4 AI Performance (TFLOPS)",
+       "value": "1,200 TFLOPS",
+       "spec_id": "S0300"
+      },
+      "flag_ids": []
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "4.7 TFLOPS",
+     "number": 4.7,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0301",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "4.7 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "4.7 TFLOPS",
+       "spec_id": "S0301"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  },
+  {
+   "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+   "name": "Jetson AGX Orin 64GB",
+   "category": "module",
+   "category_basis": "Device Type = 'System-on-Module'",
+   "device_type": "System-on-Module",
+   "manufacturer": null,
+   "platform": "NVIDIA Jetson",
+   "module_family": "Jetson AGX Orin",
+   "product_line": null,
+   "lifecycle": null,
+   "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+   "pages": 1,
+   "flag_count": 1,
+   "key_specs": [
+    {
+     "spec_id": "S0145",
+     "spec_type": "Memory",
+     "attribute": "Memory",
+     "value": "64 GB",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Memory",
+      "value": "64 GB",
+      "spec_id": "S0145"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0144",
+     "spec_type": "Power",
+     "attribute": "Power Envelope",
+     "value": "15–60 W",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Power Envelope",
+      "value": "15–60 W",
+      "spec_id": "S0144"
+     },
+     "flag_ids": []
+    },
+    {
+     "spec_id": "S0155",
+     "spec_type": "Mechanical",
+     "attribute": "Form Factor",
+     "value": "699-pin B2B (100x87mm)",
+     "source": {
+      "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+      "page": 1,
+      "attribute": "Form Factor",
+      "value": "699-pin B2B (100x87mm)",
+      "spec_id": "S0155"
+     },
+     "flag_ids": []
+    }
+   ],
+   "figures": [
+    {
+     "metric": "AI_TOPS",
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "275 TOPS",
+     "number": 275.0,
+     "unit": "TOPS",
+     "mode": null,
+     "basis": {
+      "precision": "INT8",
+      "sparsity": "sparse",
+      "mode": null,
+      "source": "summary",
+      "text": "275 INT8 TOPS (sparse)"
+     },
+     "spec": {
+      "spec_id": "S0156",
+      "spec_type": "Performance",
+      "attribute": "Max AI Performance (TOPS)",
+      "value": "275 TOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max AI Performance (TOPS)",
+       "value": "275 TOPS",
+       "spec_id": "S0156"
+      },
+      "flag_ids": [
+       "F013"
+      ]
+     }
+    },
+    {
+     "metric": "FP32_TFLOPS",
+     "attribute": "Max FP32 TFLOPS",
+     "value": "5.3 TFLOPS",
+     "number": 5.3,
+     "unit": "TFLOPS",
+     "mode": null,
+     "basis": {
+      "precision": "FP32",
+      "sparsity": null,
+      "mode": null,
+      "source": "attribute",
+      "text": "Max FP32 TFLOPS"
+     },
+     "spec": {
+      "spec_id": "S0157",
+      "spec_type": "Performance",
+      "attribute": "Max FP32 TFLOPS",
+      "value": "5.3 TFLOPS",
+      "source": {
+       "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+       "page": 1,
+       "attribute": "Max FP32 TFLOPS",
+       "value": "5.3 TFLOPS",
+       "spec_id": "S0157"
+      },
+      "flag_ids": []
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "product_id": "NVIDIA_Jetson_AGX_Thor_T5000",
+   "product_name": "Jetson AGX Thor T5000",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+    "page": 1,
+    "attribute": "Max AI Performance (TOPS)",
+    "value": "1,035 TOPS",
+    "spec_id": "S0188"
+   }
+  },
+  {
+   "n": 2,
+   "product_id": "NVIDIA_Jetson_T4000",
+   "product_name": "Jetson T4000",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+    "page": 1,
+    "attribute": "Max AI Performance (TOPS)",
+    "value": "600 TOPS",
+    "spec_id": "S0299"
+   }
+  },
+  {
+   "n": 3,
+   "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
+   "product_name": "Jetson AGX Orin 64GB",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+    "page": 1,
+    "attribute": "Max AI Performance (TOPS)",
+    "value": "275 TOPS",
+    "spec_id": "S0156"
+   }
+  },
+  {
+   "n": 4,
+   "product_id": "NVIDIA_Jetson_AGX_Thor_T5000",
+   "product_name": "Jetson AGX Thor T5000",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+    "page": 1,
+    "attribute": "Max FP4 AI Performance (TFLOPS)",
+    "value": "2,070 TFLOPS",
+    "spec_id": "S0189"
+   }
+  },
+  {
+   "n": 5,
+   "product_id": "NVIDIA_Jetson_T4000",
+   "product_name": "Jetson T4000",
+   "source": {
+    "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+    "page": 1,
+    "attribute": "Max FP4 AI Performance (TFLOPS)",
+    "value": "1,200 TFLOPS",
+    "spec_id": "S0300"
+   }
+  }
+ ],
+ "limitations": [
+  "Jetson AGX Thor T5000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.",
+  "Jetson T4000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.",
+  "2 product(s) in scope list no AI performance (TOPS) figure and are not ranked by it.",
+  "9 product(s) in scope list no FP4 AI performance (TFLOPS) figure and are not ranked by it.",
+  "Each metric is ranked separately; INT8/other TOPS, FP4 TFLOPS and FP32 TFLOPS are different measures and are never converted or merged into one ranking.",
+  "[Ambiguous] Jetson AGX Thor T5000: 'Max AI Performance (TOPS)' = 1,035 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+  "[Ambiguous] Jetson T4000: 'Max AI Performance (TOPS)' = 600 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+  "[Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity."
+ ],
+ "grounding": {
+  "status": "verified",
+  "checks": [
+   "citations_resolve",
+   "numbers_in_evidence",
+   "unverified_not_presented_as_match"
+  ],
+  "attempts": 1
+ },
+ "clarification": null,
+ "understanding": {
+  "intent": "rank",
+  "product_names": [],
+  "requirements": {
+   "category": [
+    "module"
+   ],
+   "platform": "Jetson"
+  },
+  "rank_by": [
+   "ai_tops",
+   "fp4_tflops"
+  ],
+  "order": "desc",
+  "limit": 3
+ },
+ "trace": [
+  "understand: intent=rank",
+  "retrieve: rank -> 5 catalog facts",
+  "generate: attempts=1",
+  "verify: passed"
+ ],
+ "model": "MOCK-LLM (dev only)"
+}

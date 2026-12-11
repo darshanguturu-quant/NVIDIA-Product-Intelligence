@@ -1,0 +1,23 @@
+import { Link, Route, Routes } from "react-router-dom";
+import { Shell } from "@/components/layout/Shell";
+import { Button, EmptyState } from "@/components/ui";
+import AssistantPage from "@/pages/AssistantPage";
+import CatalogPage from "@/pages/CatalogPage";
+import ComparePage from "@/pages/ComparePage";
+import ProductDetailPage from "@/pages/ProductDetailPage";
+import RecommendPage from "@/pages/RecommendPage";
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Shell />}>
+        <Route index element={<AssistantPage />} />
+        <Route path="catalog" element={<CatalogPage />} />
+        <Route path="catalog/:id" element={<ProductDetailPage />} />
+        <Route path="compare" element={<ComparePage />} />
+        <Route path="recommend" element={<RecommendPage />} />
+        <Route path="*" element={<EmptyState title="Page not found" action={<Link to="/"><Button>Go to assistant</Button></Link>}>That page doesn't exist.</EmptyState>} />
+      </Route>
+    </Routes>
+  );
+}

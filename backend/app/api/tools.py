@@ -77,7 +77,7 @@ def filters_meta(catalog: Catalog = Depends(get_catalog)):
         "ai_metrics": {"AI_TOPS": "Max AI Performance (TOPS)", "FP4_TFLOPS": "Max FP4 AI Performance (TFLOPS)",
                        "FP32_TFLOPS": "Max FP32 TFLOPS"},
         "modes": ["any", "base", "super"],
-        "sort": ["name", "ai_tops", "fp4_tflops", "fp32_tflops", "ram_gb", "power_w"],
+        "sort": ["name", "relevance", "ai_tops", "fp4_tflops", "fp32_tflops", "ram_gb", "power_w"],
         "notes": ["AI metrics are never converted between each other.",
                   "Operating-temperature filters use 'Min/Max Operating Temp (device)' only; NVIDIA module "
                   "TTP/junction limits are not operating ranges.",
