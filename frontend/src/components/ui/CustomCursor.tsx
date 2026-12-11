@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Premium custom cursor: a glowing core, an eased ring, and a short particle trail.
+ * Minimal custom cursor: a small green dot with a tiny, barely-lagging ring and a faint glow (no particles, no trail).
  *  - Only on devices with a fine, hover-capable pointer (mouse/trackpad); touch and hybrid-touch keep the native cursor.
  *  - Disabled entirely under prefers-reduced-motion.
  *  - Never intercepts input: the layer is `pointer-events: none` and the native cursor is hidden only after the
@@ -9,7 +9,6 @@ import { useEffect, useRef, useState } from "react";
  *  - One requestAnimationFrame loop that sleeps when everything has settled; positions are written straight to the DOM,
  *    so React never re-renders while the mouse moves.
  */
-const TRAIL = 7;
 const INTERACTIVE = 'a[href], button, [role="button"], summary, select, label, input, textarea, [contenteditable="true"], [data-cursor]';
 const TEXT = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"]';
 
@@ -50,17 +49,14 @@ function CursorLayer() {
   const root = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
-  const trail = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const html = document.documentElement;
     const r = root.current, d = dot.current, g = ring.current;
     if (!r || !d || !g) return;
-    const tr = trail.current.filter(Boolean) as HTMLDivElement[];
 
     const target = { x: -100, y: -100 };
     const dotP = { x: -100, y: -100 }, ringP = { x: -100, y: -100 };
-    const pts = tr.map(() => ({ x: -100, y: -100 }));
     let raf = 0, awake = false, shown = false;
 
     const place = (el: HTMLElement, p: { x: number; y: number }) => { el.style.transform = `translate3d(${p.x}px,${p.y}px,0)`; };
@@ -68,18 +64,10 @@ function CursorLayer() {
 
     const frame = () => {
       raf = 0;
-      dotP.x += (target.x - dotP.x) * 0.6; dotP.y += (target.y - dotP.y) * 0.6;
-      ringP.x += (target.x - ringP.x) * 0.17; ringP.y += (target.y - ringP.y) * 0.17;
-      let prev = ringP, travel = Math.hypot(target.x - ringP.x, target.y - ringP.y);
-      pts.forEach((p, i) => {
-        p.x += (prev.x - p.x) * 0.32; p.y += (prev.y - p.y) * 0.32;
-        const el = tr[i];
-        place(el, p);
-        // particles only show while the cursor is travelling; they fold back into the ring when it rests
-        el.style.opacity = String(Math.min(1, travel / 70) * (1 - i / (TRAIL + 1)) * 0.55);
-        prev = p;
-      });
+      dotP.x += (target.x - dotP.x) * 0.75; dotP.y += (target.y - dotP.y) * 0.75;   // dot stays almost glued to the pointer
+      ringP.x += (target.x - ringP.x) * 0.32; ringP.y += (target.y - ringP.y) * 0.32; // ring lags just a touch
       place(d, dotP); place(g, ringP);
+      const travel = Math.hypot(target.x - ringP.x, target.y - ringP.y);
       const settled = travel < 0.15 && Math.hypot(target.x - dotP.x, target.y - dotP.y) < 0.15;
       if (!settled && !document.hidden) raf = requestAnimationFrame(frame);
       else awake = false;
@@ -90,7 +78,7 @@ function CursorLayer() {
       if (e.pointerType !== "mouse") { html.classList.remove("custom-cursor"); show(false); return; } // touch/pen: native cursor
       target.x = e.clientX; target.y = e.clientY;
       if (!shown) { // first mouse movement: start exactly under the pointer, then hide the native cursor
-        dotP.x = ringP.x = target.x; dotP.y = ringP.y = target.y; pts.forEach((p) => { p.x = target.x; p.y = target.y; });
+        dotP.x = ringP.x = target.x; dotP.y = ringP.y = target.y;
         html.classList.add("custom-cursor"); show(true);
       }
       r.dataset.state = cursorStateFor(e.target);
@@ -123,11 +111,6 @@ function CursorLayer() {
 
   return (
     <div ref={root} className="cursor-root" aria-hidden="true" data-testid="custom-cursor" style={{ pointerEvents: "none" }}>
-      {Array.from({ length: TRAIL }, (_, i) => (
-        <div key={i} ref={(el) => { trail.current[i] = el; }} className="cursor-layer" style={{ pointerEvents: "none" }}>
-          <i className="cursor-particle" style={{ width: 5 - i * 0.45, height: 5 - i * 0.45 }} />
-        </div>
-      ))}
       <div ref={ring} className="cursor-layer" style={{ pointerEvents: "none" }}><i className="cursor-ring" /></div>
       <div ref={dot} className="cursor-layer" style={{ pointerEvents: "none" }}><i className="cursor-dot" /></div>
     </div>

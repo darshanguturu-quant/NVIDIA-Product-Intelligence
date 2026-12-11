@@ -98,7 +98,7 @@ NVIDIA green is used for brand/interaction and "confirmed" states only; differen
 Motion is CSS-only (staggered entrances, hover lift, progress ring) and switches off under `prefers-reduced-motion`.
 Mobile uses an app-style bottom tab bar; all pages were checked at 390 px with no horizontal overflow.
 
-**Custom cursor** (`components/ui/CustomCursor.tsx`): a glowing core, an eased ring and a short particle trail driven by one `requestAnimationFrame` loop (sleeps at rest, no React re-renders while moving). The ring grows on links/buttons, opens into a rounded square on cards, becomes a caret bar over text fields and shrinks on press. It is enabled only for fine-pointer hover devices (touch and hybrid-touch keep the native cursor), is disabled under `prefers-reduced-motion`, never captures pointer events, keeps the native cursor until the first real mouse move, and restores it on unmount. Screenshots: `docs/screenshots/cursor-*.png`.
+**Custom cursor** (`components/ui/CustomCursor.tsx`): deliberately minimal - a 5 px green dot (almost glued to the pointer), a 22 px ring that lags slightly, and a faint glow; no particles or trail. Links, buttons and cards give a small scale change (ring x1.3, dot x1.15); text fields turn the dot into a thin caret bar; pressing nudges the ring slightly. One `requestAnimationFrame` loop that sleeps at rest (no React re-renders while moving). Enabled only for fine-pointer hover devices (touch and hybrid-touch keep the native cursor), disabled under `prefers-reduced-motion`, never captures pointer events, keeps the native cursor until the first real mouse move, and restores it on unmount. Screenshots: `docs/screenshots/cursor-*.png`.
 
 **Streaming assistant.** `POST /api/assistant/chat/stream` (server-sent events) emits the real pipeline stages as they happen
 (understand -> retrieve -> write -> verify) and then the final result. The UI shows these as live progress, then reveals the answer
@@ -304,7 +304,7 @@ The UI's 429 countdown/retry was tested with a mock only; it was not triggered i
 
 ### D. Frontend and tests
 - Frontend: `npm test` **46 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
-- Cursor: 25 additional real-browser checks passed (desktop hover states, input/typing/scroll/selection unaffected, touch and reduced-motion untouched, ~61 fps while moving, loop sleeps at rest).
+- Cursor: 27 real-browser checks passed (dot + ring only, small sizes, subtle hover scaling, input/typing/scroll/selection unaffected, touch and reduced-motion untouched, ~61 fps while moving, loop sleeps at rest).
 - Backend: `python -m pytest` **147 passed** (mocked LLM; none of these call Groq).
 
 ### E. Remaining limitations

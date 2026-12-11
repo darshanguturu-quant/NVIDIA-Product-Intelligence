@@ -70,7 +70,7 @@ describe("custom cursor", () => {
     btn.click(); expect(onClick).toHaveBeenCalledTimes(1); btn.remove();
   });
 
-  it("eases the ring behind the dot while moving, then settles and sleeps (no endless rAF loop)", () => {
+  it("is minimal: only a dot and a ring, ring lags slightly, then settles and sleeps (no endless rAF loop)", () => {
     setEnv({ fine: true, reduce: false });
     render(<CustomCursor />);
     pointer("pointermove", { x: 0, y: 0 });
@@ -79,7 +79,8 @@ describe("custom cursor", () => {
     const layers = screen.getByTestId("custom-cursor").querySelectorAll<HTMLElement>(".cursor-layer");
     const x = (el: HTMLElement) => Number(/translate3d\(([-\d.]+)px/.exec(el.style.transform)![1]);
     const ring = layers[layers.length - 2], dot = layers[layers.length - 1];
-    expect(x(dot)).toBeGreaterThan(x(ring));      // the core leads, the ring trails
+    expect(layers.length).toBe(2);                // just a dot and a ring: no particles / trail layers
+    expect(x(dot)).toBeGreaterThan(x(ring));      // the dot leads, the ring lags slightly
     expect(x(ring)).toBeLessThan(400);
     for (let i = 0; i < 80; i++) flush(1);
     expect(Math.round(x(ring))).toBe(400);        // converges on the pointer
@@ -88,7 +89,7 @@ describe("custom cursor", () => {
     expect(frames.length).toBe(1);                // ...and wakes on the next move
   });
 
-  it("changes shape on interactive elements, cards and text fields, and shrinks on press", () => {
+  it("reacts to interactive elements, cards and text fields, and to press", () => {
     setEnv({ fine: true, reduce: false });
     document.body.innerHTML = `<a href="/x" id="a">link</a><button id="b">b</button><button id="off" disabled>off</button>
       <a href="/c" data-cursor="card" id="card">card</a><input id="i"/><input type="checkbox" id="chk"/><p id="p">plain</p>`;

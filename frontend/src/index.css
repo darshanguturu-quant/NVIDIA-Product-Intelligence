@@ -68,36 +68,28 @@
 }
 
 /* ── Custom cursor (see components/ui/CustomCursor.tsx). Only active when JS adds html.custom-cursor after the
-      first real mouse movement on a fine-pointer device without reduced motion. ───────────────────────────── */
+      first real mouse movement on a fine-pointer device without reduced motion. Deliberately minimal. ─────── */
 html.custom-cursor, html.custom-cursor * { cursor: none !important; }
-.cursor-root { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; contain: layout style; transition: opacity .25s ease; }
+.cursor-root { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; contain: layout style; transition: opacity .2s ease; }
 .cursor-root[data-hidden="1"] { opacity: 0; }
 .cursor-layer { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
 .cursor-layer > i { position: absolute; display: block; border-radius: 9999px; transform: translate(-50%, -50%); pointer-events: none; }
-.cursor-particle { background: rgb(var(--accent)); box-shadow: 0 0 8px rgb(var(--accent) / .8); }
 .cursor-dot {
-  width: 6px; height: 6px; background: rgb(var(--accent));
-  box-shadow: 0 0 10px 2px rgb(var(--accent) / .75), 0 0 2px 0 rgb(255 255 255 / .6) inset;
-  transition: transform .22s cubic-bezier(.2,.8,.2,1), width .22s, height .22s, border-radius .22s, opacity .2s;
+  width: 5px; height: 5px; background: rgb(var(--accent)); box-shadow: 0 0 6px 0 rgb(var(--accent) / .55);
+  transition: transform .18s ease-out, width .18s ease-out, height .18s ease-out, border-radius .18s ease-out, opacity .15s;
 }
 .cursor-ring {
-  width: 34px; height: 34px; border: 1.5px solid rgb(var(--accent) / .55);
-  background: radial-gradient(circle, rgb(var(--accent) / .10), transparent 70%);
-  box-shadow: 0 0 26px 2px rgb(var(--accent) / .28), inset 0 0 12px rgb(var(--accent) / .12);
-  transition: transform .3s cubic-bezier(.2,.8,.2,1), width .3s cubic-bezier(.2,.8,.2,1), height .3s cubic-bezier(.2,.8,.2,1),
-              border-radius .3s cubic-bezier(.2,.8,.2,1), background-color .25s, border-color .25s, box-shadow .25s, opacity .25s;
+  width: 22px; height: 22px; border: 1px solid rgb(var(--accent) / .4); box-shadow: 0 0 12px 0 rgb(var(--accent) / .16);
+  transition: transform .2s ease-out, border-color .2s, box-shadow .2s, opacity .15s;
 }
-html:not(.dark) .cursor-ring { border-color: rgb(var(--accent-strong) / .55); box-shadow: 0 0 20px 0 rgb(var(--accent) / .22), inset 0 0 10px rgb(var(--accent) / .10); }
-html:not(.dark) .cursor-dot { background: rgb(var(--accent-strong)); box-shadow: 0 0 8px 1px rgb(var(--accent) / .6); }
+html:not(.dark) .cursor-dot { background: rgb(var(--accent-strong)); box-shadow: 0 0 5px 0 rgb(var(--accent) / .45); }
+html:not(.dark) .cursor-ring { border-color: rgb(var(--accent-strong) / .4); box-shadow: 0 0 10px 0 rgb(var(--accent) / .12); }
 
-/* hover states: links/buttons grow and brighten; cards open into a soft rounded square; text fields become a caret bar */
-.cursor-root[data-state="link"] .cursor-ring { transform: translate(-50%, -50%) scale(1.5); border-color: rgb(var(--accent) / .95); background-color: rgb(var(--accent) / .12); box-shadow: 0 0 34px 4px rgb(var(--accent) / .4); }
-.cursor-root[data-state="link"] .cursor-dot { transform: translate(-50%, -50%) scale(.55); }
-.cursor-root[data-state="card"] .cursor-ring { width: 56px; height: 56px; border-radius: 18px; border-color: rgb(var(--accent) / .8); background-color: rgb(var(--accent) / .08); }
-.cursor-root[data-state="card"] .cursor-dot { transform: translate(-50%, -50%) scale(1.25); }
-.cursor-root[data-state="text"] .cursor-ring { width: 2px; height: 26px; border-radius: 2px; border-width: 0; background: rgb(var(--accent)); box-shadow: 0 0 12px 1px rgb(var(--accent) / .6); }
-.cursor-root[data-state="text"] .cursor-dot { opacity: 0; }
-.cursor-root[data-down="1"] .cursor-ring { transform: translate(-50%, -50%) scale(.78); }
-.cursor-root[data-down="1"][data-state="link"] .cursor-ring { transform: translate(-50%, -50%) scale(1.2); }
-.cursor-root[data-down="1"] .cursor-dot { transform: translate(-50%, -50%) scale(.8); }
+/* hover: a small scale change only (links/buttons and cards); a caret-like bar over text fields; slight press */
+.cursor-root[data-state="link"] .cursor-ring, .cursor-root[data-state="card"] .cursor-ring { transform: translate(-50%, -50%) scale(1.3); border-color: rgb(var(--accent) / .75); box-shadow: 0 0 14px 0 rgb(var(--accent) / .24); }
+.cursor-root[data-state="link"] .cursor-dot, .cursor-root[data-state="card"] .cursor-dot { transform: translate(-50%, -50%) scale(1.15); }
+.cursor-root[data-state="text"] .cursor-ring { opacity: 0; }
+.cursor-root[data-state="text"] .cursor-dot { width: 2px; height: 16px; border-radius: 2px; }
+.cursor-root[data-down="1"] .cursor-ring { transform: translate(-50%, -50%) scale(.88); }
+.cursor-root[data-down="1"][data-state="link"] .cursor-ring, .cursor-root[data-down="1"][data-state="card"] .cursor-ring { transform: translate(-50%, -50%) scale(1.12); }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-root { display: none !important; } html.custom-cursor, html.custom-cursor * { cursor: auto !important; } }
