@@ -1,0 +1,34 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api import products, tools
+from app.core.config import get_settings
+from app.core.errors import install_error_handlers
+from app.services.catalog import Catalog
+
+DESCRIPTION = """
+Deterministic REST API over the validated NVIDIA product catalog (Excel).
+Every specification is returned verbatim with its datasheet filename and page. No LLM is used here.
+Performance metrics (INT8 TOPS, FP4 TFLOPS, FP32 TFLOPS), sparse/dense and Base/Super figures are never merged,
+and NVIDIA modules are never mixed with complete third-party systems.
+"""
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.catalog = Catalog.load(get_settings().catalog_file)  # fail fast if invalid
+    yield
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(title="NVIDIA Marketplace Catalog API", version="0.1.0", description=DESCRIPTION, lifespan=lifespan)
+    app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_list, allow_methods=["*"], allow_headers=["*"])
+    install_error_handlers(app)
+    app.include_router(products.router, prefix="/api")
+    app.include_router(tools.router, prefix="/api")
+    return app
+
+
+app = create_app()
