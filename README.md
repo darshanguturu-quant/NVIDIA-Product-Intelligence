@@ -57,3 +57,32 @@ Behaviour to know: filters return only products whose requirement is **confirmed
 cannot verify (e.g. no operating temperature for NVIDIA modules, no GMSL row) are listed under `unverified`,
 never silently accepted or rejected. Errors use `{"error": {"code", "message", "details"}}` (404 unknown id,
 422 unsupported/invalid filter).
+
+## AI assistant (Groq)
+`POST /api/assistant/chat` answers natural-language questions. Architecture:
+
+```
+question -> Groq (intent + structured requirements, JSON only; never answers)
+         -> existing deterministic services (search / filter / rank / compare / recommend) over the Excel catalog
+         -> evidence = catalog facts with ids, statuses (CONFIRMED / UNVERIFIED / NOT_MET) and backend warnings
+         -> Groq (phrases the answer from the evidence only)
+         -> backend verification (every cited id exists, every number appears in the evidence,
+            unverified products never presented as matches) -> numbered citations + Limitations + Sources
+```
+If verification fails twice the answer is rebuilt directly from catalog values (`grounding.status = template_fallback`).
+If Groq is unavailable the endpoint returns a structured error (`LLM_RATE_LIMITED` 429, `LLM_TIMEOUT` 504,
+`LLM_NOT_CONFIGURED` / `LLM_UNREACHABLE` / `LLM_AUTH_FAILED` / `LLM_MODEL_UNAVAILABLE` 503) and never an invented answer;
+all other endpoints keep working.
+
+**Setup**
+1. Create a free key at https://console.groq.com/keys.
+2. `copy backend\.env.example backend\.env` and set `GROQ_API_KEY=...` (`.env` is git-ignored; the key never reaches the frontend).
+3. Check the model: `python scripts/check_groq.py` (or `GET /api/assistant/status`). `GROQ_MODEL` defaults to
+   `openai/gpt-oss-120b`. Groq's docs list `llama-3.3-70b-versatile` / `llama-3.1-8b-instant` as both production and
+   shut down (08/16/26), so confirm what your account offers and set `GROQ_MODEL` accordingly (e.g. `openai/gpt-oss-20b`).
+4. Free-tier limits are small (a few thousand tokens/minute); each question makes two Groq calls. A 429 is returned
+   with `retry_after_seconds`.
+
+Request: `{"message": "...", "history": [{"role": "user", "content": "..."}]}`. Response includes `answer`
+(markdown with `[n]` citations, **Limitations**, **Sources**), `intent`, `products`, `sources` (datasheet file + page +
+attribute + value), `limitations`, `grounding`, `clarification` and a `trace`. Tests mock Groq and use no credits.

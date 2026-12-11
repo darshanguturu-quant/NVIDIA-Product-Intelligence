@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -12,6 +13,11 @@ class Settings(BaseSettings):
 
     catalog_path: Path = PROJECT_ROOT / "data" / "nvidia_product_catalog.xlsx"
     datasheet_dir: Path = PROJECT_ROOT / "datasheets"
+    groq_api_key: SecretStr | None = None
+    groq_model: str = "openai/gpt-oss-120b"
+    groq_timeout_s: float = 25.0
+    groq_max_attempts: int = 3
+
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     def resolved(self, p: Path) -> Path:

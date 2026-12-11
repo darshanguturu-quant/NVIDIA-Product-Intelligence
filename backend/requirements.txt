@@ -2,6 +2,7 @@ fastapi>=0.115,<1
 uvicorn[standard]>=0.30
 pydantic>=2.9,<3
 pydantic-settings>=2.5
+groq>=1.0,<2
 openpyxl>=3.1
 # tests
 pytest>=8

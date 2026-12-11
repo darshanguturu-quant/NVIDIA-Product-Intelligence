@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.schemas.common import ProductSummary, SourceRef
+
+
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=4000)
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+    history: list[ChatTurn] = Field([], max_length=10, description="Previous turns (oldest first) for follow-ups")
+
+
+class Citation(BaseModel):
+    n: int = Field(description="Footnote number used as [n] in the answer")
+    product_id: str
+    product_name: str
+    source: SourceRef
+
+
+class ClarificationOption(BaseModel):
+    product_id: str
+    name: str
+
+
+class Clarification(BaseModel):
+    question: str
+    options: list[ClarificationOption] = []
+
+
+class Grounding(BaseModel):
+    status: Literal["verified", "template_fallback", "deterministic"] = Field(
+        description="verified = LLM wording passed numeric/citation/status checks; template_fallback = LLM wording "
+                    "rejected, answer built directly from catalog values; deterministic = no LLM wording needed")
+    checks: list[str] = []
+    attempts: int = 0
+
+
+class ChatResponse(BaseModel):
+    answer: str = Field(description="Markdown: answer with [n] citations, then Limitations and Sources")
+    intent: str
+    products: list[ProductSummary] = []
+    sources: list[Citation] = []
+    limitations: list[str] = []
+    grounding: Grounding
+    clarification: Clarification | None = None
+    understanding: dict = {}
+    trace: list[str] = []
+    model: str | None = None
+
+
+class AssistantStatus(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+    configured: bool
+    model: str
+    model_available: bool | None = Field(None, description="null when it could not be checked")
+    available_models: list[str] = []
+    message: str
