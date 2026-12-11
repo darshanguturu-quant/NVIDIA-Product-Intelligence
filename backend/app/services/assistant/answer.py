@@ -15,6 +15,12 @@ STRICT RULES
 1. Use ONLY facts in EVIDENCE_JSON. Never use outside knowledge. Never invent, estimate, round, convert or calculate any
    number, unit, product or specification. Copy values exactly as written (e.g. "275 TOPS", "10-25 W").
 2. Cite every stated specification with its id in square brackets, e.g. "AGX Orin 64GB has 64 GB [S0123]".
+   Put the id directly after EACH value, in the SAME sentence. An id supports only the value of that fact: if a sentence
+   mentions two figures (e.g. TOPS and FP4 TFLOPS, or two products) cite the fact for each figure. Never cite a fact for a
+   number it does not contain; if there is no fact for a number, do not state the number.
+   This applies to EVERY section including **Explanation**: any sentence containing a number must carry the id of the
+   fact containing it, or restate no number (say "the minimum operating temperature" instead of repeating "-25 C").
+   Always use plain ASCII brackets like [S0123], one id per bracket.
 3. Keep INT8 / FP4 / FP32, sparse / dense and Base / Super distinctions exactly as written; a TOPS figure, an FP4 TFLOPS figure
    and an FP32 TFLOPS figure are different measures - never compare or merge them. If a basis is "not stated", say so.
 4. Products with status UNVERIFIED or NOT_MET are NOT matches. Never present them as confirmed. Mention them only to say
@@ -34,6 +40,13 @@ _HEDGE = re.compile(r"unverif|not verif|cannot|can't|could not|couldn't|not conf
                     r"\bno\b|not listed|not stated|lack|missing|pending|not a confirmed|isn't|is not|are not|without", re.I)
 
 
+def normalize_citations(text: str) -> str:
+    """Models vary the bracket style: 【S0061】, [S0061, S0062], (S0061). Normalise to [S0061][S0062] (format only)."""
+    t = re.sub(r"[\u3010\u3014\uFF3B]|\u3011|\u3015|\uFF3D", lambda m: "[" if m.group(0) in "\u3010\u3014\uFF3B" else "]", text)
+    t = re.sub(r"[\[(]\s*(S\d{3,5}(?:\s*[,;]\s*S\d{3,5})+)\s*[\])]", lambda m: "".join(f"[{x}]" for x in re.findall(r"S\d{3,5}", m.group(1))), t)
+    return re.sub(r"\((S\d{3,5})\)", r"[\1]", t)
+
+
 def payload(ev: Evidence, question: str) -> str:
     d = {"question": question, "intent": ev.intent, "headline": ev.headline, "facts": ev.facts,
          "sections": ev.sections, "product_status": ev.statuses, "limitations": ev.limitations, "counts": ev.counts}
@@ -50,8 +63,20 @@ def _nums(text: str) -> set[float]:
     return out
 
 
+def _sentences(text: str) -> list[str]:
+    """Claims: one per line / sentence. A citation at the end of a sentence belongs to that sentence only."""
+    out = []
+    for line in text.split("\n"):
+        out += [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z*\[(])", line) if x.strip()]
+    return out
+
+
 def verify(answer: str, ev: Evidence, question: str) -> list[str]:
-    """Deterministic grounding checks. Returns problems (empty = pass)."""
+    """Deterministic grounding checks. Returns problems (empty = pass).
+
+    Claim-level citation rule: every number in a sentence must appear in the value/attribute/basis of a fact CITED IN THAT
+    SAME SENTENCE (or be a product-name digit, a number from the question, or a backend count). A citation therefore can
+    never vouch for a figure it does not contain."""
     problems = []
     cited = set(_CITE.findall(answer))
     unknown = sorted(c for c in cited if c not in ev.specs)
@@ -59,12 +84,19 @@ def verify(answer: str, ev: Evidence, question: str) -> list[str]:
         problems.append(f"cites unknown ids {unknown}")
     if ev.facts and not cited:
         problems.append("no [S...] citations")
-    body = re.sub(r"(?m)^\s*\d+[.)]\s", "", _CITE.sub("", answer))
-    allowed = _nums(payload(ev, question)) | _nums(question) | {float(v) for v in ev.counts.values()}
-    allowed |= {1.0, 2.0}  # "1 of 2" style ordinals/plurals are not specifications
-    bad = sorted(n for n in _nums(body) if n not in allowed)
-    if bad:
-        problems.append(f"numbers not in the evidence: {bad}")
+    notes = {f["id"]: f.get("note") or "" for f in ev.facts}
+    names = " ".join({p.name for p in ev.products} | {f["product"] for f in ev.facts} | set(ev.statuses))
+    free = _nums(question) | _nums(names) | {float(v) for v in ev.counts.values()} | {1.0, 2.0}
+    for sent in _sentences(answer):
+        ids = [c for c in _CITE.findall(sent) if c in ev.specs]
+        supported = set()
+        for c in ids:
+            sp = ev.specs[c]
+            supported |= _nums(f"{sp.value or ''} {sp.attribute} {notes.get(c, '')}")
+        body = re.sub(r"^\s*\d+[.)]\s", "", _CITE.sub("", sent))
+        bad = sorted(n for n in _nums(body) if n not in supported and n not in free)
+        if bad:
+            problems.append(f"claim not supported by its own citation(s): numbers {bad} in \"{sent.strip()[:90]}\"")
     bad_status = [n for n, s in ev.statuses.items() if s != "CONFIRMED"]
     for sent in re.split(r"(?<=[.!?\n])\s+", answer):
         for name in bad_status:
@@ -80,7 +112,7 @@ def generate(llm: LLM, ev: Evidence, question: str) -> tuple[str | None, list[st
     problems: list[str] = []
     for attempt in (1, 2):
         try:
-            text = str(extract_json(llm.complete(msgs, json_mode=True, max_tokens=1200)).get("answer", "")).strip()
+            text = normalize_citations(str(extract_json(llm.complete(msgs, json_mode=True, max_tokens=1200)).get("answer", ""))).strip()
         except LLMError as e:
             if e.kind != "bad_output":
                 raise
@@ -91,7 +123,8 @@ def generate(llm: LLM, ev: Evidence, question: str) -> tuple[str | None, list[st
                 return text, [], attempt
         msgs = msgs[:2] + [{"role": "user", "content":
                             "Your answer failed verification: " + "; ".join(problems) +
-                            ". Rewrite using only the evidence, citing ids, with no new numbers."}]
+                            ". Rewrite using only the evidence. Use ASCII brackets like [S0123]; put each id in the same sentence as the number it supports, "
+                            "or leave the number out."}]
     return None, problems, 2
 
 

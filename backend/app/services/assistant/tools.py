@@ -141,7 +141,7 @@ def _compare(catalog: Catalog, u: Understanding) -> Evidence:
         ev.add_product(p)
     rows, n = [], 0
     for row in r.rows:
-        if not row.differs or n >= 22:
+        if not row.differs or n >= 18:
             continue
         n += 1
         vals = {}
@@ -149,7 +149,7 @@ def _compare(catalog: Catalog, u: Understanding) -> Evidence:
             if c.present:
                 ev.fact(catalog.specs[c.source.spec_id], p)
             vals[p.name] = c.value
-        rows.append({"attribute": row.attribute, "values": vals, "directly_comparable": row.directly_comparable,
+        rows.append({"attribute": row.attribute, **({} if row.directly_comparable else {"directly_comparable": False}),
                      **({"note": row.comparability_note} if row.comparability_note else {})})
         if not row.directly_comparable:
             ev.limit(f"'{row.attribute}' is not directly comparable: {row.comparability_note}")

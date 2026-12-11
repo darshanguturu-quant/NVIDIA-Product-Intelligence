@@ -11,6 +11,7 @@ import path from "node:path";
 const UI = process.env.UI_URL ?? "http://localhost:5173";
 const OUT = process.env.OUT ?? path.resolve("..", "docs", "live_demo_ui");
 const ALLOW_MOCK = process.env.ALLOW_MOCK === "1";
+const DELAY_MS = Number(process.env.DELAY_MS ?? 35000);
 const QUESTIONS = [
   ["Product lookup", "Which NVIDIA Jetson module offers the highest AI performance?"],
   ["Product comparison", "Compare Jetson Orin NX 16GB and AGX Orin 64GB"],
@@ -61,7 +62,7 @@ for (const [category, q] of QUESTIONS) {
   await page.screenshot({ path: `${OUT}-${results.queries.length + 1}.png` });
   results.queries.push(rec);
   console.log(`${outcome.padEnd(8)} ${String(seconds).padStart(6)}s  ${category}`);
-  await page.waitForTimeout(8000); // stay friendly to free-tier rate limits
+  await page.waitForTimeout(DELAY_MS); // stay friendly to free-tier rate limits (a real 429 was observed at 8 s gaps)
 }
 await browser.close();
 fs.writeFileSync(`${OUT}.json`, JSON.stringify({ ...results }, null, 1));

@@ -1,0 +1,214 @@
+{
+ "run_at": "2026-12-11T20:51:48+00:00",
+ "base": "http://127.0.0.1:8000",
+ "model": "openai/gpt-oss-120b",
+ "mock": false,
+ "queries": [
+  {
+   "category": "Product lookup",
+   "question": "Which NVIDIA Jetson module offers the highest AI performance?",
+   "http_status": 200,
+   "seconds": 2.36,
+   "intent": "rank",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "verified",
+    "checks": [
+     "citations_resolve",
+     "numbers_in_evidence",
+     "unverified_not_presented_as_match"
+    ],
+    "attempts": 2
+   },
+   "answer": "**Answer** – The Jetson AGX Thor T5000 provides the highest AI performance, with a maximum of 1,035 TOPS [1] and 2,070 TFLOPS FP4 performance [2].\n**Key specifications**\n- Max AI Performance (TOPS): 1,035 TOPS (basis not stated) [1]\n- Max FP4 AI Performance (TFLOPS): 2,070 TFLOPS [2]\n**Explanation** – In the TOPS ranking, the AGX Thor T5000 is ranked #1, ahead of the Jetson T4000 (600 TOPS) [3] and Jetson AGX Orin 64GB (275 TOPS) [4]; it also leads the FP4 TFLOPS ranking, surpassing the Jetson T4000 (1,200 TFLOPS) [5].\n\n**Limitations**\n- Jetson AGX Thor T5000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.\n- Jetson T4000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.\n- 2 product(s) in scope list no AI performance (TOPS) figure and are not ranked by it.\n- 9 product(s) in scope list no FP4 AI performance (TFLOPS) figure and are not ranked by it.\n- Each metric is ranked separately; INT8/other TOPS, FP4 TFLOPS and FP32 TFLOPS are different measures and are never converted or merged into one ranking.\n- [Ambiguous] Jetson AGX Thor T5000: 'Max AI Performance (TOPS)' = 1,035 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.\n- [Ambiguous] Jetson T4000: 'Max AI Performance (TOPS)' = 600 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.\n- [Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity.\n\n**Sources**\n[1] NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, page 1 - Max AI Performance (TOPS): 1,035 TOPS\n[2] NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, page 1 - Max FP4 AI Performance (TFLOPS): 2,070 TFLOPS\n[3] NVIDIA_Jetson_T4000_datasheet.pdf, page 1 - Max AI Performance (TOPS): 600 TOPS\n[4] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - Max AI Performance (TOPS): 275 TOPS\n[5] NVIDIA_Jetson_T4000_datasheet.pdf, page 1 - Max FP4 AI Performance (TFLOPS): 1,200 TFLOPS",
+   "sources": [
+    {
+     "n": 1,
+     "product": "Jetson AGX Thor T5000",
+     "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "1,035 TOPS",
+     "spec_id": "S0188"
+    },
+    {
+     "n": 2,
+     "product": "Jetson AGX Thor T5000",
+     "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "2,070 TFLOPS",
+     "spec_id": "S0189"
+    },
+    {
+     "n": 3,
+     "product": "Jetson T4000",
+     "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "600 TOPS",
+     "spec_id": "S0299"
+    },
+    {
+     "n": 4,
+     "product": "Jetson AGX Orin 64GB",
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "275 TOPS",
+     "spec_id": "S0156"
+    },
+    {
+     "n": 5,
+     "product": "Jetson T4000",
+     "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "1,200 TFLOPS",
+     "spec_id": "S0300"
+    }
+   ],
+   "limitations": [
+    "Jetson AGX Thor T5000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.",
+    "Jetson T4000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.",
+    "2 product(s) in scope list no AI performance (TOPS) figure and are not ranked by it.",
+    "9 product(s) in scope list no FP4 AI performance (TFLOPS) figure and are not ranked by it.",
+    "Each metric is ranked separately; INT8/other TOPS, FP4 TFLOPS and FP32 TFLOPS are different measures and are never converted or merged into one ranking.",
+    "[Ambiguous] Jetson AGX Thor T5000: 'Max AI Performance (TOPS)' = 1,035 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+    "[Ambiguous] Jetson T4000: 'Max AI Performance (TOPS)' = 600 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+    "[Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity."
+   ],
+   "products": [
+    "NVIDIA_Jetson_AGX_Thor_T5000",
+    "NVIDIA_Jetson_T4000",
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=rank",
+    "retrieve: rank -> 5 catalog facts",
+    "generate: attempts=2",
+    "verify: passed"
+   ],
+   "understanding": {
+    "intent": "rank",
+    "product_names": [],
+    "requirements": {
+     "category": [
+      "module"
+     ],
+     "platform": "Jetson"
+    },
+    "rank_by": [
+     "ai_tops",
+     "fp4_tflops"
+    ],
+    "order": "desc",
+    "limit": 3
+   }
+  },
+  {
+   "category": "Product comparison",
+   "question": "Compare Jetson Orin NX 16GB and AGX Orin 64GB",
+   "http_status": 429,
+   "seconds": 4.76,
+   "error": {
+    "code": "LLM_RATE_LIMITED",
+    "message": "Groq rate limit reached (free tier).",
+    "details": {
+     "retry_after_seconds": 23.0,
+     "deterministic_endpoints": [
+      "/api/products",
+      "/api/compare",
+      "/api/recommend",
+      "/api/search"
+     ]
+    }
+   },
+   "retry_after_header": null
+  },
+  {
+   "category": "Technical filtering",
+   "question": "Which products operate below -20°C?",
+   "http_status": 429,
+   "seconds": 1.17,
+   "error": {
+    "code": "LLM_RATE_LIMITED",
+    "message": "Groq rate limit reached (free tier).",
+    "details": {
+     "retry_after_seconds": 11.0,
+     "deterministic_endpoints": [
+      "/api/products",
+      "/api/compare",
+      "/api/recommend",
+      "/api/search"
+     ]
+    }
+   },
+   "retry_after_header": null
+  },
+  {
+   "category": "Product recommendation",
+   "question": "Recommend an industrial edge AI system supporting four GMSL2 camera inputs",
+   "http_status": 429,
+   "seconds": 1.96,
+   "error": {
+    "code": "LLM_RATE_LIMITED",
+    "message": "Groq rate limit reached (free tier).",
+    "details": {
+     "retry_after_seconds": 12.0,
+     "deterministic_endpoints": [
+      "/api/products",
+      "/api/compare",
+      "/api/recommend",
+      "/api/search"
+     ]
+    }
+   },
+   "retry_after_header": null
+  },
+  {
+   "category": "Unanswerable query",
+   "question": "What is the price of Jetson AGX Orin 64GB?",
+   "http_status": 200,
+   "seconds": 11.89,
+   "intent": "spec_lookup",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "verified",
+    "checks": [
+     "citations_resolve",
+     "numbers_in_evidence",
+     "unverified_not_presented_as_match"
+    ],
+    "attempts": 1
+   },
+   "answer": "**Answer** - The catalog does not provide a price for the Jetson AGX Orin 64GB.\n\n**Key specifications** - None available for price.\n\n**Explanation** - The requested price attribute is not listed in the catalog for this product.\n\n**Limitations**\n- The catalog has no 'price' for Jetson AGX Orin 64GB. Attributes available for it: CPU Cores, Compute Module Families, Compute Platforms, Device Type, Form Factor, GPU Architecture, GPU CUDA Cores, Max AI Performance (TOPS), Max FP32 TFLOPS, Memory, Memory Bandwidth (GB/s), Memory Type, Module Max TTP Temperature, NVDLA Engines....",
+   "sources": [],
+   "limitations": [
+    "The catalog has no 'price' for Jetson AGX Orin 64GB. Attributes available for it: CPU Cores, Compute Module Families, Compute Platforms, Device Type, Form Factor, GPU Architecture, GPU CUDA Cores, Max AI Performance (TOPS), Max FP32 TFLOPS, Memory, Memory Bandwidth (GB/s), Memory Type, Module Max TTP Temperature, NVDLA Engines...."
+   ],
+   "products": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=spec_lookup",
+    "retrieve: spec_lookup -> 0 catalog facts",
+    "generate: attempts=1",
+    "verify: passed"
+   ],
+   "understanding": {
+    "intent": "spec_lookup",
+    "product_names": [
+     "Jetson AGX Orin 64GB"
+    ],
+    "attribute": "price",
+    "requirements": {},
+    "rank_by": [],
+    "order": "desc",
+    "limit": 3
+   }
+  }
+ ]
+}

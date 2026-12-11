@@ -46,7 +46,13 @@ class MockLLM:
                     return json.dumps(u)
             return json.dumps({"intent": "out_of_scope"})
         ev = json.loads(messages[1]["content"].split("EVIDENCE_JSON:\n")[1].split("\n\nWrite")[0])
-        lines = [f"**Answer** {ev['headline']}", "", "**Key specifications**"]
+        head = ev["headline"]
+        import re
+        bare = head
+        for name in {f["product"] for f in ev["facts"]} | set(ev["product_status"]):
+            bare = bare.replace(name, "")
+        lead = head if not re.search(r"\d", bare) else "The cited catalog values answer the question."
+        lines = [f"**Answer** {lead}", "", "**Key specifications**"]
         for f in ev["facts"][:10]:
             st = ev["product_status"].get(f["product"], "CONFIRMED")
             tail = "" if st == "CONFIRMED" else " (not a confirmed match; could not be verified)"

@@ -1,6 +1,6 @@
 """Run the five demo questions against the RUNNING backend with the REAL Groq API and record what actually happens.
 
-    python scripts/live_demo.py                  # backend on http://127.0.0.1:8000, 8 s between questions
+    python scripts/live_demo.py                  # backend on http://127.0.0.1:8000, 35 s between questions
     python scripts/live_demo.py --burst 12       # additionally fire 12 rapid requests to observe real rate limiting
 
 Refuses to run (exit 2) unless Groq is configured and the configured model is confirmed available, so a mock or an
@@ -70,7 +70,7 @@ def md(results: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://127.0.0.1:8000")
-    ap.add_argument("--delay", type=float, default=8.0, help="seconds between questions (free-tier friendly)")
+    ap.add_argument("--delay", type=float, default=35.0, help="seconds between questions (8 s hit real 429s on the free tier)")
     ap.add_argument("--burst", type=int, default=0, help="also fire N rapid requests to observe rate limiting")
     ap.add_argument("--allow-mock", action="store_true")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "docs" / "live_demo_results"))

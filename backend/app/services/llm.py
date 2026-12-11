@@ -115,8 +115,8 @@ class GroqLLM:
             if last.kind in ("auth", "model_unavailable", "not_configured"):
                 break
             if attempt + 1 < self.max_attempts:
-                wait = min(last.retry_after or (1.5 * (attempt + 1)), 6.0)
-                if last.kind == "rate_limited" and (last.retry_after or 0) > 10:
+                wait = min(last.retry_after or (1.5 * (attempt + 1)), 25.0)
+                if last.kind == "rate_limited" and (last.retry_after or 0) > 25:
                     break  # long wait: surface to the client instead of blocking the request
                 time.sleep(wait)
         raise last or LLMError("service_error", "Groq call failed.")

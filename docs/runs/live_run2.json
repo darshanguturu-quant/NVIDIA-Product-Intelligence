@@ -1,0 +1,297 @@
+{
+ "run_at": "2026-12-11T20:52:55+00:00",
+ "base": "http://127.0.0.1:8000",
+ "model": "openai/gpt-oss-120b",
+ "mock": false,
+ "queries": [
+  {
+   "category": "Product lookup",
+   "question": "Which NVIDIA Jetson module offers the highest AI performance?",
+   "http_status": 200,
+   "seconds": 7.68,
+   "intent": "rank",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "verified",
+    "checks": [
+     "citations_resolve",
+     "numbers_in_evidence",
+     "unverified_not_presented_as_match"
+    ],
+    "attempts": 1
+   },
+   "answer": "**Answer** - The Jetson AGX Thor T5000 offers the highest AI performance with a maximum of 1,035 TOPS [1].\n\n**Key specifications**\n- Max AI Performance (TOPS): 1,035 TOPS [1]\n- Note: the TOPS figure has no precision/sparsity basis stated in the datasheet (limitation)\n\n**Limitations**\n- Jetson AGX Thor T5000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.\n- Jetson T4000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.\n- 2 product(s) in scope list no AI performance (TOPS) figure and are not ranked by it.\n- 9 product(s) in scope list no FP4 AI performance (TFLOPS) figure and are not ranked by it.\n- Each metric is ranked separately; INT8/other TOPS, FP4 TFLOPS and FP32 TFLOPS are different measures and are never converted or merged into one ranking.\n- [Ambiguous] Jetson AGX Thor T5000: 'Max AI Performance (TOPS)' = 1,035 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.\n- [Ambiguous] Jetson T4000: 'Max AI Performance (TOPS)' = 600 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.\n- [Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity.\n\n**Sources**\n[1] NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, page 1 - Max AI Performance (TOPS): 1,035 TOPS",
+   "sources": [
+    {
+     "n": 1,
+     "product": "Jetson AGX Thor T5000",
+     "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "1,035 TOPS",
+     "spec_id": "S0188"
+    }
+   ],
+   "limitations": [
+    "Jetson AGX Thor T5000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.",
+    "Jetson T4000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.",
+    "2 product(s) in scope list no AI performance (TOPS) figure and are not ranked by it.",
+    "9 product(s) in scope list no FP4 AI performance (TFLOPS) figure and are not ranked by it.",
+    "Each metric is ranked separately; INT8/other TOPS, FP4 TFLOPS and FP32 TFLOPS are different measures and are never converted or merged into one ranking.",
+    "[Ambiguous] Jetson AGX Thor T5000: 'Max AI Performance (TOPS)' = 1,035 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+    "[Ambiguous] Jetson T4000: 'Max AI Performance (TOPS)' = 600 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+    "[Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity."
+   ],
+   "products": [
+    "NVIDIA_Jetson_AGX_Thor_T5000",
+    "NVIDIA_Jetson_T4000",
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=rank",
+    "retrieve: rank -> 5 catalog facts",
+    "generate: attempts=1",
+    "verify: passed"
+   ],
+   "understanding": {
+    "intent": "rank",
+    "product_names": [],
+    "requirements": {
+     "category": [
+      "module"
+     ],
+     "platform": "Jetson"
+    },
+    "rank_by": [
+     "ai_tops",
+     "fp4_tflops"
+    ],
+    "order": "desc",
+    "limit": 3
+   }
+  },
+  {
+   "category": "Product comparison",
+   "question": "Compare Jetson Orin NX 16GB and AGX Orin 64GB",
+   "http_status": 429,
+   "seconds": 2.93,
+   "error": {
+    "code": "LLM_RATE_LIMITED",
+    "message": "Groq rate limit reached (free tier).",
+    "details": {
+     "retry_after_seconds": 13.0,
+     "deterministic_endpoints": [
+      "/api/products",
+      "/api/compare",
+      "/api/recommend",
+      "/api/search"
+     ]
+    }
+   },
+   "retry_after_header": null
+  },
+  {
+   "category": "Technical filtering",
+   "question": "Which products operate below -20°C?",
+   "http_status": 200,
+   "seconds": 4.56,
+   "intent": "filter",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "template_fallback",
+    "checks": [
+     "claim not supported by its own citation(s): numbers [-25.0] in \"**Answer** - The confirmed products that operate below -20 °C are AIB‑MN33‑S1, Blox - MX10\""
+    ],
+    "attempts": 2
+   },
+   "answer": "**Answer** - 3 product(s) confirmed by the catalog: AIB-MN33-S1, Blox - MX1010-1, NRU-120S.\n\n**Key specifications**\n- AIB-MN33-S1: Min Operating Temp (device) = -25 °C [1]\n- AIB-MN33-S1: Operating Temp Condition = Depends on power mode [2]\n- Blox - MX1010-1: Min Operating Temp (device) = -25 °C [3]\n- NRU-120S: Min Operating Temp (device) = -25 °C [4]\n- NRU-120S: Operating Temp Condition = Depends on power mode, Depends on installed peripherals [5]\n\n**Limitations**\n- AIB-MN33-S1: Operating range is conditional: Depends on power mode.\n- NRU-120S: Operating range is conditional: Depends on power mode, Depends on installed peripherals.\n- 14 product(s) could not be verified for: Operates below -20 °C - the catalog has no value to confirm or rule them out (IGX Orin 700, IGX T5000, IGX Thor Developer Kit Mini, Jetson AGX Orin 32GB, Jetson AGX Orin 64GB, Jetson AGX Orin Industrial, Jetson AGX Thor T5000, Jetson AGX Xavier 32GB...). They are not confirmed matches.\n- [Ambiguous] AIB-MN33-S1: Operating temperature range is conditional: Depends on power mode\n- [Ambiguous] NRU-120S: Operating temperature range is conditional: Depends on power mode, Depends on installed peripherals\n\n**Sources**\n[1] Aetina_AIB_MN33_S1_datasheet.pdf, page 1 - Min Operating Temp (device): -25 °C\n[2] Aetina_AIB_MN33_S1_datasheet.pdf, page 1 - Operating Temp Condition: Depends on power mode\n[3] AI_Blox_Blox_MX1010_1_datasheet.pdf, page 1 - Min Operating Temp (device): -25 °C\n[4] Neousys_NRU_120S_datasheet.pdf, page 1 - Min Operating Temp (device): -25 °C\n[5] Neousys_NRU_120S_datasheet.pdf, page 1 - Operating Temp Condition: Depends on power mode, Depends on installed peripherals",
+   "sources": [
+    {
+     "n": 1,
+     "product": "AIB-MN33-S1",
+     "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+     "page": 1,
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "spec_id": "S0061"
+    },
+    {
+     "n": 2,
+     "product": "AIB-MN33-S1",
+     "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+     "page": 1,
+     "attribute": "Operating Temp Condition",
+     "value": "Depends on power mode",
+     "spec_id": "S0062"
+    },
+    {
+     "n": 3,
+     "product": "Blox - MX1010-1",
+     "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+     "page": 1,
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "spec_id": "S0020"
+    },
+    {
+     "n": 4,
+     "product": "NRU-120S",
+     "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+     "page": 1,
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "spec_id": "S0368"
+    },
+    {
+     "n": 5,
+     "product": "NRU-120S",
+     "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+     "page": 1,
+     "attribute": "Operating Temp Condition",
+     "value": "Depends on power mode, Depends on installed peripherals",
+     "spec_id": "S0369"
+    }
+   ],
+   "limitations": [
+    "AIB-MN33-S1: Operating range is conditional: Depends on power mode.",
+    "NRU-120S: Operating range is conditional: Depends on power mode, Depends on installed peripherals.",
+    "14 product(s) could not be verified for: Operates below -20 °C - the catalog has no value to confirm or rule them out (IGX Orin 700, IGX T5000, IGX Thor Developer Kit Mini, Jetson AGX Orin 32GB, Jetson AGX Orin 64GB, Jetson AGX Orin Industrial, Jetson AGX Thor T5000, Jetson AGX Xavier 32GB...). They are not confirmed matches.",
+    "[Ambiguous] AIB-MN33-S1: Operating temperature range is conditional: Depends on power mode",
+    "[Ambiguous] NRU-120S: Operating temperature range is conditional: Depends on power mode, Depends on installed peripherals"
+   ],
+   "products": [
+    "Aetina_AIB_MN33_S1",
+    "AI_Blox_Blox_MX1010_1",
+    "Neousys_NRU_120S"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=filter",
+    "retrieve: filter -> 5 catalog facts",
+    "generate: attempts=2",
+    "verify: failed -> deterministic template (claim not supported by its own citation(s): numbers [-25.0] in \"**Answer** - The confirmed products that operate below -20 °C are AIB‑MN33‑S1, Blox - MX10\")"
+   ],
+   "understanding": {
+    "intent": "filter",
+    "product_names": [],
+    "requirements": {
+     "min_temp_c_lt": -20
+    },
+    "rank_by": [],
+    "order": "desc",
+    "limit": 3
+   }
+  },
+  {
+   "category": "Product recommendation",
+   "question": "Recommend an industrial edge AI system supporting four GMSL2 camera inputs",
+   "http_status": 200,
+   "seconds": 1.6,
+   "intent": "recommend",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "verified",
+    "checks": [
+     "citations_resolve",
+     "numbers_in_evidence",
+     "unverified_not_presented_as_match"
+    ],
+    "attempts": 1
+   },
+   "answer": "**Answer**\n- The EAC-2100 meets the requirement for an industrial edge AI system with four GMSL2 camera inputs.\n\n**Key specifications**\n- Manufacturer: Vecow [1]\n- GMSL Camera Inputs: 4 [2]\n\n**Explanation**\nThe catalog confirms that the EAC-2100 is a system‑type product and provides exactly four GMSL camera inputs, satisfying the request. Other listed systems lack verified GMSL input information and are therefore not confirmed matches.\n\n**Limitations**\n- AIB-MN33-S1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match.\n- Blox - MX1010-1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match.\n\n**Sources**\n[1] Vecow_EAC_2100_datasheet.pdf, page 1 - Manufacturer: Vecow\n[2] Vecow_EAC_2100_datasheet.pdf, page 1 - GMSL Camera Inputs: 4",
+   "sources": [
+    {
+     "n": 1,
+     "product": "EAC-2100",
+     "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+     "page": 1,
+     "attribute": "Manufacturer",
+     "value": "Vecow",
+     "spec_id": "S0469"
+    },
+    {
+     "n": 2,
+     "product": "EAC-2100",
+     "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+     "page": 1,
+     "attribute": "GMSL Camera Inputs",
+     "value": "4",
+     "spec_id": "S0459"
+    }
+   ],
+   "limitations": [
+    "AIB-MN33-S1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match.",
+    "Blox - MX1010-1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match."
+   ],
+   "products": [
+    "Vecow_EAC_2100",
+    "Aetina_AIB_MN33_S1",
+    "AI_Blox_Blox_MX1010_1"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=recommend",
+    "retrieve: recommend -> 4 catalog facts",
+    "generate: attempts=1",
+    "verify: passed"
+   ],
+   "understanding": {
+    "intent": "recommend",
+    "product_names": [],
+    "requirements": {
+     "category": [
+      "system"
+     ],
+     "min_gmsl_inputs": 4
+    },
+    "rank_by": [],
+    "order": "desc",
+    "limit": 3
+   }
+  },
+  {
+   "category": "Unanswerable query",
+   "question": "What is the price of Jetson AGX Orin 64GB?",
+   "http_status": 200,
+   "seconds": 1.39,
+   "intent": "spec_lookup",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "verified",
+    "checks": [
+     "citations_resolve",
+     "numbers_in_evidence",
+     "unverified_not_presented_as_match"
+    ],
+    "attempts": 1
+   },
+   "answer": "**Answer** – The catalog does not provide a price for the Jetson AGX Orin 64GB.\n\n**Key specifications** – Not applicable as no price information is available.\n\n**Explanation** – The catalog lists many technical attributes for this product, but a price entry is missing, so it cannot be reported.\n\n**Limitations**\n- The catalog has no 'price' for Jetson AGX Orin 64GB. Attributes available for it: CPU Cores, Compute Module Families, Compute Platforms, Device Type, Form Factor, GPU Architecture, GPU CUDA Cores, Max AI Performance (TOPS), Max FP32 TFLOPS, Memory, Memory Bandwidth (GB/s), Memory Type, Module Max TTP Temperature, NVDLA Engines....",
+   "sources": [],
+   "limitations": [
+    "The catalog has no 'price' for Jetson AGX Orin 64GB. Attributes available for it: CPU Cores, Compute Module Families, Compute Platforms, Device Type, Form Factor, GPU Architecture, GPU CUDA Cores, Max AI Performance (TOPS), Max FP32 TFLOPS, Memory, Memory Bandwidth (GB/s), Memory Type, Module Max TTP Temperature, NVDLA Engines...."
+   ],
+   "products": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=spec_lookup",
+    "retrieve: spec_lookup -> 0 catalog facts",
+    "generate: attempts=1",
+    "verify: passed"
+   ],
+   "understanding": {
+    "intent": "spec_lookup",
+    "product_names": [
+     "Jetson AGX Orin 64GB"
+    ],
+    "attribute": "price",
+    "requirements": {},
+    "rank_by": [],
+    "order": "desc",
+    "limit": 3
+   }
+  }
+ ]
+}

@@ -17,7 +17,11 @@ def evidence_of(messages):
 
 def good_answer(ev):
     """What a well-behaved model would write: headline + cited facts, unconfirmed products hedged."""
-    parts = [f"**Answer** {ev['headline']}"]
+    head = ev["headline"]
+    bare = head
+    for name in {f["product"] for f in ev["facts"]} | set(ev["product_status"]):
+        bare = bare.replace(name, "")
+    parts = [f"**Answer** {head}" if not re.search(r"\d", bare) else "**Answer** The cited catalog values answer the question."]
     for f in ev["facts"][:12]:
         st = ev["product_status"].get(f["product"], "CONFIRMED")
         tail = "" if st == "CONFIRMED" else " (not a confirmed match; could not be verified)"
@@ -378,3 +382,76 @@ def test_gpt_oss_gets_reasoning_effort_and_token_headroom_and_falls_back():
     plain._client = type("C", (), {"chat": type("Ch", (), {"completions": _Completions(['{}'])})()})()
     plain.complete([{"role": "user", "content": "x"}], max_tokens=500)
     assert "reasoning_effort" not in plain._client.chat.completions.calls[0]
+
+
+# ---------------- claim-level citation accuracy (regression: T4000 1,200 FP4 TFLOPS cited to its 600 TOPS fact)
+def _rank_llm(answer_fn):
+    return FakeLLM({"intent": "rank", "requirements": {"category": ["module"], "platform": "Jetson"},
+                    "rank_by": ["ai_tops", "fp4_tflops"], "order": "desc", "limit": 3}, answer_fn=answer_fn)
+
+
+def _fid(ev, product, attr_part):
+    return next(f["id"] for f in ev["facts"] if f["product"] == product and attr_part in f["attribute"])
+
+
+def test_regression_figure_cited_to_a_fact_that_does_not_contain_it_is_rejected(ask):
+    def bad(ev):  # the earlier real-Groq defect: 1,200 TFLOPS rides on the citation of the 600 TOPS fact
+        tops = _fid(ev, "Jetson T4000", "TOPS")
+        return f"Jetson T4000 follows with 600 TOPS and 1,200 TFLOPS [{tops}]."
+    j = ask(_rank_llm(bad), "highest AI performance?")
+    assert j["grounding"]["status"] == "template_fallback"
+    assert any("not supported by its own citation" in c and "1200" in c.replace(",", "") for c in j["grounding"]["checks"])
+
+
+def test_each_figure_cited_to_its_own_fact_passes(ask):
+    def good(ev):
+        tops, fp4 = _fid(ev, "Jetson T4000", "TOPS"), _fid(ev, "Jetson T4000", "FP4")
+        return f"Jetson T4000 lists 600 TOPS [{tops}] and 1,200 TFLOPS of FP4 performance [{fp4}]."
+    j = ask(_rank_llm(good), "highest AI performance?")
+    assert j["grounding"]["status"] == "verified"
+    cites = {c["n"]: c["source"] for c in j["sources"]}
+    assert [cites[1]["value"], cites[2]["value"]] == ["600 TOPS", "1,200 TFLOPS"]  # each [n] points at the value beside it
+    assert "[1]" in j["answer"] and "[2]" in j["answer"]
+
+
+def test_verify_unit_rules(catalog):
+    from app.services.assistant.answer import verify
+    from app.services.assistant.tools import Evidence
+    ev = Evidence("rank")
+    t4 = catalog.products["NVIDIA_Jetson_T4000"]
+    tops = t4.get("Max AI Performance (TOPS)")
+    fp4 = t4.get("Max FP4 AI Performance (TFLOPS)")
+    ev.add_product(t4)
+    ev.fact(tops, t4)
+    ev.fact(fp4, t4)
+    q = "q"
+    assert verify(f"T4000: 600 TOPS [{tops.spec_id}]. FP4: 1,200 TFLOPS [{fp4.spec_id}].", ev, q) == []
+    assert verify(f"T4000 offers 600 TOPS and 1,200 TFLOPS [{tops.spec_id}].", ev, q)            # same sentence, wrong citation
+    assert verify(f"T4000 offers 600 TOPS [{tops.spec_id}][{fp4.spec_id}] and 1,200 TFLOPS.", ev, q) == []  # both cited in-sentence
+    assert verify(f"T4000 offers 700 TOPS [{tops.spec_id}].", ev, q)                              # number in no cited fact
+    assert verify("T4000 offers 600 TOPS.", ev, q)                                                 # uncited figure
+    assert verify(f"The 1,200 TFLOPS figure appears below. T4000 has 600 TOPS [{tops.spec_id}].", ev, q)  # uncited first sentence
+
+
+def test_citation_bracket_variants_are_normalised():
+    from app.services.assistant.answer import normalize_citations as n
+    assert n("-25 °C【S0061】【S0020】") == "-25 °C[S0061][S0020]"
+    assert n("ok [S0061, S0020] and (S0368)") == "ok [S0061][S0020] and [S0368]"
+    assert n("plain [1] text") == "plain [1] text"
+
+
+def test_fullwidth_brackets_from_real_model_verify(ask):
+    def fw(ev):
+        f = ev["facts"][0]
+        return f"{f['product']} has {f['value']}【{f['id']}】."
+    j = ask(FakeLLM({"intent": "spec_lookup", "product_names": ["Jetson Orin NX 16GB"], "attribute": "memory"}, answer_fn=fw), "memory?")
+    assert j["grounding"]["status"] == "verified" and "[1]" in j["answer"] and "【" not in j["answer"]
+
+
+def test_uncited_restatement_of_a_figure_in_explanation_is_rejected(ask):
+    """Real-Groq defect: '**Explanation** ... minimum temperature of -25 C' with no citation in that sentence."""
+    def bad(ev):
+        f = ev["facts"][0]
+        return f"- {f['product']}: {f['attribute']} = {f['value']} [{f['id']}]\n\n**Explanation**\nIt works down to {f['value']}, as listed."
+    j = ask(FakeLLM({"intent": "spec_lookup", "product_names": ["Jetson Orin NX 16GB"], "attribute": "power envelope"}, answer_fn=bad), "power?")
+    assert j["grounding"]["status"] == "template_fallback"
