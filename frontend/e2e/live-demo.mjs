@@ -50,6 +50,10 @@ for (const [category, q] of QUESTIONS) {
   const rec = { category, question: q, outcome, seconds };
   if (outcome === "answer") {
     const m = page.getByTestId("assistant-message").first();
+    // the verified answer is revealed progressively; wait for the footer badge (shown when the reveal finishes)
+    await m.locator("text=/Verified against catalog|Built directly from catalog values|Catalog lookup/").first().waitFor({ timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(700);
+    rec.reveal_seconds = +((Date.now() - t0) / 1000 - seconds).toFixed(2);
     rec.text = await m.innerText();
     rec.citation_markers = await m.locator("[data-cite]").count();
     rec.sources = await m.locator('section[aria-label="Sources"] li').allInnerTexts();

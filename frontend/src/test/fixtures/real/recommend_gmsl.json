@@ -1,6 +1,6 @@
 {
  "requirements_applied": [
-  "Category in ['system']",
+  "Category: system",
   "GMSL Camera Inputs >= 4"
  ],
  "recommendations": [
@@ -131,7 +131,7 @@
    "met": [
     {
      "requirement": "category",
-     "label": "Category in ['system']",
+     "label": "Category: system",
      "status": "MET",
      "detail": "Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)).",
      "evidence": [
@@ -181,7 +181,7 @@
    "not_met": [],
    "unverified": [],
    "caveats": [],
-   "explanation": "EAC-2100 (system) meets 2 of 2 requirements. Confirmed: Category in ['system'] - Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)). GMSL Camera Inputs >= 4 - GMSL Camera Inputs = 4."
+   "explanation": "EAC-2100 (system) meets 2 of 2 requirements. Confirmed: Category: system - Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)). GMSL Camera Inputs >= 4 - GMSL Camera Inputs = 4."
   },
   {
    "rank": 2,
@@ -384,7 +384,7 @@
    "met": [
     {
      "requirement": "category",
-     "label": "Category in ['system']",
+     "label": "Category: system",
      "status": "MET",
      "detail": "Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)).",
      "evidence": [
@@ -420,7 +420,7 @@
     }
    ],
    "caveats": [],
-   "explanation": "AIB-MN33-S1 (system) meets 1 of 2 requirements. Confirmed: Category in ['system'] - Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)). Could not be verified from the catalog: GMSL Camera Inputs >= 4 - Catalog does not list 'GMSL Camera Inputs' for this product (absence is not treated as 0)."
+   "explanation": "AIB-MN33-S1 (system) meets 1 of 2 requirements. Confirmed: Category: system - Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)). Could not be verified from the catalog: GMSL Camera Inputs >= 4 - Catalog does not list 'GMSL Camera Inputs' for this product (absence is not treated as 0)."
   },
   {
    "rank": 3,
@@ -504,7 +504,7 @@
    "met": [
     {
      "requirement": "category",
-     "label": "Category in ['system']",
+     "label": "Category: system",
      "status": "MET",
      "detail": "Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)).",
      "evidence": [
@@ -540,7 +540,7 @@
     }
    ],
    "caveats": [],
-   "explanation": "Blox - MX1010-1 (system) meets 1 of 2 requirements. Confirmed: Category in ['system'] - Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)). Could not be verified from the catalog: GMSL Camera Inputs >= 4 - Catalog does not list 'GMSL Camera Inputs' for this product (absence is not treated as 0)."
+   "explanation": "Blox - MX1010-1 (system) meets 1 of 2 requirements. Confirmed: Category: system - Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)). Could not be verified from the catalog: GMSL Camera Inputs >= 4 - Catalog does not list 'GMSL Camera Inputs' for this product (absence is not treated as 0)."
   },
   {
    "rank": 4,
@@ -683,7 +683,7 @@
    "met": [
     {
      "requirement": "category",
-     "label": "Category in ['system']",
+     "label": "Category: system",
      "status": "MET",
      "detail": "Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)).",
      "evidence": [
@@ -719,7 +719,7 @@
     }
    ],
    "caveats": [],
-   "explanation": "NRU-120S (system) meets 1 of 2 requirements. Confirmed: Category in ['system'] - Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)). Could not be verified from the catalog: GMSL Camera Inputs >= 4 - Catalog does not list 'GMSL Camera Inputs' for this product (absence is not treated as 0)."
+   "explanation": "NRU-120S (system) meets 1 of 2 requirements. Confirmed: Category: system - Category is 'system' (no Device Type; third-party Manufacturer listed (complete system)). Could not be verified from the catalog: GMSL Camera Inputs >= 4 - Catalog does not list 'GMSL Camera Inputs' for this product (absence is not treated as 0)."
   }
  ],
  "evaluated": 20,

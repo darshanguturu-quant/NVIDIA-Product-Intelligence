@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Callable
+
 from app.schemas.assistant import ChatRequest, ChatResponse, Grounding
 from app.services import presenters as pr
 from app.services.assistant import answer as ans
@@ -9,10 +11,16 @@ from app.services.catalog import Catalog
 from app.services.llm import LLM
 
 
-def chat(catalog: Catalog, llm: LLM, req: ChatRequest) -> ChatResponse:
+Stage = Callable[[str, str, str], None]  # (stage, "start"|"done", detail)
+
+
+def chat(catalog: Catalog, llm: LLM, req: ChatRequest, on_stage: Stage | None = None) -> ChatResponse:
     """question -> Groq understanding -> deterministic services -> evidence -> Groq wording -> verification."""
     trace = []
+    emit = on_stage or (lambda *_: None)
+    emit("understand", "start", "Understanding your question")
     u, qs, problem = understand(llm, req)
+    emit("understand", "done", u.intent)
     trace.append(f"understand: intent={u.intent}" + (f" (invalid: {problem})" if problem else ""))
     base = dict(understanding=u.model_dump(exclude_none=True), model=llm.model)
     if problem:
@@ -20,13 +28,18 @@ def chat(catalog: Catalog, llm: LLM, req: ChatRequest) -> ChatResponse:
                             "a product or a requirement (memory, power, temperature, connectivity)?",
                             intent="unclear", grounding=Grounding(status="deterministic", checks=["understanding_invalid"]),
                             trace=trace, **base)
+    emit("retrieve", "start", "Searching the catalog")
     ev = gather(catalog, u, qs)
+    emit("retrieve", "done", f"{len(ev.facts)} catalog facts")
     trace.append(f"retrieve: {ev.intent} -> {len(ev.facts)} catalog facts")
     if ev.direct_reply is not None:
         return ChatResponse(answer=ev.direct_reply, intent=ev.intent, clarification=ev.clarification,
                             grounding=Grounding(status="deterministic", checks=["no_llm_wording_needed"]),
                             trace=trace, **base)
+    emit("write", "start", "Writing the answer from catalog evidence")
     text, problems, attempts = ans.generate(llm, ev, req.message)
+    emit("write", "done", f"{attempts} attempt(s)")
+    emit("verify", "done", "passed" if text is not None else "fell back to catalog values")
     trace.append(f"generate: attempts={attempts}")
     if text is None:
         trace.append("verify: failed -> deterministic template (" + "; ".join(problems) + ")")

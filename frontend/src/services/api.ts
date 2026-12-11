@@ -63,7 +63,51 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 const post = <T,>(path: string, data: unknown, signal?: AbortSignal) =>
   request<T>(path, { method: "POST", body: JSON.stringify(data), signal });
 
+export interface StageEvent { stage: "understand" | "retrieve" | "write" | "verify"; status: "start" | "done"; detail: string }
+
+/** POST /assistant/chat/stream: server-sent events. Resolves with the (already verified) ChatResponse. */
+async function chatStream(message: string, history: ChatTurn[], onStage: (e: StageEvent) => void, signal?: AbortSignal): Promise<ChatResponse> {
+  let res: Response;
+  try {
+    res = await fetch(BASE + "/assistant/chat/stream", { method: "POST", signal, headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+      body: JSON.stringify({ message, history: history.slice(-8) }) });
+  } catch (e) {
+    if ((e as Error).name === "AbortError") throw e;
+    throw new ApiError(0, "NETWORK_ERROR", "Cannot reach the backend API. Is the FastAPI server running on port 8000?");
+  }
+  if (!res.ok || !res.body) {
+    const txt = await res.text().catch(() => "");
+    let err: { code: string; message: string; details?: unknown } | undefined;
+    try { err = JSON.parse(txt).error; } catch { /* not JSON */ }
+    if (err) throw new ApiError(res.status, err.code, err.message, err.details);
+    throw new ApiError(res.status, [502, 503, 504].includes(res.status) ? "NETWORK_ERROR" : "HTTP_ERROR",
+      [502, 503, 504].includes(res.status) ? "Cannot reach the backend API. Is the FastAPI server running on port 8000?" : `Request failed (HTTP ${res.status}).`);
+  }
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i: number;
+    while ((i = buf.indexOf("\n\n")) >= 0) {
+      const block = buf.slice(0, i);
+      buf = buf.slice(i + 2);
+      const ev = /^event: (.+)$/m.exec(block)?.[1];
+      const raw = /^data: (.+)$/m.exec(block)?.[1];
+      if (!ev || !raw) continue;
+      const data = JSON.parse(raw);
+      if (ev === "stage") onStage(data as StageEvent);
+      else if (ev === "result") return data as ChatResponse;
+      else if (ev === "error") throw new ApiError(data.status ?? 500, data.error?.code ?? "UNKNOWN", data.error?.message ?? "The assistant failed.", data.error?.details);
+    }
+  }
+  throw new ApiError(0, "NETWORK_ERROR", "The connection closed before the assistant finished.");
+}
+
 export const api = {
+  chatStream,
   health: (signal?: AbortSignal) => request<Health>("/health", { signal }),
   meta: (signal?: AbortSignal) => request<MetaFilters>("/meta/filters", { signal }),
   products: (q: ProductQueryParams = {}, signal?: AbortSignal) =>

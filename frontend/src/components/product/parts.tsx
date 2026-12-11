@@ -18,7 +18,7 @@ export function SourceChip({ productId, source, compact }: { productId: string; 
       target="_blank"
       rel="noreferrer"
       title={`${source.datasheet}, page ${source.page}`}
-      className="inline-flex items-center gap-1 rounded-md bg-ink-100 px-1.5 py-0.5 text-[11px] font-medium text-ink-600 hover:bg-nv-light hover:text-nv-dark"
+      className="inline-flex items-center gap-1 rounded-md border border-line bg-sunken px-1.5 py-0.5 text-2xs font-medium text-muted transition hover:border-accent/50 hover:bg-accent-soft hover:text-accent-strong"
     >
       <FileText className="h-3 w-3" />
       {compact ? `p.${source.page}` : pageLabel(source.datasheet, source.page)}
@@ -38,11 +38,11 @@ export function FlagList({ flags, compact }: { flags: FlagOut[]; compact?: boole
   if (!flags.length) return null;
   const tone = (s: string) => (s === "CONFLICT" ? "red" : s === "AMBIGUOUS" ? "amber" : "blue");
   return (
-    <ul className={compact ? "space-y-1.5" : "space-y-2"}>
+    <ul className={compact ? "space-y-1.5" : "space-y-2.5"}>
       {flags.map((f) => (
-        <li key={f.flag_id} className="flex gap-2 text-sm">
+        <li key={f.flag_id} className="flex gap-2.5 text-sm">
           <Badge tone={tone(f.severity)} className="mt-0.5 h-fit">{f.severity.toLowerCase()}</Badge>
-          <span className="text-ink-700">{f.message} <span className="text-xs text-ink-400">({f.flag_id}{f.attribute ? ` · ${f.attribute}` : ""}, p.{f.page})</span></span>
+          <span className="text-fg/90">{f.message} <span className="text-xs text-subtle">({f.flag_id}{f.attribute ? ` · ${f.attribute}` : ""}, p.{f.page})</span></span>
         </li>
       ))}
     </ul>
@@ -52,26 +52,39 @@ export function FlagList({ flags, compact }: { flags: FlagOut[]; compact?: boole
 export function FlagMark({ ids, flags }: { ids: string[]; flags: FlagOut[] }) {
   const hit = flags.filter((f) => ids.includes(f.flag_id));
   if (!hit.length) return null;
-  const worst = hit.some((f) => f.severity === "CONFLICT") ? "text-red-600" : hit.some((f) => f.severity === "AMBIGUOUS") ? "text-amber-600" : "text-sky-600";
+  const worst = hit.some((f) => f.severity === "CONFLICT") ? "text-danger" : hit.some((f) => f.severity === "AMBIGUOUS") ? "text-warn" : "text-info";
   return <span title={hit.map((f) => `${f.severity}: ${f.message}`).join("\n")} className={worst}><Info className="inline h-3.5 w-3.5" aria-label="Datasheet note" /></span>;
 }
 
 export function ProductLink({ p }: { p: Pick<ProductSummary, "product_id" | "name"> }) {
-  return <Link to={`/catalog/${p.product_id}`} className="font-medium text-ink-900 underline-offset-2 hover:text-nv-dark hover:underline">{p.name}</Link>;
+  return <Link to={`/catalog/${p.product_id}`} className="font-medium text-fg underline-offset-2 hover:text-accent-strong hover:underline">{p.name}</Link>;
 }
 
-export function KeyFigures({ p, max = 4 }: { p: ProductSummary; max?: number }) {
+/** Split "1,035 TOPS" into the number and its unit so the number can be set large in mono type. */
+export function splitValue(v: string | null): { num: string; unit: string } {
+  const m = (v ?? "").match(/^(-?[\d.,]+)\s*(.*)$/);
+  return m ? { num: m[1], unit: m[2] } : { num: v ?? "—", unit: "" };
+}
+
+export function KeyFigures({ p, max = 3, hero = false }: { p: ProductSummary; max?: number; hero?: boolean }) {
   const figs = p.figures.filter((f) => f.metric !== "FP32_TFLOPS").slice(0, max);
-  if (!figs.length) return <p className="text-xs text-ink-400">No AI performance figure in the catalog.</p>;
+  if (!figs.length) return <p className="text-xs text-subtle">No AI performance figure in the catalog.</p>;
   return (
-    <ul className="space-y-1.5">
-      {figs.map((f) => (
-        <li key={f.spec.spec_id} className="text-sm">
-          <span className="text-ink-500">{f.attribute}</span>{" "}
-          <span className="font-semibold text-ink-900">{f.value}</span>{" "}
-          <FigureChips f={f} />
-        </li>
-      ))}
+    <ul className="space-y-2.5">
+      {figs.map((f, i) => {
+        const { num, unit } = splitValue(f.value);
+        const big = hero && i === 0;
+        return (
+          <li key={f.spec.spec_id}>
+            <p className="text-2xs text-subtle">{f.attribute}</p>
+            <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+              <span className={`num font-semibold text-fg ${big ? "text-3xl" : "text-lg"}`}>{num}</span>
+              <span className="text-xs font-medium text-muted">{unit}</span>
+              <FigureChips f={f} />
+            </p>
+          </li>
+        );
+      })}
     </ul>
   );
 }

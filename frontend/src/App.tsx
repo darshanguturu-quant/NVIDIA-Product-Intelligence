@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from "react-router-dom";
 import { Shell } from "@/components/layout/Shell";
 import { Button, EmptyState } from "@/components/ui";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import AssistantPage from "@/pages/AssistantPage";
 import CatalogPage from "@/pages/CatalogPage";
 import ComparePage from "@/pages/ComparePage";
@@ -9,6 +10,8 @@ import RecommendPage from "@/pages/RecommendPage";
 
 export default function App() {
   return (
+    <>
+    <CustomCursor />
     <Routes>
       <Route element={<Shell />}>
         <Route index element={<AssistantPage />} />
@@ -19,5 +22,6 @@ export default function App() {
         <Route path="*" element={<EmptyState title="Page not found" action={<Link to="/"><Button>Go to assistant</Button></Link>}>That page doesn't exist.</EmptyState>} />
       </Route>
     </Routes>
+    </>
   );
 }

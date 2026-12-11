@@ -30,3 +30,10 @@ export function mockFetch(routes: Record<string, Handler>) {
   vi.stubGlobal("fetch", fn);
   return { calls, fn, last: (prefix: string) => [...calls].reverse().find((c) => c.url.includes(prefix)) };
 }
+
+/** Server-sent-events body for POST /assistant/chat/stream: pipeline stage events, then the final result. */
+export function sse(result: unknown): string {
+  const ev = (e: string, d: unknown) => `event: ${e}\ndata: ${JSON.stringify(d)}\n\n`;
+  return [["understand", "start"], ["understand", "done"], ["retrieve", "start"], ["retrieve", "done"], ["write", "start"], ["write", "done"], ["verify", "done"]]
+    .map(([stage, status]) => ev("stage", { stage, status, detail: "" })).join("") + ev("result", result);
+}

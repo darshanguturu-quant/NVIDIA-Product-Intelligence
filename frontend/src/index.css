@@ -1,22 +1,103 @@
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ── Design tokens (space-separated RGB so Tailwind opacity modifiers work) ─────────────────────────── */
+:root {
+  --bg: 250 250 250; --surface: 255 255 255; --raised: 255 255 255; --sunken: 244 244 245;
+  --line: 228 228 231; --line-strong: 212 212 216;
+  --fg: 9 9 11; --muted: 82 82 91; --subtle: 140 140 150; --inverse: 9 9 11; --on-inverse: 250 250 250;
+  --accent: 118 185 0; --accent-strong: 70 118 0; --accent-soft: 240 249 220; --accent-on: 9 9 11;
+  --warn: 161 98 7; --warn-soft: 254 249 232; --warn-line: 245 222 160;
+  --danger: 185 28 28; --danger-soft: 254 242 242; --danger-line: 252 205 205;
+  --info: 3 105 161; --info-soft: 240 249 255; --info-line: 186 225 250;
+  color-scheme: light;
+}
+.dark {
+  --bg: 8 9 10; --surface: 15 16 18; --raised: 22 23 26; --sunken: 12 13 15;
+  --line: 38 39 44; --line-strong: 56 58 64;
+  --fg: 244 244 245; --muted: 161 161 170; --subtle: 113 113 122; --inverse: 244 244 245; --on-inverse: 9 9 11;
+  --accent: 118 185 0; --accent-strong: 154 214 46; --accent-soft: 24 36 8; --accent-on: 9 9 11;
+  --warn: 245 190 80; --warn-soft: 36 28 10; --warn-line: 84 64 20;
+  --danger: 252 140 140; --danger-soft: 40 16 16; --danger-line: 92 36 36;
+  --info: 125 196 245; --info-soft: 12 28 40; --info-line: 30 66 92;
+  color-scheme: dark;
+}
+
 @layer base {
-  html { @apply bg-ink-50 text-ink-800 antialiased; font-feature-settings: "cv11", "ss01"; }
-  body { @apply min-h-screen font-sans; }
-  h1, h2, h3 { @apply tracking-tight text-ink-900; }
-  :focus-visible { @apply outline-2 outline-offset-2 outline-nv; outline-style: solid; }
-  ::selection { background: #76B90055; }
+  html { @apply bg-bg text-fg antialiased; font-feature-settings: "cv11", "ss01", "tnum"; scroll-behavior: smooth; }
+  body { @apply min-h-screen font-sans; transition: background-color .25s ease, color .25s ease; }
+  h1, h2, h3, h4 { @apply font-semibold tracking-tight text-fg; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgb(var(--accent) / .3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--line-strong)); border-radius: 8px; border: 2px solid rgb(var(--bg)); }
+  code { @apply font-mono text-[0.85em]; }
 }
+
 @layer components {
-  .card { @apply rounded-xl border border-ink-200 bg-white shadow-card; }
-  .input { @apply w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-nv focus:outline-none focus:ring-2 focus:ring-nv/30 disabled:bg-ink-100; }
-  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-ink-500; }
-  .flash { animation: flash 1.4s ease-out; }
+  .surface { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .surface-interactive { @apply surface transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lift; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-subtle transition
+    focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15 disabled:opacity-60; }
+  .label { @apply mb-1.5 block text-2xs font-semibold uppercase tracking-[0.08em] text-subtle; }
+  .num { @apply font-mono tabular-nums tracking-tight; }
+  .eyebrow { @apply text-2xs font-semibold uppercase tracking-[0.14em] text-accent-strong; }
+  .hairline { @apply border-t border-line; }
+  .text-gradient { background: linear-gradient(120deg, rgb(var(--fg)) 30%, rgb(var(--accent)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grid-bg {
+    background-image: linear-gradient(rgb(var(--line) / .55) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .55) 1px, transparent 1px);
+    background-size: 44px 44px; mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000 30%, transparent 75%);
+  }
+  .aurora { background: radial-gradient(520px 260px at 50% 0%, rgb(var(--accent) / .22), transparent 70%); }
+  .skeleton { background: linear-gradient(90deg, rgb(var(--sunken)) 25%, rgb(var(--line) / .7) 37%, rgb(var(--sunken)) 63%); background-size: 960px 100%; animation: shimmer 1.4s infinite linear; }
+  .flash { animation: flashBg 1.4s ease-out; }
+  .stagger > * { animation: fade-up .5s cubic-bezier(.2,.7,.2,1) both; }
+  .stagger > *:nth-child(1) { animation-delay: .02s } .stagger > *:nth-child(2) { animation-delay: .07s } .stagger > *:nth-child(3) { animation-delay: .12s }
+  .stagger > *:nth-child(4) { animation-delay: .17s } .stagger > *:nth-child(5) { animation-delay: .22s } .stagger > *:nth-child(6) { animation-delay: .27s }
+  .stagger > *:nth-child(n+7) { animation-delay: .3s }
 }
-@keyframes flash { 0% { background: #76B90055; } 100% { background: transparent; } }
-@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
-.skeleton { background: linear-gradient(90deg, #eef0f1 25%, #f8f9f9 37%, #eef0f1 63%); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; }
-@media (prefers-reduced-motion: reduce) { .skeleton, .flash { animation: none; } * { scroll-behavior: auto !important; } }
+@keyframes flashBg { 0% { background: rgb(var(--accent) / .35); } 100% { background: transparent; } }
+@keyframes fade-up { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+@keyframes shimmer { 0% { background-position: -480px 0; } 100% { background-position: 480px 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ── Custom cursor (see components/ui/CustomCursor.tsx). Only active when JS adds html.custom-cursor after the
+      first real mouse movement on a fine-pointer device without reduced motion. ───────────────────────────── */
+html.custom-cursor, html.custom-cursor * { cursor: none !important; }
+.cursor-root { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; contain: layout style; transition: opacity .25s ease; }
+.cursor-root[data-hidden="1"] { opacity: 0; }
+.cursor-layer { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.cursor-layer > i { position: absolute; display: block; border-radius: 9999px; transform: translate(-50%, -50%); pointer-events: none; }
+.cursor-particle { background: rgb(var(--accent)); box-shadow: 0 0 8px rgb(var(--accent) / .8); }
+.cursor-dot {
+  width: 6px; height: 6px; background: rgb(var(--accent));
+  box-shadow: 0 0 10px 2px rgb(var(--accent) / .75), 0 0 2px 0 rgb(255 255 255 / .6) inset;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), width .22s, height .22s, border-radius .22s, opacity .2s;
+}
+.cursor-ring {
+  width: 34px; height: 34px; border: 1.5px solid rgb(var(--accent) / .55);
+  background: radial-gradient(circle, rgb(var(--accent) / .10), transparent 70%);
+  box-shadow: 0 0 26px 2px rgb(var(--accent) / .28), inset 0 0 12px rgb(var(--accent) / .12);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), width .3s cubic-bezier(.2,.8,.2,1), height .3s cubic-bezier(.2,.8,.2,1),
+              border-radius .3s cubic-bezier(.2,.8,.2,1), background-color .25s, border-color .25s, box-shadow .25s, opacity .25s;
+}
+html:not(.dark) .cursor-ring { border-color: rgb(var(--accent-strong) / .55); box-shadow: 0 0 20px 0 rgb(var(--accent) / .22), inset 0 0 10px rgb(var(--accent) / .10); }
+html:not(.dark) .cursor-dot { background: rgb(var(--accent-strong)); box-shadow: 0 0 8px 1px rgb(var(--accent) / .6); }
+
+/* hover states: links/buttons grow and brighten; cards open into a soft rounded square; text fields become a caret bar */
+.cursor-root[data-state="link"] .cursor-ring { transform: translate(-50%, -50%) scale(1.5); border-color: rgb(var(--accent) / .95); background-color: rgb(var(--accent) / .12); box-shadow: 0 0 34px 4px rgb(var(--accent) / .4); }
+.cursor-root[data-state="link"] .cursor-dot { transform: translate(-50%, -50%) scale(.55); }
+.cursor-root[data-state="card"] .cursor-ring { width: 56px; height: 56px; border-radius: 18px; border-color: rgb(var(--accent) / .8); background-color: rgb(var(--accent) / .08); }
+.cursor-root[data-state="card"] .cursor-dot { transform: translate(-50%, -50%) scale(1.25); }
+.cursor-root[data-state="text"] .cursor-ring { width: 2px; height: 26px; border-radius: 2px; border-width: 0; background: rgb(var(--accent)); box-shadow: 0 0 12px 1px rgb(var(--accent) / .6); }
+.cursor-root[data-state="text"] .cursor-dot { opacity: 0; }
+.cursor-root[data-down="1"] .cursor-ring { transform: translate(-50%, -50%) scale(.78); }
+.cursor-root[data-down="1"][data-state="link"] .cursor-ring { transform: translate(-50%, -50%) scale(1.2); }
+.cursor-root[data-down="1"] .cursor-dot { transform: translate(-50%, -50%) scale(.8); }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-root { display: none !important; } html.custom-cursor, html.custom-cursor * { cursor: auto !important; } }

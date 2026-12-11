@@ -455,3 +455,47 @@ def test_uncited_restatement_of_a_figure_in_explanation_is_rejected(ask):
         return f"- {f['product']}: {f['attribute']} = {f['value']} [{f['id']}]\n\n**Explanation**\nIt works down to {f['value']}, as listed."
     j = ask(FakeLLM({"intent": "spec_lookup", "product_names": ["Jetson Orin NX 16GB"], "attribute": "power envelope"}, answer_fn=bad), "power?")
     assert j["grounding"]["status"] == "template_fallback"
+
+
+# ---------------- SSE streaming endpoint
+def _events(text):
+    out = []
+    for block in text.strip().split("\n\n"):
+        ev, data = block.split("\n", 1)
+        out.append((ev.removeprefix("event: "), json.loads(data.removeprefix("data: "))))
+    return out
+
+
+def test_stream_emits_stages_then_verified_result(client):
+    saved = client.app.state.llm
+    client.app.state.llm = FakeLLM({"intent": "spec_lookup", "product_names": ["Jetson Orin NX 16GB"], "attribute": "memory"})
+    try:
+        r = client.post("/api/assistant/chat/stream", json={"message": "memory?"})
+        assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
+        ev = _events(r.text)
+        stages = [(d["stage"], d["status"]) for k, d in ev if k == "stage"]
+        assert stages == [("understand", "start"), ("understand", "done"), ("retrieve", "start"), ("retrieve", "done"),
+                          ("write", "start"), ("write", "done"), ("verify", "done")]
+        kind, result = ev[-1]
+        assert kind == "result" and result["grounding"]["status"] == "verified" and result["sources"][0]["source"]["page"] == 1
+        plain = client.post("/api/assistant/chat", json={"message": "memory?"}).json()
+        assert plain["answer"] == result["answer"]                      # same pipeline, same verified answer
+    finally:
+        client.app.state.llm = saved
+
+
+def test_stream_reports_llm_errors_as_an_event_not_an_answer(client):
+    saved = client.app.state.llm
+    client.app.state.llm = FakeLLM({"intent": "out_of_scope"}, fail_on="understand")
+    try:
+        ev = _events(client.post("/api/assistant/chat/stream", json={"message": "q"}).text)
+        kind, data = ev[-1]
+        assert kind == "error" and data["status"] == 429 and data["error"]["code"] == "LLM_RATE_LIMITED"
+        assert data["error"]["details"]["retry_after_seconds"] == 7.0
+        assert not any(k == "result" for k, _ in ev)
+        client.app.state.llm = NullLLM()
+        kind, data = _events(client.post("/api/assistant/chat/stream", json={"message": "q"}).text)[-1]
+        assert kind == "error" and data["error"]["code"] == "LLM_NOT_CONFIGURED"
+        assert client.post("/api/assistant/chat/stream", json={"message": ""}).status_code == 422
+    finally:
+        client.app.state.llm = saved

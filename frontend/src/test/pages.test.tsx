@@ -23,7 +23,7 @@ import chatPrice from "./fixtures/mock-llm/chat_price.json";
 import chatClarify from "./fixtures/mock-llm/chat_clarify.json";
 import chatRecommend from "./fixtures/mock-llm/chat_recommend.json";
 import statusReady from "./fixtures/mock-llm/status_ready.json";
-import { mockFetch, renderApp } from "./utils";
+import { mockFetch, renderApp, sse } from "./utils";
 
 const NOT_CONFIGURED = [503, { error: { code: "LLM_NOT_CONFIGURED", message: "GROQ_API_KEY is not set in backend/.env.", details: { retry_after_seconds: null } } }];
 const STATUS_OFF = { configured: false, model: "openai/gpt-oss-120b", model_available: null, available_models: [], message: "GROQ_API_KEY is not set" };
@@ -123,7 +123,7 @@ describe("Compare", () => {
     expect(row("Power Envelope")).toHaveAttribute("data-differs", "true");
     expect(row("Power Envelope")).not.toHaveTextContent("highest");           // 15–60 W is not "better" than 10–25 W
     expect(row("Max AI Performance (TOPS)")).not.toHaveTextContent("highest"); // not directly comparable -> no marker
-    expect(table.querySelector("tbody")!.innerHTML.replace(/hover:\S+/g, "")).not.toMatch(/bg-nv|text-nv|border-nv/);              // no green "good" styling in the table
+    expect(table.querySelector("tbody")!.innerHTML.replace(/hover:\S+/g, "")).not.toMatch(/accent/);                  // no green "good" styling in the table body
   });
   it("shows the backend's mixed-category warning", async () => {
     mockFetch({ "GET /api/products": productsAll, "POST /api/compare": compareMixed });
@@ -211,12 +211,12 @@ describe("Assistant", () => {
   const send = async (text: string) => { await userEvent.type(screen.getByLabelText("Message"), text); await userEvent.keyboard("{Enter}"); };
 
   it("answers with citations, limitations, sources and product references", async () => {
-    const m = mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat": chatRank });
+    const m = mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat/stream": sse(chatRank) });
     renderApp(<AssistantPage />);
     expect(screen.getByText("What would you like to know?")).toBeInTheDocument();
     await userEvent.click(screen.getByText("Which NVIDIA Jetson module offers the highest AI performance?"));
     const msg = await screen.findByTestId("assistant-message");
-    expect(m.last("/assistant/chat")!.body).toMatchObject({ message: "Which NVIDIA Jetson module offers the highest AI performance?", history: [] });
+    expect(m.last("/assistant/chat/stream")!.body).toMatchObject({ message: "Which NVIDIA Jetson module offers the highest AI performance?", history: [] });
     expect(msg).toHaveTextContent("1,035 TOPS");
     expect(within(msg).getAllByRole("button", { name: /Source \d/ }).length).toBeGreaterThan(0);
     const limits = within(msg).getByRole("region", { name: "Limitations" });
@@ -233,7 +233,7 @@ describe("Assistant", () => {
   });
 
   it("reports missing information (price) with no fabricated value or sources", async () => {
-    mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat": chatPrice });
+    mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat/stream": sse(chatPrice) });
     renderApp(<AssistantPage />);
     await send("What is the price of Jetson AGX Orin 64GB?");
     const msg = await screen.findByTestId("assistant-message");
@@ -244,19 +244,19 @@ describe("Assistant", () => {
   });
 
   it("clarification options send a follow-up with history", async () => {
-    const m = mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat": (c: { body: { message: string } }) => (c.body.message === "compare orin nano and orin nx" ? chatClarify : chatCompare) });
+    const m = mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat/stream": (c: { body: { message: string } }) => sse(c.body.message === "compare orin nano and orin nx" ? chatClarify : chatCompare) });
     renderApp(<AssistantPage />);
     await send("compare orin nano and orin nx");
     await userEvent.click(await screen.findByRole("button", { name: "Jetson Orin Nano 8GB" }));
     await waitFor(() => expect(screen.getAllByTestId("assistant-message")).toHaveLength(2));
-    const body = m.last("/assistant/chat")!.body as { message: string; history: { role: string }[] };
+    const body = m.last("/assistant/chat/stream")!.body as { message: string; history: { role: string }[] };
     expect(body.message).toBe("Jetson Orin Nano 8GB");
     expect(body.history.map((h) => h.role)).toEqual(["user", "assistant"]);
   });
 
   it("rate limit: structured notice, countdown, retry re-sends the question", async () => {
     let n = 0;
-    const m = mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat": () => (n++ === 0 ? [429, { error: { code: "LLM_RATE_LIMITED", message: "Groq rate limit reached (free tier).", details: { retry_after_seconds: 2 } } }] : chatPrice) });
+    const m = mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat/stream": () => (n++ === 0 ? [429, { error: { code: "LLM_RATE_LIMITED", message: "Groq rate limit reached (free tier).", details: { retry_after_seconds: 2 } } }] : sse(chatPrice)) });
     renderApp(<AssistantPage />);
     vi.useFakeTimers({ shouldAdvanceTime: true });
     await send("price?");
@@ -271,11 +271,11 @@ describe("Assistant", () => {
     vi.useRealTimers();
     await userEvent.click(retry);
     expect(await screen.findByTestId("assistant-message")).toBeInTheDocument();
-    expect(m.calls.filter((c) => c.url.includes("/assistant/chat"))).toHaveLength(2);
+    expect(m.calls.filter((c) => c.url.endsWith("/assistant/chat/stream"))).toHaveLength(2);
   });
 
   it("not configured: clear message, no retry button, status badge", async () => {
-    mockFetch({ "GET /api/assistant/status": STATUS_OFF, "POST /api/assistant/chat": NOT_CONFIGURED });
+    mockFetch({ "GET /api/assistant/status": STATUS_OFF, "POST /api/assistant/chat/stream": NOT_CONFIGURED });
     renderApp(<AssistantPage />);
     expect(await screen.findByText(/AI not configured/)).toBeInTheDocument();
     await send("hello");
@@ -294,7 +294,7 @@ describe("Assistant", () => {
   });
 
   it("backend down: network error state", async () => {
-    mockFetch({ "GET /api/assistant/status": new TypeError("x"), "POST /api/assistant/chat": new TypeError("x") });
+    mockFetch({ "GET /api/assistant/status": new TypeError("x"), "POST /api/assistant/chat/stream": new TypeError("x") });
     renderApp(<AssistantPage />);
     expect(await screen.findByText("Backend offline")).toBeInTheDocument();
     await send("hello");
@@ -304,18 +304,18 @@ describe("Assistant", () => {
   it("shows a loading indicator and blocks double sends while waiting", async () => {
     let release!: () => void;
     const gate = new Promise<void>((r) => (release = r));
-    const m = mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat": async () => { await gate; return chatPrice; } });
+    const m = mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat/stream": async () => { await gate; return sse(chatPrice); } });
     renderApp(<AssistantPage />);
     await send("price?");
     expect(await screen.findByRole("status", { name: "Assistant is working" })).toBeInTheDocument();
     expect(screen.getByLabelText("Message")).toBeDisabled();
     release();
     await screen.findByTestId("assistant-message");
-    expect(m.calls.filter((c) => c.url.includes("/assistant/chat"))).toHaveLength(1);
+    expect(m.calls.filter((c) => c.url.endsWith("/assistant/chat/stream"))).toHaveLength(1);
   });
 
   it("persists conversation history in the browser and supports new/delete", async () => {
-    mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat": chatPrice });
+    mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat/stream": sse(chatPrice) });
     const { unmount } = renderApp(<AssistantPage />);
     await send("What is the price of Jetson AGX Orin 64GB?");
     await screen.findByTestId("assistant-message");
@@ -325,5 +325,44 @@ describe("Assistant", () => {
     expect(screen.getAllByText(/What is the price of Jetson AGX Orin 64GB\?/).length).toBeGreaterThan(0);
     await userEvent.click(screen.getByRole("button", { name: /New conversation/ }));
     expect(screen.getByText("What would you like to know?")).toBeInTheDocument();
+  });
+});
+
+
+describe("Design system", () => {
+  it("theme toggle switches light/dark, persists, and is exposed accessibly", async () => {
+    const { Shell } = await import("@/components/layout/Shell");
+    document.documentElement.classList.remove("dark");
+    mockFetch({});
+    renderApp(<Routes><Route element={<Shell />}><Route index element={<div>home</div>} /></Route></Routes>);
+    const btn = screen.getByRole("button", { name: "Switch to dark theme" });
+    await userEvent.click(btn);
+    expect(document.documentElement).toHaveClass("dark");
+    expect(localStorage.getItem("nvm.theme")).toBe("dark");
+    expect(screen.getByRole("button", { name: "Switch to light theme" })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(screen.getByRole("button", { name: "Switch to light theme" }));
+    expect(document.documentElement).not.toHaveClass("dark");
+    expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Main (mobile)" })).toBeInTheDocument();
+  });
+
+  it("progress steps reflect the real pipeline stage events", async () => {
+    const { ProgressSteps } = await import("@/components/chat/ProgressSteps");
+    const { render } = await import("@testing-library/react");
+    const { rerender } = render(<ProgressSteps events={[]} />);
+    const status = screen.getByRole("status", { name: "Assistant is working" });
+    expect(status).toHaveTextContent("Understanding your question…");
+    rerender(<ProgressSteps events={[{ stage: "understand", status: "start", detail: "" }, { stage: "understand", status: "done", detail: "rank" }, { stage: "retrieve", status: "start", detail: "" }]} />);
+    expect(status).toHaveTextContent("rank");
+    expect(status).toHaveTextContent("Searching the catalog…");
+    expect(status).not.toHaveTextContent("Writing from catalog evidence…");
+  });
+
+  it("streams: the assistant page consumes stage events and still shows the verified answer with citations", async () => {
+    mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat/stream": sse(chatRank) });
+    renderApp(<AssistantPage />);
+    await userEvent.click(screen.getByText("Which NVIDIA Jetson module offers the highest AI performance?"));
+    const msg = await screen.findByTestId("assistant-message");
+    expect(within(msg).getByRole("region", { name: "Sources" })).toBeInTheDocument();
   });
 });

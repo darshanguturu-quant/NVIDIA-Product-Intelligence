@@ -1,14 +1,44 @@
+/** Design tokens live in src/index.css as CSS variables so light/dark share one set of class names. */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        nv: { DEFAULT: "#76B900", dark: "#5C9100", light: "#E8F5CC", tint: "#F4FAE6" },
-        ink: { 950: "#0B0D0E", 900: "#111315", 800: "#1A1D1F", 700: "#2A2E31", 600: "#4B5155", 500: "#6B7378", 400: "#9AA1A6", 300: "#C9CED1", 200: "#E4E7E9", 100: "#F1F3F4", 50: "#F8F9F9" },
+        bg: v("bg"), surface: v("surface"), raised: v("raised"), sunken: v("sunken"),
+        line: v("line"), "line-strong": v("line-strong"),
+        fg: v("fg"), muted: v("muted"), subtle: v("subtle"), inverse: v("inverse"), "on-inverse": v("on-inverse"),
+        accent: { DEFAULT: v("accent"), strong: v("accent-strong"), soft: v("accent-soft"), on: v("accent-on") },
+        warn: { DEFAULT: v("warn"), soft: v("warn-soft"), line: v("warn-line") },
+        danger: { DEFAULT: v("danger"), soft: v("danger-soft"), line: v("danger-line") },
+        info: { DEFAULT: v("info"), soft: v("info-soft"), line: v("info-line") },
       },
-      fontFamily: { sans: ['"Inter Variable"', "Inter", "system-ui", "sans-serif"] },
-      boxShadow: { card: "0 1px 2px rgba(16,24,28,.06), 0 1px 1px rgba(16,24,28,.04)", pop: "0 8px 24px rgba(16,24,28,.12)" },
+      fontFamily: {
+        sans: ['"Inter Variable"', "Inter", "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono Variable"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
+      fontSize: { "2xs": ["0.6875rem", { lineHeight: "1rem" }] },
+      boxShadow: {
+        card: "0 1px 0 rgb(var(--line) / .6), 0 1px 2px rgb(0 0 0 / .04)",
+        lift: "0 12px 32px -12px rgb(0 0 0 / .25), 0 0 0 1px rgb(var(--accent) / .35)",
+        glow: "0 0 0 1px rgb(var(--accent) / .45), 0 0 32px -4px rgb(var(--accent) / .35)",
+      },
+      keyframes: {
+        "fade-up": { "0%": { opacity: 0, transform: "translateY(8px)" }, "100%": { opacity: 1, transform: "none" } },
+        "fade-in": { "0%": { opacity: 0 }, "100%": { opacity: 1 } },
+        "scale-in": { "0%": { opacity: 0, transform: "scale(.97)" }, "100%": { opacity: 1, transform: "none" } },
+        shimmer: { "0%": { backgroundPosition: "-480px 0" }, "100%": { backgroundPosition: "480px 0" } },
+        pulseDot: { "0%,100%": { opacity: 0.35, transform: "scale(.85)" }, "50%": { opacity: 1, transform: "scale(1)" } },
+        drawRing: { "0%": { strokeDashoffset: "var(--ring-len)" }, "100%": { strokeDashoffset: "var(--ring-off)" } },
+        caret: { "0%,100%": { opacity: 1 }, "50%": { opacity: 0 } },
+      },
+      animation: {
+        "fade-up": "fade-up .45s cubic-bezier(.2,.7,.2,1) both", "fade-in": "fade-in .3s ease both",
+        "scale-in": "scale-in .25s cubic-bezier(.2,.7,.2,1) both", pulseDot: "pulseDot 1.2s ease-in-out infinite",
+        ring: "drawRing .9s cubic-bezier(.2,.7,.2,1) both", caret: "caret 1s steps(1) infinite",
+      },
     },
   },
   plugins: [],

@@ -1,6 +1,11 @@
 from __future__ import annotations
 
+import json
+import queue
+import threading
+
 from fastapi import APIRouter, Depends, Request
+from fastapi.responses import StreamingResponse
 
 from app.api.deps import get_catalog
 from app.core.config import get_settings
@@ -49,3 +54,35 @@ def status(llm: LLM = Depends(get_llm)):
     return AssistantStatus(configured=True, model=llm.model, model_available=ok, available_models=models,
                            message="Model is available." if ok else
                            f"Model '{llm.model}' is not in your Groq model list; set GROQ_MODEL to one of available_models.")
+
+
+def _sse(event: str, data: dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@router.post("/chat/stream", summary="Same as /chat, streamed as server-sent events (pipeline stages, then the result)")
+def chat_stream(body: ChatRequest, catalog: Catalog = Depends(get_catalog), llm: LLM = Depends(get_llm)):
+    """Events: `stage` {stage, status, detail} as each pipeline step runs; then exactly one `result` (the ChatResponse)
+    or `error` {status, error}. The answer text is only sent after it has been verified against the catalog, so unverified
+    model tokens are never streamed to the client."""
+    q: queue.Queue = queue.Queue()
+
+    def work():
+        try:
+            res = run_chat(catalog, llm, body, on_stage=lambda s, st, d: q.put(("stage", {"stage": s, "status": st, "detail": d})))
+            q.put(("result", res.model_dump(mode="json")))
+        except LLMError as e:
+            status, code = _HTTP.get(e.kind, (503, "LLM_ERROR"))
+            q.put(("error", {"status": status, "error": {"code": code, "message": e.message, "details": {
+                "retry_after_seconds": e.retry_after, "deterministic_endpoints": ["/api/products", "/api/compare", "/api/recommend", "/api/search"]}}}))
+        except Exception:  # never leave the client hanging
+            q.put(("error", {"status": 500, "error": {"code": "INTERNAL_ERROR", "message": "The assistant failed unexpectedly."}}))
+        q.put(None)
+
+    threading.Thread(target=work, daemon=True).start()
+
+    def gen():
+        while (item := q.get()) is not None:
+            yield _sse(*item)
+
+    return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})

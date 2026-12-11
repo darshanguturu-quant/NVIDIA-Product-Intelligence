@@ -49,7 +49,7 @@ def _category(p: Product, q: QuerySpec):
     want = q.category or []
     ev = [s for s in [p.get("Device Type") or p.get("Manufacturer")] if s]
     ok = p.category in want
-    return Result("category", f"Category in {want}", "MET" if ok else "NOT_MET",
+    return Result("category", "Category: " + " or ".join(c.replace("_", " ") for c in want), "MET" if ok else "NOT_MET",
                   f"Category is '{p.category}' ({p.category_basis}).", ev)
 
 
