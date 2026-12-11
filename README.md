@@ -88,8 +88,22 @@ Request: `{"message": "...", "history": [{"role": "user", "content": "..."}]}`. 
 attribute + value), `limitations`, `grounding`, `clarification` and a `trace`. Tests mock Groq and use no credits.
 
 ## Frontend (React + TypeScript + Vite + Tailwind)
-Separate app in `frontend/`; it only talks to the FastAPI backend over REST (`/api`, proxied by Vite in development).
+Separate app in `frontend/`; it only talks to the FastAPI backend over REST/SSE (`/api`, proxied by Vite in development).
 No product data is hardcoded, no business logic is duplicated, and no API keys exist in the browser (Groq is called by the backend only).
+
+**Design system** (`src/index.css`, `tailwind.config.js`): semantic CSS-variable tokens (surface/raised/sunken, line, fg/muted/subtle,
+accent, warn/danger/info) drive a light and a dark theme with one set of class names; the theme is saved in the browser, follows the OS
+by default and is applied before first paint (no flash). Typography is Inter (UI) plus JetBrains Mono for every number and unit.
+NVIDIA green is used for brand/interaction and "confirmed" states only; differences in comparisons are deliberately neutral blue-grey.
+Motion is CSS-only (staggered entrances, hover lift, progress ring) and switches off under `prefers-reduced-motion`.
+Mobile uses an app-style bottom tab bar; all pages were checked at 390 px with no horizontal overflow.
+
+**Custom cursor** (`components/ui/CustomCursor.tsx`): a glowing core, an eased ring and a short particle trail driven by one `requestAnimationFrame` loop (sleeps at rest, no React re-renders while moving). The ring grows on links/buttons, opens into a rounded square on cards, becomes a caret bar over text fields and shrinks on press. It is enabled only for fine-pointer hover devices (touch and hybrid-touch keep the native cursor), is disabled under `prefers-reduced-motion`, never captures pointer events, keeps the native cursor until the first real mouse move, and restores it on unmount. Screenshots: `docs/screenshots/cursor-*.png`.
+
+**Streaming assistant.** `POST /api/assistant/chat/stream` (server-sent events) emits the real pipeline stages as they happen
+(understand -> retrieve -> write -> verify) and then the final result. The UI shows these as live progress, then reveals the answer
+progressively. The answer text is only sent after it has been **verified** against the catalog, so unverified model tokens are never
+streamed. `POST /api/assistant/chat` (non-streaming) is unchanged and still used by the Recommend page and the live-demo script.
 
 **Run locally** (two terminals, from the project root):
 ```bash
@@ -100,12 +114,12 @@ cd frontend
 npm install
 npm run dev            # http://localhost:5173
 ```
-Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 32 tests).
+Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 46 tests).
 Set `VITE_BACKEND_URL` to point the dev proxy at a different backend (default `http://127.0.0.1:8000`).
 
 | Page | Route | Backend |
 |---|---|---|
-| AI Assistant (chat, history, citations, limitations, sources) | `/` | `POST /api/assistant/chat`, `GET /api/assistant/status` |
+| AI Assistant (streamed progress, history, citations, limitations, sources) | `/` | `POST /api/assistant/chat/stream`, `GET /api/assistant/status` |
 | Catalog (search, filters, sort) and product detail | `/catalog`, `/catalog/:id` | `GET /api/products`, `/api/products/{id}`, `/api/meta/filters`, `/api/datasheets/{id}` |
 | Compare 2-6 products | `/compare?ids=a,b` | `GET /api/products`, `POST /api/compare` |
 | Recommendations (natural language + requirement form) | `/recommend` | `POST /api/assistant/chat` (requirement extraction), `POST /api/recommend` |
@@ -118,7 +132,6 @@ rate limits) and never an invented answer; Catalog, Compare and the Recommend fo
 `set VITE_BACKEND_URL=http://127.0.0.1:8001 && npm run dev`. Test fixtures: `frontend/src/test/fixtures/real` (real deterministic
 responses) and `.../mock-llm` (fake-LLM assistant responses); regenerate with `python scripts/gen_frontend_fixtures.py`.
 
-
 ## Verified run instructions and integration test status
 **Run everything (Windows, from the project root)**
 ```bash
@@ -128,7 +141,7 @@ python scripts/check_groq.py                      # verifies the key AND that GR
 cd backend && uvicorn app.main:app --port 8000    # terminal 1
 cd frontend && npm install && npm run dev         # terminal 2 -> http://localhost:5173
 ```
-Tests: `python -m pytest` (backend, 139) and `cd frontend && npm test` (35). Neither calls Groq.
+Tests: `python -m pytest` (backend, 147) and `cd frontend && npm test` (46). Neither calls Groq.
 Real-Groq demo recording (needs the backend running with a valid key; both refuse to record otherwise):
 `python scripts/live_demo.py [--burst 12]` (API level, writes `docs/live_demo_results.{json,md}`) and
 `cd frontend && npm run e2e:live` (drives the React UI, writes `docs/live_demo_ui.json` + screenshots).
@@ -152,3 +165,151 @@ The two `live_demo` harnesses were self-tested against the mock LLM (output stam
 that is not evidence about Groq. Real-LLM caveats that mocks cannot show: the prompts are untested with a real model, `gpt-oss`
 reasoning-token headroom (`reasoning_effort=low`) is set but unverified, and a real model's wording may fail the grounding checks more often
 (the answer then falls back to catalog-only wording, labelled "Built directly from catalog values").
+
+## Final live validation (real Groq API, `openai/gpt-oss-120b`)
+Everything in this section was produced by the real Groq API and the real Excel catalog; nothing is mocked and nothing was edited by hand.
+Raw outputs are committed: `docs/live_demo_results.{json,md}` (API run 3), `docs/live_demo_ui.json` + `docs/live_demo_ui-1..5.png`
+(React UI run), and `docs/runs/` (earlier runs). Model availability was confirmed by `scripts/check_groq.py` (the account lists
+`openai/gpt-oss-120b` and `openai/gpt-oss-20b`, no Llama models) and `GET /api/assistant/status`.
+
+### A. Five demo queries through the API (`python scripts/live_demo.py`, run 3, final code)
+| Query type | HTTP | Time | Grounding | Citations | Limitations |
+|---|---|---|---|---|---|
+| Product lookup | 200 | 2.62 s | `verified` (attempts 2) | 4 | 8 |
+| Product comparison | 200 | 4.25 s | `verified` (attempts 2) | 18 | 6 |
+| Technical filtering | 200 | 1.29 s | `verified` (attempts 1) | 3 | 5 |
+| Product recommendation | 200 | 0.87 s | `verified` (attempts 1) | 2 | 2 |
+| Unanswerable query | 200 | 0.85 s | `verified` (attempts 1) | 0 | 1 |
+
+All five: `verified`, **no template fallback**. Exact answers (as returned; Limitations and Sources sections omitted here, full text in `docs/live_demo_results.md`):
+
+<details><summary><b>1. Product lookup</b> - "Which NVIDIA Jetson module offers the highest AI performance?"</summary>
+
+```text
+**Answer**
+Jetson AGX Thor T5000 offers the highest AI performance, with a maximum AI performance of 1,035 TOPS [1] and the top FP4 AI performance of 2,070 TFLOPS [2].
+
+**Key specifications**
+- Max AI Performance (TOPS): 1,035 TOPS [1]
+- Max FP4 AI Performance (TFLOPS): 2,070 TFLOPS [2]
+
+**Explanation**
+The ranking lists Jetson AGX Thor T5000 as rank 1 for both AI performance (TOPS) and FP4 AI performance (TFLOPS), surpassing the next modules (Jetson T4000 at 600 TOPS [3] and Jetson AGX Orin 64GB at 275 TOPS [4]).
+```
+
+Citations: [1] NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf p.1 (Max AI Performance (TOPS): 1,035 TOPS); [2] NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf p.1 (Max FP4 AI Performance (TFLOPS): 2,070 TFLOPS); [3] NVIDIA_Jetson_T4000_datasheet.pdf p.1 (Max AI Performance (TOPS): 600 TOPS); [4] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf p.1 (Max AI Performance (TOPS): 275 TOPS)
+
+</details>
+
+<details><summary><b>2. Product comparison</b> - "Compare Jetson Orin NX 16GB and AGX Orin 64GB"</summary>
+
+```text
+**Answer**
+Jetson Orin NX 16 GB uses a lower power envelope (10–25 W) [1] and provides less AI performance (100 TOPS) [2] than Jetson AGX Orin 64 GB (15–60 W) [3] with 275 TOPS [4].
+
+**Key specifications**
+- Power envelope: 10–25 W [1] vs 15–60 W [3]
+- Memory: 16 GB [5] vs 64 GB [6]
+- Memory bandwidth: 102 GB/s [7] vs 204.8 GB/s [8]
+- CPU cores: 8 [9] vs 12 [10]
+- Tensor cores: 32 [11] vs 64 [12]
+- GPU CUDA cores: 1,024 [13] vs 2,048 [14]
+- Max FP32 TFLOPS: 1.88 TFLOPS [15] vs 5.3 TFLOPS [16]
+- Form factor: 260-pin SO-DIMM (69.6x45mm) [17] vs 699-pin B2B (100x87mm) [18]
+
+**Explanation**
+The Orin NX module is smaller, consumes less power, and has lower compute resources across CPU, GPU, and AI performance metrics, making it suitable for edge devices with tighter power and size constraints. The AGX Orin module offers substantially higher memory, bandwidth, and processing capability for more demanding AI workloads.
+```
+
+Citations: [1] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf p.1 (Power Envelope: 10–25 W); [2] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf p.1 (Max AI Performance (TOPS): 100 TOPS); [3] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf p.1 (Power Envelope: 15–60 W); [4] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf p.1 (Max AI Performance (TOPS): 275 TOPS); [5] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf p.1 (Memory: 16 GB); [6] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf p.1 (Memory: 64 GB); [7] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf p.1 (Memory Bandwidth (GB/s): 102); [8] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf p.1 (Memory Bandwidth (GB/s): 204.8) ...
+
+</details>
+
+<details><summary><b>3. Technical filtering</b> - "Which products operate below -20°C?"</summary>
+
+```text
+**Answer**
+- AIB-MN33-S1 operates down to -25 °C [1].
+- Blox - MX1010-1 operates down to -25 °C [2].
+- NRU-120S operates down to -25 °C [3].
+
+**Key specifications**
+- Min Operating Temp (device): -25 °C for each product (AIB-MN33-S1 [1]; Blox - MX1010-1 [2]; NRU-120S [3]).
+
+**Explanation**
+All three confirmed products meet the requirement of operating below -20 °C, though their operating range is conditional on power mode (AIB-MN33-S1) or power mode and installed peripherals (NRU-120S).
+```
+
+Citations: [1] Aetina_AIB_MN33_S1_datasheet.pdf p.1 (Min Operating Temp (device): -25 °C); [2] AI_Blox_Blox_MX1010_1_datasheet.pdf p.1 (Min Operating Temp (device): -25 °C); [3] Neousys_NRU_120S_datasheet.pdf p.1 (Min Operating Temp (device): -25 °C)
+
+</details>
+
+<details><summary><b>4. Product recommendation</b> - "Recommend an industrial edge AI system supporting four GMSL2 camera inputs"</summary>
+
+```text
+**Answer**
+The EAC-2100 system meets the requirement for four GMSL2 camera inputs.
+
+**Key specifications**
+- Manufacturer: Vecow [1]
+- GMSL Camera Inputs: 4 [2]
+
+**Explanation**
+EAC-2100 is the only confirmed match; it is listed as a complete system and explicitly provides four GMSL camera inputs, satisfying the request. The other listed systems lack verified GMSL input information and are therefore not confirmed matches.
+```
+
+Citations: [1] Vecow_EAC_2100_datasheet.pdf p.1 (Manufacturer: Vecow); [2] Vecow_EAC_2100_datasheet.pdf p.1 (GMSL Camera Inputs: 4)
+
+</details>
+
+<details><summary><b>5. Unanswerable query</b> - "What is the price of Jetson AGX Orin 64GB?"</summary>
+
+```text
+**Answer** - The catalog does not provide a price for the Jetson AGX Orin 64GB.
+
+**Key specifications** - None available for price.
+
+**Explanation** - The catalog lists many technical attributes for this product but explicitly notes that price information is not included.
+```
+
+Citations: none (the catalog has no price, so nothing is cited)
+
+</details>
+
+### B. The same five questions through the React UI (`npm run e2e:live`, real Groq, Edge)
+| Query type | Outcome | API time | Answer fully revealed | Grounding badge | Citation markers / sources listed |
+|---|---|---|---|---|---|
+| Product lookup | answer | 3.47 s | +0.73 s | Verified against catalog | 4 / 5 |
+| Product comparison | answer | 5.57 s | +0.73 s | Built directly from catalog values | 2 / 26 |
+| Technical filtering | answer | 2.49 s | +0.73 s | Built directly from catalog values | 4 / 5 |
+| Product recommendation | answer | 1.38 s | +0.73 s | Verified against catalog | 2 / 2 |
+| Unanswerable query | answer | 1.95 s | +0.72 s | Verified against catalog | 0 / 0 |
+
+All five questions produced an answer in the interface, with working datasheet links (`/api/datasheets/<id>#page=1`) and the Limitations panel.
+**Two of five (comparison, filtering) fell back to "Built directly from catalog values"** in this run: the model's wording failed the
+claim-level citation check on both attempts, so the UI showed the plain catalog-value answer instead (correct values, less polished prose).
+The same two questions were `verified` in the API run minutes earlier, so this is model-wording variance, not a deterministic failure.
+
+### C. Run history and rate limits (real, free tier)
+| Run | Gap between questions | HTTP per question (lookup / compare / filter / recommend / price) |
+|---|---|---|
+| Run 1 | 8 s | 200 / 429(429) / 429(429) / 429(429) / 200 |
+| Run 2 | 35 s | 200 / 429(429) / 200 fallback / 200 / 200 |
+| Run 3 (final code) | 35 s | 200 / 200 / 200 / 200 / 200 |
+
+Real Groq `429` responses were observed in runs 1 and 2 (`retry_after` 11-23 s; the comparison question, with the largest prompt, was hit in both).
+They surfaced as `LLM_RATE_LIMITED` with the retry hint, and no answer was invented. Run 2's one fallback (filtering) was replayed against Groq and showed two real defects - an uncited restatement of "-25 °C" and full-width citation brackets `【S0061】` - both fixed (strict per-sentence rule + citation normalisation). An earlier single real question had attached T4000's 1,200 FP4 TFLOPS to the citation of its 600 TOPS fact, which led to the claim-level citation rule. All have regression tests.
+Other real-API error paths verified earlier: invalid key -> `LLM_AUTH_FAILED` (HTTP 503, 0.3 s), unreachable Groq -> `LLM_UNREACHABLE` (503, ~11 s).
+The UI's 429 countdown/retry was tested with a mock only; it was not triggered in the live UI run.
+
+### D. Frontend and tests
+- Frontend: `npm test` **46 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
+- Cursor: 25 additional real-browser checks passed (desktop hover states, input/typing/scroll/selection unaffected, touch and reduced-motion untouched, ~61 fps while moving, loop sleeps at rest).
+- Backend: `python -m pytest` **147 passed** (mocked LLM; none of these call Groq).
+
+### E. Remaining limitations
+- LLM-wording variance: roughly 2 of 5 live UI answers needed the catalog-value fallback; the strict verifier trades prose quality for traceability.
+- Comparative wording is not verified. In API run 3 the comparison answer said the Orin NX offers "less AI performance (100 TOPS)" than the AGX Orin 64GB (275 TOPS) although the two TOPS figures have different/unstated bases; the backend flagged this in the Limitations panel, but the model's sentence did not hedge.
+- The free Groq tier rate-limits aggressively (two calls per question); keep >=30 s between scripted questions. A 429 burst test (`--burst`) was not run to avoid exhausting the daily quota.
+- The grounding checks verify numbers, citations and unconfirmed-product handling; they cannot judge the quality of explanatory prose.
+- Datasheet PDFs are not committed (git-ignored); the "Open datasheet" links work only where `datasheets/` exists next to the backend.
