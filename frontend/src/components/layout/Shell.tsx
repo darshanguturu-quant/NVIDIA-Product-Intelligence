@@ -1,11 +1,11 @@
 import clsx from "clsx";
-import { Bot, GitCompareArrows, LayoutGrid, Moon, Sparkles, Sun } from "lucide-react";
+import { Bot, GitCompareArrows, Home, LayoutGrid, Moon, Sparkles, Sun, type LucideIcon } from "lucide-react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useCompareSelection } from "@/hooks/useCompareSelection";
 import { useTheme } from "@/hooks/useTheme";
 
-const NAV = [
-  { to: "/", label: "AI Assistant", short: "Assistant", end: true, Icon: Bot },
+const NAV: { to: string; label: string; short: string; end?: boolean; Icon: LucideIcon }[] = [
+  { to: "/assistant", label: "AI Assistant", short: "Assistant", Icon: Bot },
   { to: "/catalog", label: "Catalog", short: "Catalog", Icon: LayoutGrid },
   { to: "/compare", label: "Compare", short: "Compare", Icon: GitCompareArrows },
   { to: "/recommend", label: "Recommend", short: "Recommend", Icon: Sparkles },
@@ -19,7 +19,7 @@ function Logo() {
       </div>
       <div className="leading-tight">
         <p className="text-sm font-semibold tracking-tight">NVIDIA Marketplace</p>
-        <p className="hidden text-2xs text-subtle sm:block">Jetson &amp; IGX product assistant</p>
+        <p className="hidden text-2xs text-subtle lg:block">Jetson &amp; IGX product assistant</p>
       </div>
     </div>
   );
@@ -39,6 +39,7 @@ export function Shell() {
   const cmp = useCompareSelection();
   const nav = useNavigate();
   const { pathname } = useLocation();
+  const home = pathname === "/";
   return (
     <div className="relative flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-2">Skip to content</a>
@@ -48,7 +49,7 @@ export function Shell() {
           <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.end}
-                className={({ isActive }) => clsx("relative rounded-lg px-3.5 py-2 text-sm font-medium transition", isActive ? "text-fg" : "text-muted hover:text-fg")}>
+                className={({ isActive }) => clsx("relative whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition", isActive ? "text-fg" : "text-muted hover:text-fg")}>
                 {({ isActive }) => (<>{n.label}<span aria-hidden className={clsx("absolute inset-x-3 -bottom-[17px] h-0.5 rounded-full bg-accent transition-all duration-300", isActive ? "opacity-100" : "scale-x-0 opacity-0")} /></>)}
               </NavLink>
             ))}
@@ -64,7 +65,7 @@ export function Shell() {
         </div>
       </header>
 
-      <main id="main" key={pathname.split("/")[1]} className="mx-auto w-full max-w-7xl flex-1 animate-fade-in px-4 pb-28 pt-8 sm:px-6 md:pb-12 md:pt-10"><Outlet /></main>
+      <main id="main" key={pathname.split("/")[1]} className={clsx("w-full flex-1 animate-fade-in", home ? "pb-20 md:pb-0" : "mx-auto max-w-7xl px-4 pb-28 pt-8 sm:px-6 md:pb-12 md:pt-10")}><Outlet /></main>
 
       <footer className="hidden border-t border-line md:block">
         <p className="mx-auto max-w-7xl px-6 py-5 text-xs leading-relaxed text-subtle">
@@ -74,8 +75,8 @@ export function Shell() {
 
       {/* Mobile: app-style bottom tab bar */}
       <nav aria-label="Main (mobile)" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
-        <ul className="mx-auto grid max-w-md grid-cols-4">
-          {NAV.map((n) => (
+        <ul className="mx-auto grid max-w-md grid-cols-5">
+          {[{ to: "/", label: "Home", short: "Home", end: true, Icon: Home }, ...NAV].map((n) => (
             <li key={n.to}>
               <NavLink to={n.to} end={n.end} className={({ isActive }) => clsx("flex flex-col items-center gap-1 py-2.5 text-2xs font-medium transition", isActive ? "text-accent-strong" : "text-subtle")}>
                 {({ isActive }) => (<><n.Icon className={clsx("h-5 w-5 transition", isActive && "scale-110")} />{n.short}</>)}

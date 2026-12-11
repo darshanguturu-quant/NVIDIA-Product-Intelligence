@@ -3,6 +3,7 @@ import { Shell } from "@/components/layout/Shell";
 import { Button, EmptyState } from "@/components/ui";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import AssistantPage from "@/pages/AssistantPage";
+import HomePage from "@/pages/HomePage";
 import CatalogPage from "@/pages/CatalogPage";
 import ComparePage from "@/pages/ComparePage";
 import ProductDetailPage from "@/pages/ProductDetailPage";
@@ -14,7 +15,8 @@ export default function App() {
     <CustomCursor />
     <Routes>
       <Route element={<Shell />}>
-        <Route index element={<AssistantPage />} />
+        <Route index element={<HomePage />} />
+        <Route path="assistant" element={<AssistantPage />} />
         <Route path="catalog" element={<CatalogPage />} />
         <Route path="catalog/:id" element={<ProductDetailPage />} />
         <Route path="compare" element={<ComparePage />} />

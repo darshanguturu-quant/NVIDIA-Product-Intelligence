@@ -35,7 +35,7 @@ if (!status.configured || status.model_available !== true || (mock && !ALLOW_MOC
 fs.mkdirSync(OUT, { recursive: true });
 const results = { run_at: new Date().toISOString(), ui: UI, model: status.model, mock, queries: [] };
 for (const [category, q] of QUESTIONS) {
-  await page.goto(UI + "/");
+  await page.goto(UI + "/assistant");
   await page.evaluate(() => localStorage.removeItem("nvm.conversations.v1"));
   await page.reload();
   await page.waitForSelector('[aria-label="Message"]');

@@ -93,3 +93,10 @@ html:not(.dark) .cursor-ring { border-color: rgb(var(--accent-strong) / .4); box
 .cursor-root[data-down="1"] .cursor-ring { transform: translate(-50%, -50%) scale(.88); }
 .cursor-root[data-down="1"][data-state="link"] .cursor-ring, .cursor-root[data-down="1"][data-state="card"] .cursor-ring { transform: translate(-50%, -50%) scale(1.12); }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-root { display: none !important; } html.custom-cursor, html.custom-cursor * { cursor: auto !important; } }
+
+/* ── Hero circuit pulses: a short bright segment travelling along a few traces (disabled for reduced motion) ── */
+.circuit-pulse { stroke-dasharray: 38 962; stroke-dashoffset: 1000; animation: circuitPulse 10s linear infinite; }
+@keyframes circuitPulse { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+@keyframes posterFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.poster-float { animation: posterFloat 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .circuit-pulse, .poster-float { animation: none !important; } .circuit-pulse { display: none; } }

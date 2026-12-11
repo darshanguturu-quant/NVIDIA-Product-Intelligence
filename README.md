@@ -98,12 +98,45 @@ NVIDIA green is used for brand/interaction and "confirmed" states only; differen
 Motion is CSS-only (staggered entrances, hover lift, progress ring) and switches off under `prefers-reduced-motion`.
 Mobile uses an app-style bottom tab bar; all pages were checked at 390 px with no horizontal overflow.
 
-**Custom cursor** (`components/ui/CustomCursor.tsx`): deliberately minimal - a 5 px green dot (almost glued to the pointer), a 22 px ring that lags slightly, and a faint glow; no particles or trail. Links, buttons and cards give a small scale change (ring x1.3, dot x1.15); text fields turn the dot into a thin caret bar; pressing nudges the ring slightly. One `requestAnimationFrame` loop that sleeps at rest (no React re-renders while moving). Enabled only for fine-pointer hover devices (touch and hybrid-touch keep the native cursor), disabled under `prefers-reduced-motion`, never captures pointer events, keeps the native cursor until the first real mouse move, and restores it on unmount. Screenshots: `docs/screenshots/cursor-*.png`.
+**Custom cursor** (`components/ui/CustomCursor.tsx`): deliberately minimal - a 5 px green dot (almost glued to the pointer), a 22 px ring that lags slightly, and a faint glow; no particles or trail. Links, buttons and cards give a small scale change (ring x1.3, dot x1.15); text fields turn the dot into a thin caret bar; pressing nudges the ring slightly. One `requestAnimationFrame` loop that sleeps at rest (no React re-renders while moving). Enabled only for fine-pointer hover devices (touch and hybrid-touch keep the native cursor), disabled under `prefers-reduced-motion`, never captures pointer events, keeps the native cursor until the first real mouse move, and restores it on unmount. Screenshots: `docs/screenshots/cursor-*.png`. Hero screenshots: `docs/screenshots/hero-*.png`.
 
 **Streaming assistant.** `POST /api/assistant/chat/stream` (server-sent events) emits the real pipeline stages as they happen
 (understand -> retrieve -> write -> verify) and then the final result. The UI shows these as live progress, then reveals the answer
 progressively. The answer text is only sent after it has been **verified** against the catalog, so unverified model tokens are never
 streamed. `POST /api/assistant/chat` (non-streaming) is unchanged and still used by the Recommend page and the live-demo script.
+
+### Cinematic 3D hero (`/`)
+A pinned, scroll-driven hero built with React Three Fiber: a stylised **edge-AI system-on-module** (SoC die, heat-spreader frame, package
+substrate, BGA solder balls, LPDDR memory, flash, power passives, board-to-board connector, heat sink) that slowly rotates, tilts gently with the
+mouse, and **opens into an exploded layer stack as you scroll** while the camera rises and pulls back. A "Module anatomy" legend follows the layers.
+Circuit-trace lighting is subtle green emissive texture on the PCB and die (slow "breathing"), over an SVG circuit-board background with a few
+slow signal pulses. The headline and both calls to action sit on a scrim and stay readable in every mode.
+- **Model:** `public/models/edge-ai-module.glb` - 12 named parts, **90 KB (13 KB gzipped)**, generated reproducibly by `node scripts/gen-chip-glb.mjs`
+  (geometry only; PBR materials and circuit textures are applied at runtime; the 169 BGA balls are one InstancedMesh created in code).
+  No trademarks or logos are modelled. It is a generic Jetson/IGX-class layout, not a replica of a specific product.
+- **Lazy loading:** three.js + R3F + the GLB are a separate chunk (876 KB, 238 KB gzipped) requested only when the hero actually runs in 3D. The main bundle
+  is 282 KB (87 KB gzipped) and every other route pays nothing. The poster (`public/chip-poster.webp`, 75 KB) paints first and cross-fades into the live scene.
+- **Static fallback:** `<768 px`, `prefers-reduced-motion`, coarse (touch) pointers, no WebGL, or a crashed/lost scene -> the poster, a static circuit
+  background and the same copy; **no 3D code or model is downloaded** (verified by network inspection). Regenerate the poster with
+  `npm run dev` then `node scripts/gen-chip-poster.mjs poster.png && python scripts/png_to_webp.py poster.png public/chip-poster.webp`.
+- **Performance engineering:** all shader programs are compiled with `KHR_parallel_shader_compile` (`compileAsync`) before the first frame; rendering
+  pauses when the hero is off-screen or the tab is hidden; adaptive pixel ratio (<=1.75, steps down if frames run slow); scroll writes a ref and a CSS
+  variable (no React re-renders); one rAF-throttled scroll listener; 14 draw calls, ~14.9 k triangles, 9 textures.
+
+**Measured performance** (Microsoft Edge via Playwright, 1440x900, Intel UHD Graphics integrated GPU (device 0x46A3), Windows; production build):
+| Measure | Result |
+|---|---|
+| Frame rate, idle auto-rotation / mouse-driven / scroll sweep | **59.7 / 56-59 / 59.6 fps** (p95 frame time 17-18 ms) |
+| JS heap while running | 9-18 MB |
+| Render loop while the hero is off-screen | **0 frames in 1.5 s** (paused), resumes on return |
+| First contentful paint (headline + poster) | ~0.36-0.41 s on a quiet machine |
+| Main-thread blocking during scene start-up | ~0.3-0.4 s on a quiet machine (shader compile ~0.14 s, environment map ~0.15 s) |
+| Mobile / reduced motion / <768 px | 0 three.js bytes, 0 GLB bytes, no horizontal overflow |
+
+Honest caveats: start-up timing on this PC was **bimodal** - on busy runs the same page showed first paint at 2-4 s and 1.2-2.4 s of blocking, even before
+the 3D code ran, so treat those numbers as machine noise rather than app cost. With software WebGL (SwiftShader, no GPU) the scene runs at only ~1.6 fps at
+1440x900, which is why the hero is gated to non-touch devices with WebGL and falls back to the poster otherwise; a GPU-less desktop would still load the 3D
+chunk. Only one integrated GPU was measured; discrete GPUs should be faster, but low-end laptops were not tested.
 
 **Run locally** (two terminals, from the project root):
 ```bash
@@ -114,12 +147,13 @@ cd frontend
 npm install
 npm run dev            # http://localhost:5173
 ```
-Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 46 tests).
+Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 61 tests).
 Set `VITE_BACKEND_URL` to point the dev proxy at a different backend (default `http://127.0.0.1:8000`).
 
 | Page | Route | Backend |
 |---|---|---|
-| AI Assistant (streamed progress, history, citations, limitations, sources) | `/` | `POST /api/assistant/chat/stream`, `GET /api/assistant/status` |
+| Home: cinematic 3D hero (lazy) + product areas + live catalog counts | `/` | `GET /api/health` |
+| AI Assistant (streamed progress, history, citations, limitations, sources) | `/assistant` | `POST /api/assistant/chat/stream`, `GET /api/assistant/status` |
 | Catalog (search, filters, sort) and product detail | `/catalog`, `/catalog/:id` | `GET /api/products`, `/api/products/{id}`, `/api/meta/filters`, `/api/datasheets/{id}` |
 | Compare 2-6 products | `/compare?ids=a,b` | `GET /api/products`, `POST /api/compare` |
 | Recommendations (natural language + requirement form) | `/recommend` | `POST /api/assistant/chat` (requirement extraction), `POST /api/recommend` |
@@ -141,7 +175,7 @@ python scripts/check_groq.py                      # verifies the key AND that GR
 cd backend && uvicorn app.main:app --port 8000    # terminal 1
 cd frontend && npm install && npm run dev         # terminal 2 -> http://localhost:5173
 ```
-Tests: `python -m pytest` (backend, 147) and `cd frontend && npm test` (46). Neither calls Groq.
+Tests: `python -m pytest` (backend, 147) and `cd frontend && npm test` (61). Neither calls Groq.
 Real-Groq demo recording (needs the backend running with a valid key; both refuse to record otherwise):
 `python scripts/live_demo.py [--burst 12]` (API level, writes `docs/live_demo_results.{json,md}`) and
 `cd frontend && npm run e2e:live` (drives the React UI, writes `docs/live_demo_ui.json` + screenshots).
@@ -303,7 +337,7 @@ Other real-API error paths verified earlier: invalid key -> `LLM_AUTH_FAILED` (H
 The UI's 429 countdown/retry was tested with a mock only; it was not triggered in the live UI run.
 
 ### D. Frontend and tests
-- Frontend: `npm test` **46 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
+- Frontend: `npm test` **61 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
 - Cursor: 27 real-browser checks passed (dot + ring only, small sizes, subtle hover scaling, input/typing/scroll/selection unaffected, touch and reduced-motion untouched, ~61 fps while moving, loop sleeps at rest).
 - Backend: `python -m pytest` **147 passed** (mocked LLM; none of these call Groq).
 
