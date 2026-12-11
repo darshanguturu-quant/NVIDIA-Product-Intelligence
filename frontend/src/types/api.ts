@@ -106,6 +106,7 @@ export interface CompareRow {
   differs: boolean;
   directly_comparable: boolean;
   comparability_note: string | null;
+  higher_is_better: boolean;
   highest_product_ids: string[];
 }
 export interface CompareResponse {

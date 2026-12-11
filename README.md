@@ -117,3 +117,38 @@ rate limits) and never an invented answer; Catalog, Compare and the Recommend fo
 `python scripts/dev_mock_assistant.py` runs the real backend on port 8001 with a scripted fake LLM; start the UI against it with
 `set VITE_BACKEND_URL=http://127.0.0.1:8001 && npm run dev`. Test fixtures: `frontend/src/test/fixtures/real` (real deterministic
 responses) and `.../mock-llm` (fake-LLM assistant responses); regenerate with `python scripts/gen_frontend_fixtures.py`.
+
+
+## Verified run instructions and integration test status
+**Run everything (Windows, from the project root)**
+```bash
+python -m venv backend\.venv && backend\.venv\Scripts\activate && pip install -r backend/requirements.txt
+copy backend\.env.example backend\.env            # then put your key in GROQ_API_KEY (file is git-ignored)
+python scripts/check_groq.py                      # verifies the key AND that GROQ_MODEL is available on your account
+cd backend && uvicorn app.main:app --port 8000    # terminal 1
+cd frontend && npm install && npm run dev         # terminal 2 -> http://localhost:5173
+```
+Tests: `python -m pytest` (backend, 139) and `cd frontend && npm test` (35). Neither calls Groq.
+Real-Groq demo recording (needs the backend running with a valid key; both refuse to record otherwise):
+`python scripts/live_demo.py [--burst 12]` (API level, writes `docs/live_demo_results.{json,md}`) and
+`cd frontend && npm run e2e:live` (drives the React UI, writes `docs/live_demo_ui.json` + screenshots).
+
+### What has actually been run (and what has not)
+| Check | Kind | Result |
+|---|---|---|
+| Backend pytest (139) and frontend Vitest (35) | **Mocked LLM / fake fetch** - no Groq credits used | pass |
+| Browser regression, 41 checks (Edge): catalog, filters, detail, compare, recommend form, mobile widths, backend-down | Real backend, **no** Groq key | pass |
+| Chat success, citations, rate-limit countdown, history in the browser | **Mock LLM** (`scripts/dev_mock_assistant.py`) - not Groq | pass |
+| `python scripts/check_groq.py` | Real | **Not verified: no `GROQ_API_KEY` exists on the build machine** (exits with setup guidance) |
+| Five demo questions through React + **real Groq** | - | **NOT RUN (no key).** No real responses, citations or timings are recorded in this repo |
+| Real Groq rate-limit (429) behaviour | - | **NOT RUN.** 429 mapping/countdown is covered only by mocked SDK + mock-LLM tests |
+| Groq model availability (`openai/gpt-oss-120b` default) | - | **Unverified.** Groq docs disagree on whether `llama-3.3-70b-versatile` is still available; run `check_groq.py` |
+| Real Groq API with a deliberately invalid key | **Real API call** | HTTP 503 `LLM_AUTH_FAILED` in 0.31 s; deterministic endpoints still HTTP 200 |
+| Groq unreachable (dead `HTTPS_PROXY`) | Real SDK/network failure | HTTP 503 `LLM_UNREACHABLE` after 10.9 s (3 attempts); deterministic endpoints still HTTP 200 |
+| No key configured | Real | HTTP 503 `LLM_NOT_CONFIGURED`; UI shows the explanation and points to the catalog tools |
+| `live_demo.py` / `e2e:live` refusal without a key | Real | both exit 2 and write nothing |
+
+The two `live_demo` harnesses were self-tested against the mock LLM (output stamped MOCK, kept out of the repo) to confirm they work;
+that is not evidence about Groq. Real-LLM caveats that mocks cannot show: the prompts are untested with a real model, `gpt-oss`
+reasoning-token headroom (`reasoning_effort=low`) is set but unverified, and a real model's wording may fail the grounding checks more often
+(the answer then falls back to catalog-only wording, labelled "Built directly from catalog values").

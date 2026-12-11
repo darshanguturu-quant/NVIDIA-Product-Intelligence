@@ -346,3 +346,16 @@ def test_products_relevance_sort(client):
     assert "Aetina_AIB_MN33_S1" in ids(j)                        # ...but those are still returned
     j = client.get("/api/products", params={"sort": "relevance"}).json()  # no q: stable name order
     assert ids(j) == sorted(ids(j), key=lambda i: next(x["name"].lower() for x in j["items"] if x["product_id"] == i))
+
+
+def test_compare_highest_marker_is_metric_aware(client):
+    j = client.post("/api/compare", json={"product_ids": ["NVIDIA_Jetson_Orin_NX_16GB", "NVIDIA_Jetson_AGX_Orin_64GB"]}).json()
+    rows = {r["attribute"]: r for r in j["rows"]}
+    assert rows["Memory"]["higher_is_better"] and rows["Memory"]["highest_product_ids"] == ["NVIDIA_Jetson_AGX_Orin_64GB"]
+    # higher power consumption is NOT "better": differs, but no highest marker
+    p = rows["Power Envelope"]
+    assert p["differs"] and p["higher_is_better"] is False and p["highest_product_ids"] == []
+    j = client.post("/api/compare", json={"product_ids": ["NVIDIA_Jetson_Nano", "NVIDIA_Jetson_TX2"]}).json()
+    for r in j["rows"]:
+        if r["attribute"].startswith(("Module Max", "Power", "Max Operating")):
+            assert r["highest_product_ids"] == []

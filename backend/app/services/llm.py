@@ -58,6 +58,7 @@ class GroqLLM:
     def __init__(self, api_key: str, model: str, timeout_s: float = 25.0, max_attempts: int = 3):
         self.model = model
         self.max_attempts = max(1, max_attempts)
+        self._reasoning = "gpt-oss" in model.lower()  # reasoning models spend completion tokens on thinking
         self._client = groq.Groq(api_key=api_key, timeout=timeout_s, max_retries=0)
 
     def _map(self, e: Exception) -> LLMError:
@@ -91,6 +92,9 @@ class GroqLLM:
                 kw = dict(model=self.model, messages=messages, temperature=0, max_completion_tokens=max_tokens)
                 if use_json:
                     kw["response_format"] = {"type": "json_object"}
+                if self._reasoning:
+                    kw["reasoning_effort"] = "low"
+                    kw["max_completion_tokens"] = max_tokens + 1500  # headroom for hidden reasoning tokens
                 r = self._client.chat.completions.create(**kw)
                 content = r.choices[0].message.content if r.choices else None
                 if not content:
@@ -99,6 +103,9 @@ class GroqLLM:
             except LLMError as e:
                 last = e
             except groq.BadRequestError as e:
+                if self._reasoning and re.search(r"reasoning_effort", str(e), re.I):
+                    self._reasoning = False  # this model does not accept the parameter
+                    continue
                 if use_json and re.search(r"response_format|json", str(e), re.I):
                     use_json = False  # model without JSON mode: rely on prompt + validation
                     continue

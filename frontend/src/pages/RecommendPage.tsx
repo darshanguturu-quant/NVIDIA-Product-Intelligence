@@ -71,10 +71,12 @@ export default function RecommendPage() {
       const r = await api.chat(nl.trim(), []);
       setAiAnswer(r);
       const req = r.understanding.requirements as Requirements | undefined;
-      if (hasReq(req) && ["recommend", "filter", "rank"].includes(r.intent)) {
+      // "rank" questions (e.g. highest AI performance) are answered by the assistant only: running the requirements through
+      // the recommender would list every module as a "match" without ranking it.
+      if (hasReq(req) && ["recommend", "filter"].includes(r.intent)) {
         setForm(reqToForm(req));
         await run(req, "nl");
-      } else setAiNote("The assistant answered but didn't extract searchable requirements. Refine your description or use the form below.");
+      } else setAiNote("The assistant answered, but this wasn't a requirements search (or no requirements could be extracted), so no recommendation list was generated. Describe what you need, or use the form below.");
     } catch (e) { setAiError(e as ApiError); } finally { setBusy((b) => (b === "nl" ? null : b)); }
   };
 

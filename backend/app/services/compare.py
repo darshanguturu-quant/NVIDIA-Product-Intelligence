@@ -8,6 +8,17 @@ from app.services.catalog import Catalog
 from app.services.derive import FIGURE_ATTRS
 from app.services.parsing import norm_text, parse_quantity
 
+# Attributes where a larger value is a larger capability. Power, temperature, weight, dimensions, port counts etc.
+# are deliberately absent: a higher value there is not "better", so no highest-value marker is produced.
+HIGHER_PREFIXES = ("Max AI Performance", "Max FP4 AI Performance", "Max FP32 TFLOPS")
+HIGHER_EXACT = {"Memory", "Memory Bandwidth (GB/s)", "Memory Bandwidth, Super mode (GB/s)", "CPU Cores",
+                "GPU CUDA Cores", "Tensor Cores", "NVDLA Engines"}
+
+
+def higher_is_better(attr: str) -> bool:
+    return attr in HIGHER_EXACT or attr.startswith(HIGHER_PREFIXES)
+
+
 LABEL = {"module": "NVIDIA module", "developer_kit": "developer kit", "board_kit": "board kit",
          "system": "complete third-party system"}
 
@@ -50,14 +61,16 @@ def compare(catalog: Catalog, products: list[Product], attributes: list[str] | N
                 note = "Precision/sparsity basis differs or is not stated: " + "; ".join(
                     f"{pid}: " + (b.text if b and b.text else "not stated") for pid, b in bases.items())
         highest: list[str] = []
-        if comparable and len(present) > 1:
+        hib = higher_is_better(attr)
+        if hib and comparable and len(present) > 1:
             qs = {c.product_id: parse_quantity(c.value) for c in present}
             units = {q.unit for q in qs.values() if q}
             if len(units) == 1 and all(qs.values()):
                 top = max(q.high for q in qs.values())
                 highest = [pid for pid, q in qs.items() if q.high == top] if len({q.high for q in qs.values()}) > 1 else []
         rows.append(CompareRow(spec_type=spec_type, attribute=attr, cells=cells, differs=differs,
-                               directly_comparable=comparable, comparability_note=note, highest_product_ids=highest))
+                               directly_comparable=comparable, comparability_note=note, highest_product_ids=highest,
+                               higher_is_better=hib))
     if differences_only:
         rows = [r for r in rows if r.differs]
 
@@ -76,6 +89,6 @@ def compare(catalog: Catalog, products: list[Product], attributes: list[str] | N
     flags = [f for p in products for f in p.flags
              if f.severity != "INFO" and (not f.attribute or f.attribute in attrs_shown)]
     if flags:
-        warnings.append(f"{len(flags)} conflict/ambiguity flag(s) apply to the compared values; see `flags`.")
+        warnings.append(f"{len(flags)} conflict/ambiguity flag(s) apply to the compared values (listed below the table header).")
     return CompareResponse(products=[pr.summary(p) for p in products], rows=rows, warnings=warnings,
                            flags=[pr.flag_out(f) for f in flags])

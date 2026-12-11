@@ -364,3 +364,17 @@ def test_unparseable_answer_json_falls_back_to_template_not_fabrication(ask):
             return "not json at all"
     j = ask(Junk({"intent": "spec_lookup", "product_names": ["Jetson Orin NX 16GB"], "attribute": "memory"}), "memory?")
     assert j["grounding"]["status"] == "template_fallback" and "16 GB" in j["answer"]
+
+
+def test_gpt_oss_gets_reasoning_effort_and_token_headroom_and_falls_back():
+    g = GroqLLM("k", "openai/gpt-oss-120b", 5, 3)
+    g._client = type("C", (), {"chat": type("Ch", (), {"completions": _Completions(
+        [groq.BadRequestError("reasoning_effort is not supported", response=_resp(400), body=None), '{"ok":1}'])})()})()
+    assert g.complete([{"role": "user", "content": "x"}], max_tokens=500) == '{"ok":1}'
+    first, second = g._client.chat.completions.calls
+    assert first["reasoning_effort"] == "low" and first["max_completion_tokens"] == 2000
+    assert "reasoning_effort" not in second and second["max_completion_tokens"] == 500
+    plain = GroqLLM("k", "some-llama", 5, 1)
+    plain._client = type("C", (), {"chat": type("Ch", (), {"completions": _Completions(['{}'])})()})()
+    plain.complete([{"role": "user", "content": "x"}], max_tokens=500)
+    assert "reasoning_effort" not in plain._client.chat.completions.calls[0]

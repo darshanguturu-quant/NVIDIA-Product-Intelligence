@@ -272,6 +272,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -308,6 +309,7 @@
    "differs": false,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -338,6 +340,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -368,6 +371,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -398,6 +402,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -428,6 +433,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -458,6 +464,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -488,6 +495,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -518,6 +526,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -548,6 +557,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -578,6 +588,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -608,6 +619,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -648,6 +660,7 @@
    "differs": false,
    "directly_comparable": false,
    "comparability_note": "Precision/sparsity basis differs or is not stated: NVIDIA_Jetson_Xavier_NX_16GB: 21 INT8 TOPS; Seeed_Studio_reComputer_Industrial_J2012: not stated",
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -684,6 +697,7 @@
    "differs": false,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -720,6 +734,7 @@
    "differs": false,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -756,6 +771,7 @@
    "differs": false,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -786,6 +802,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -816,6 +833,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -846,6 +864,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -876,6 +895,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -906,6 +926,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -936,6 +957,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -966,6 +988,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -996,6 +1019,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1026,6 +1050,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1056,6 +1081,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1086,6 +1112,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1116,6 +1143,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1146,6 +1174,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1176,6 +1205,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1206,6 +1236,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1236,6 +1267,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1266,6 +1298,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1296,6 +1329,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1326,6 +1360,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1356,6 +1391,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1386,6 +1422,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1416,6 +1453,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1446,6 +1484,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1476,6 +1515,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1506,6 +1546,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1536,6 +1577,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1566,6 +1608,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1596,6 +1639,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1628,6 +1672,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1658,6 +1703,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1688,6 +1734,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1718,6 +1765,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1748,6 +1796,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1778,6 +1827,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1808,6 +1858,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1838,6 +1889,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1868,6 +1920,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1898,6 +1951,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1928,6 +1982,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1958,6 +2013,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1988,6 +2044,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -2018,6 +2075,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -2048,6 +2106,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -2078,6 +2137,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -2110,6 +2170,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -2140,12 +2201,13 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   }
  ],
  "warnings": [
   "Products belong to different categories (Jetson Xavier NX 16GB: NVIDIA module, reComputer Industrial J2012: complete third-party system). Module, kit and complete-system figures describe different things and are not directly equivalent.",
-  "3 conflict/ambiguity flag(s) apply to the compared values; see `flags`."
+  "3 conflict/ambiguity flag(s) apply to the compared values (listed below the table header)."
  ],
  "flags": [
   {

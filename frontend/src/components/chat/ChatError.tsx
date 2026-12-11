@@ -23,7 +23,7 @@ export function ChatError({ e, onRetry }: { e: E; onRetry: () => void }) {
     <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900" data-testid="chat-error">
       <p className="flex items-center gap-2 font-semibold"><Icon className="h-4 w-4" />{title}</p>
       <p className="mt-1">{e.message}</p>
-      {rate && <p className="mt-1 text-xs">{left > 0 ? `You can retry in ${left}s.` : "You can retry now."} The free Groq tier allows only a few requests per minute.</p>}
+      {rate && <p className="mt-1 text-xs">{left > 0 ? `You can retry in ${left}s.` : "You can retry now."} Free Groq accounts limit how many requests and tokens can be used per minute.</p>}
       <p className="mt-1 text-xs text-red-700/80">No answer was generated — nothing was guessed. Error code: <code>{e.code}</code></p>
       {!offline && (
         <p className="mt-2 text-xs">The catalog does not need the AI service: use <Link className="font-semibold underline" to="/catalog">Catalog</Link>, <Link className="font-semibold underline" to="/compare">Compare</Link> or <Link className="font-semibold underline" to="/recommend">Recommend</Link>.</p>

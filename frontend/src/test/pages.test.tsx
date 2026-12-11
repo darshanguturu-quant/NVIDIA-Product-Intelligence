@@ -113,6 +113,18 @@ describe("Compare", () => {
     await userEvent.click(screen.getByLabelText("Differences only"));
     expect(table.querySelectorAll('tr[data-differs="false"]')).toHaveLength(0);
   });
+  it("highlighting is metric-aware: 'highest' only on capability rows, never on power; differences are neutral (no green)", async () => {
+    mockFetch({ "GET /api/products": productsAll, "POST /api/compare": compareNx64 });
+    renderApp(<ComparePage />, "/compare?ids=NVIDIA_Jetson_Orin_NX_16GB,NVIDIA_Jetson_AGX_Orin_64GB");
+    const table = await screen.findByRole("table", { name: "Product comparison" });
+    const row = (name: string) => [...table.querySelectorAll("tbody tr")].find((r) => r.querySelector("th[scope=row]")?.firstChild?.textContent === name) as HTMLElement;
+    expect(row("Memory")).toHaveTextContent(/64 GB\s*▲ highest/);
+    expect(within(row("Memory")).getAllByText(/▲ highest/)).toHaveLength(1);
+    expect(row("Power Envelope")).toHaveAttribute("data-differs", "true");
+    expect(row("Power Envelope")).not.toHaveTextContent("highest");           // 15–60 W is not "better" than 10–25 W
+    expect(row("Max AI Performance (TOPS)")).not.toHaveTextContent("highest"); // not directly comparable -> no marker
+    expect(table.querySelector("tbody")!.innerHTML.replace(/hover:\S+/g, "")).not.toMatch(/bg-nv|text-nv|border-nv/);              // no green "good" styling in the table
+  });
   it("shows the backend's mixed-category warning", async () => {
     mockFetch({ "GET /api/products": productsAll, "POST /api/compare": compareMixed });
     renderApp(<ComparePage />, "/compare?ids=NVIDIA_Jetson_Xavier_NX_16GB,Seeed_Studio_reComputer_Industrial_J2012");
@@ -167,6 +179,16 @@ describe("Recommend", () => {
     expect(screen.getByLabelText("Complete system")).toBeChecked();
     expect(m.last("/api/recommend")!.body).toMatchObject({ requirements: { min_gmsl_inputs: 4 } });
     expect(screen.getByLabelText("Assistant summary")).toBeInTheDocument();
+  });
+  it("ranking questions are answered by the assistant only (no misleading recommendation list)", async () => {
+    const m = mockFetch({ "GET /api/meta/filters": meta, "POST /api/assistant/chat": chatRank });
+    renderApp(<RecommendPage />);
+    await userEvent.type(screen.getByLabelText("Describe your requirements"), "which module has the highest AI performance");
+    await userEvent.click(screen.getByRole("button", { name: "Find products" }));
+    expect(await screen.findByLabelText("Assistant summary")).toBeInTheDocument();
+    expect(screen.getByText(/wasn't a requirements search/)).toBeInTheDocument();
+    expect(m.calls.some((c) => c.url.includes("/api/recommend"))).toBe(false);
+    expect(screen.queryAllByTestId("recommendation")).toHaveLength(0);
   });
   it("when Groq is rate limited / unconfigured, explains and keeps the form usable", async () => {
     mockFetch({ "GET /api/meta/filters": meta, "POST /api/assistant/chat": [429, { error: { code: "LLM_RATE_LIMITED", message: "Groq rate limit reached (free tier).", details: { retry_after_seconds: 7 } } }] });
@@ -262,6 +284,13 @@ describe("Assistant", () => {
     expect(err).toHaveTextContent("backend/.env");
     expect(within(err).queryByRole("button", { name: /Retry/ })).toBeNull();
     expect(screen.getByLabelText("Message")).toBeEnabled();
+  });
+
+  it("status badge does not claim readiness when model availability could not be verified", async () => {
+    mockFetch({ "GET /api/assistant/status": { ...statusReady, model_available: null, message: "Could not reach the Groq API." } });
+    renderApp(<AssistantPage />);
+    expect(await screen.findByText(/availability not verified/)).toBeInTheDocument();
+    expect(screen.queryByText(/AI ready/)).toBeNull();
   });
 
   it("backend down: network error state", async () => {

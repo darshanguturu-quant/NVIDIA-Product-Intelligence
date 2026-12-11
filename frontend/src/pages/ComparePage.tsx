@@ -45,11 +45,12 @@ function Picker() {
 
 function Cell({ row, i, data }: { row: CompareRow; i: number; data: CompareResponse }) {
   const c = row.cells[i];
-  const top = row.highest_product_ids.includes(c.product_id);
+  const top = row.higher_is_better && row.highest_product_ids.includes(c.product_id);
   if (!c.present) return <td className="px-4 py-2.5 text-xs italic text-ink-400">Not in catalog</td>;
   return (
-    <td className={clsx("px-4 py-2.5 align-top", top && "bg-nv-tint")}>
-      <span className={clsx("font-medium text-ink-900", top && "text-nv-dark")} title={top ? "Largest numeric value among the compared products (not a quality verdict)" : undefined}>{c.value}</span>{" "}
+    <td className="px-4 py-2.5 align-top">
+      <span className={clsx("text-ink-900", top ? "font-bold" : "font-medium")}>{c.value}</span>
+      {top && <span className="ml-1 text-[11px] font-semibold text-ink-500" title="Highest value for this capability attribute among the compared products (a larger value is shown only where larger means more capability)">▲ highest</span>}{" "}
       <FlagMark ids={c.flag_ids} flags={data.flags} />
       {c.source && <span className="ml-1"><SourceChip productId={c.product_id} source={c.source} compact /></span>}
     </td>
@@ -77,7 +78,7 @@ export default function ComparePage() {
 
   return (
     <>
-      <PageHeader title="Compare products" subtitle="Side-by-side catalog values with original units and terminology. Differences are highlighted; non-comparable figures are flagged, never converted." />
+      <PageHeader title="Compare products" subtitle="Side-by-side catalog values with original units and terminology. Differences are highlighted neutrally (a difference is not a verdict); non-comparable figures are flagged, never converted." />
       <Picker />
       {!ready && <EmptyState icon={<GitCompareArrows className="h-8 w-8" />} title="Pick at least two products" action={<Link to="/catalog"><Button variant="primary">Browse catalog</Button></Link>}>Add products above, or use “Compare” on any catalog card.</EmptyState>}
       {ready && res.error && <ErrorBanner error={res.error} onRetry={res.reload} />}
@@ -94,7 +95,7 @@ export default function ComparePage() {
             <details className="card p-4"><summary className="cursor-pointer text-sm font-semibold">{data.flags.length} datasheet conflict/ambiguity note{data.flags.length > 1 ? "s" : ""} for these products</summary><div className="mt-3"><FlagList flags={data.flags} compact /></div></details>
           )}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-ink-500"><span className="font-semibold text-ink-900">{rows.length}</span> attributes shown · <span className="text-nv-dark">{data.rows.filter((r) => r.differs).length} differ</span>{notComparable.length > 0 && <> · <span className="text-amber-700">{notComparable.length} not directly comparable</span></>}</p>
+            <p className="text-sm text-ink-500"><span className="font-semibold text-ink-900">{rows.length}</span> attributes shown · <span className="font-medium text-sky-700">{data.rows.filter((r) => r.differs).length} differ</span>{notComparable.length > 0 && <> · <span className="text-amber-700">{notComparable.length} not directly comparable</span></>}</p>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-[#76B900]" checked={diffOnly} onChange={(e) => setDiffOnly(e.target.checked)} />Differences only</label>
           </div>
           <div className="card overflow-x-auto">
@@ -129,8 +130,8 @@ function GroupBlock({ type, rows, data }: { type: string; rows: CompareRow[]; da
     <>
       <tr className="bg-ink-50"><th colSpan={data.products.length + 1} className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-500">{type}</th></tr>
       {rows.map((r) => (
-        <tr key={r.attribute} data-differs={r.differs} className={clsx("border-t border-ink-100", r.differs && "bg-nv-tint/40")}>
-          <th scope="row" className={clsx("sticky left-0 z-10 px-4 py-2.5 align-top text-sm font-normal text-ink-700", r.differs ? "border-l-2 border-nv bg-[#f9fcf0]" : "bg-white")}>
+        <tr key={r.attribute} data-differs={r.differs} className={clsx("border-t border-ink-100", r.differs && "bg-sky-50/70")}>
+          <th scope="row" className={clsx("sticky left-0 z-10 px-4 py-2.5 align-top text-sm font-normal text-ink-700", r.differs ? "border-l-2 border-sky-400 bg-sky-50" : "bg-white")}>
             {r.attribute}
             {!r.directly_comparable && (
               <span className="mt-1 flex items-start gap-1 text-[11px] font-normal text-amber-700" title={r.comparability_note ?? undefined}>

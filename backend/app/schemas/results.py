@@ -83,7 +83,10 @@ class CompareRow(BaseModel):
     differs: bool
     directly_comparable: bool
     comparability_note: str | None = None
-    highest_product_ids: list[str] = Field([], description="Largest numeric value among comparable cells (not a quality verdict)")
+    higher_is_better: bool = Field(False, description="True only for capability attributes (performance, memory, cores); "
+                                   "false for power, temperature, weight, dimensions ... where larger is not 'better'")
+    highest_product_ids: list[str] = Field([], description="Largest numeric value among comparable cells; only set when "
+                                           "higher_is_better (never for power/temperature/etc.)")
 
 
 class CompareResponse(BaseModel):

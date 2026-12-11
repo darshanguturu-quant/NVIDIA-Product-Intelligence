@@ -9,7 +9,8 @@ export function ProductCard({ p, criteria }: { p: ProductSummary; criteria?: Cri
   const cmp = useCompareSelection();
   const picked = cmp.has(p.product_id);
   const spec = (a: string) => p.key_specs.find((s) => s.attribute === a);
-  const mem = spec("Memory"), pow = spec("Power Envelope") ?? spec("Max Power Consumption");
+  const mem = spec("Memory");
+  const power = p.key_specs.filter((s) => /^(Power Envelope|Max Power Consumption)/.test(s.attribute));
   return (
     <article className="card flex min-w-0 flex-col p-4 transition hover:border-ink-300 hover:shadow-pop" data-testid="product-card">
       <div className="mb-3 flex items-start justify-between gap-2">
@@ -22,7 +23,14 @@ export function ProductCard({ p, criteria }: { p: ProductSummary; criteria?: Cri
       <KeyFigures p={p} />
       <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-ink-100 pt-3 text-xs">
         <div><dt className="text-ink-400">Memory</dt><dd className="font-medium text-ink-800">{mem?.value ?? "Not in catalog"}</dd></div>
-        <div><dt className="text-ink-400">{pow?.attribute ?? "Power"}</dt><dd className="font-medium text-ink-800">{pow?.value ?? "Not in catalog"}</dd></div>
+        <div>
+          <dt className="text-ink-400">Power</dt>
+          <dd className="font-medium text-ink-800">
+            {power.length === 0 ? "Not in catalog" : power.map((s) => (
+              <span key={s.spec_id} className="block">{s.value}{s.attribute !== "Power Envelope" && <span className="font-normal text-ink-400"> {s.attribute.replace("Power Envelope, ", "").replace("Max Power Consumption", "max")}</span>}</span>
+            ))}
+          </dd>
+        </div>
       </dl>
       {criteria && criteria.length > 0 && (
         <ul className="mt-3 space-y-1 rounded-lg bg-nv-tint p-2.5 text-xs text-ink-700" aria-label="Why this matched">

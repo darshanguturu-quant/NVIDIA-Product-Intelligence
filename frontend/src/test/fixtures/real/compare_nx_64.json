@@ -356,9 +356,8 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
-   "highest_product_ids": [
-    "NVIDIA_Jetson_AGX_Orin_64GB"
-   ]
+   "higher_is_better": false,
+   "highest_product_ids": []
   },
   {
    "spec_type": "Power",
@@ -388,6 +387,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -424,6 +424,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": [
     "NVIDIA_Jetson_AGX_Orin_64GB"
    ]
@@ -462,6 +463,7 @@
    "differs": false,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -498,6 +500,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": [
     "NVIDIA_Jetson_AGX_Orin_64GB"
    ]
@@ -530,6 +533,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -566,6 +570,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": [
     "NVIDIA_Jetson_AGX_Orin_64GB"
    ]
@@ -604,6 +609,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": [
     "NVIDIA_Jetson_AGX_Orin_64GB"
    ]
@@ -642,6 +648,7 @@
    "differs": false,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -678,6 +685,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": [
     "NVIDIA_Jetson_AGX_Orin_64GB"
    ]
@@ -716,6 +724,7 @@
    "differs": false,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -746,6 +755,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -782,6 +792,7 @@
    "differs": false,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -818,9 +829,8 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
-   "highest_product_ids": [
-    "NVIDIA_Jetson_AGX_Orin_64GB"
-   ]
+   "higher_is_better": false,
+   "highest_product_ids": []
   },
   {
    "spec_type": "Performance",
@@ -860,6 +870,7 @@
    "differs": true,
    "directly_comparable": false,
    "comparability_note": "Precision/sparsity basis differs or is not stated: NVIDIA_Jetson_Orin_NX_16GB: not stated; NVIDIA_Jetson_AGX_Orin_64GB: 275 INT8 TOPS (sparse)",
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -896,6 +907,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": [
     "NVIDIA_Jetson_AGX_Orin_64GB"
    ]
@@ -930,6 +942,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -960,6 +973,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": true,
    "highest_product_ids": []
   },
   {
@@ -996,6 +1010,7 @@
    "differs": false,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1032,6 +1047,7 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   },
   {
@@ -1062,11 +1078,12 @@
    "differs": true,
    "directly_comparable": true,
    "comparability_note": null,
+   "higher_is_better": false,
    "highest_product_ids": []
   }
  ],
  "warnings": [
-  "4 conflict/ambiguity flag(s) apply to the compared values; see `flags`."
+  "4 conflict/ambiguity flag(s) apply to the compared values (listed below the table header)."
  ],
  "flags": [
   {

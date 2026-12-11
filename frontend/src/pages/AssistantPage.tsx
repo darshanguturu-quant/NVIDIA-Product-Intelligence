@@ -27,7 +27,9 @@ function toHistory(msgs: Message[]): ChatTurn[] {
 export default function AssistantPage() {
   const { list, active, setActiveId, update, create, remove } = useConversations();
   const [text, setText] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loadingId, setLoadingId] = useState<string | null>(null); // conversation currently waiting for the assistant
+  const loading = loadingId !== null;
+  const loadingHere = loadingId === active.id;
   const endRef = useRef<HTMLDivElement>(null);
   const ctl = useRef<AbortController | null>(null);
   const status = useAsync((s) => api.assistantStatus(s), []);
@@ -43,7 +45,7 @@ export default function AssistantPage() {
     const user = newMessage("user", msg);
     update(convId, (c) => ({ ...c, title: c.messages.length || base ? c.title : msg.slice(0, 48), messages: [...prior, user] }));
     setText("");
-    setLoading(true);
+    setLoadingId(convId);
     ctl.current = new AbortController();
     try {
       const response = await api.chat(msg, toHistory(prior), ctl.current.signal);
@@ -53,7 +55,7 @@ export default function AssistantPage() {
       const err = e instanceof ApiError ? e : new ApiError(0, "UNKNOWN", (e as Error).message);
       update(convId, (c) => ({ ...c, messages: [...c.messages, newMessage("assistant", err.message, { error: { code: err.code, message: err.message, retryAfter: err.retryAfter, status: err.status } })] }));
     } finally {
-      setLoading(false);
+      setLoadingId(null);
     }
   }, [active, loading, update]);
 
@@ -87,7 +89,9 @@ export default function AssistantPage() {
             <p className="mt-1 text-sm text-ink-500">Ask in plain language. Answers are built only from the product catalog and cite datasheet pages.</p>
           </div>
           {status.loading ? <Spinner className="h-4 w-4" /> : status.error ? <Badge tone="red" title={status.error.message}>Backend offline</Badge>
-            : s?.configured ? <Badge tone={s.model_available === false ? "amber" : "green"} title={s.message}>{s.model_available === false ? "Model unavailable" : `AI ready · ${s.model}`}</Badge>
+            : s?.configured ? (s.model_available === true ? <Badge tone="green" title={s.message}>AI ready · {s.model}</Badge>
+              : s.model_available === false ? <Badge tone="amber" title={s.message}>Model unavailable · {s.model}</Badge>
+              : <Badge tone="neutral" title={s.message}>AI configured · availability not verified</Badge>)
             : <Badge tone="amber" title={s?.message}>AI not configured — catalog tools still work</Badge>}
         </div>
 
@@ -115,7 +119,7 @@ export default function AssistantPage() {
                 )}
               </div>
             ))}
-            {loading && (
+            {loadingHere && (
               <div className="flex" role="status" aria-label="Assistant is working">
                 <div className="flex items-center gap-3 rounded-2xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-500"><Spinner className="h-4 w-4" />Searching the catalog and checking sources…</div>
               </div>
