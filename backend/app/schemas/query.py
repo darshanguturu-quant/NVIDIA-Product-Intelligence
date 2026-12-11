@@ -22,9 +22,9 @@ class QuerySpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     category: list[Category] | None = Field(None, description="module | developer_kit | board_kit | system")
-    platform: str | None = Field(None, description="Substring of 'Compute Platforms', e.g. 'Jetson', 'IGX'")
-    manufacturer: str | None = Field(None, description="Substring of 'Manufacturer' (third-party systems only)")
-    lifecycle: str | None = Field(None, description="Exact 'Lifecycle Status', e.g. Active, EOL")
+    platform: str | None = Field(None, max_length=100, description="Substring of 'Compute Platforms', e.g. 'Jetson', 'IGX'")
+    manufacturer: str | None = Field(None, max_length=100, description="Substring of 'Manufacturer' (third-party systems only)")
+    lifecycle: str | None = Field(None, max_length=50, description="Exact 'Lifecycle Status', e.g. Active, EOL")
 
     ai_metric: AiMetric | None = Field(None, description="Which performance metric the AI bounds refer to. "
                                        "AI_TOPS, FP4_TFLOPS and FP32_TFLOPS are never treated as equivalent.")
@@ -45,7 +45,7 @@ class QuerySpec(BaseModel):
     max_temp_c_gte: float | None = Field(None, description="Max operating temp must be >= this (°C)")
 
     features: list[FeatureKey] | None = Field(None, description="Catalog attributes that must read 'Yes'")
-    cellular: str | None = Field(None, description="'any', '5G' or '4G/LTE' (substring of 'Cellular')")
+    cellular: str | None = Field(None, max_length=30, description="'any', '5G' or '4G/LTE' (substring of 'Cellular')")
     min_gmsl_inputs: int | None = Field(None, ge=0)
     min_mipi_inputs: int | None = Field(None, ge=0)
     min_ethernet_ports: int | None = Field(None, ge=0)
@@ -72,7 +72,7 @@ class QuerySpec(BaseModel):
 
 class ProductQuery(QuerySpec):
     """GET /api/products query parameters."""
-    q: str | None = Field(None, description="Free-text search (name, manufacturer, platform, specs)")
+    q: str | None = Field(None, max_length=200, description="Free-text search (name, manufacturer, platform, specs)")
     sort: Literal["name", "relevance", "ai_tops", "fp4_tflops", "fp32_tflops", "ram_gb", "power_w"] = "name"
     order: Literal["asc", "desc"] = "asc"
     include_unverified: bool = Field(False, description="Also return products whose catalog lacks the data to "

@@ -4,7 +4,6 @@ from __future__ import annotations
 from app.models.domain import Figure, Flag, Product, Spec
 from app.schemas.common import BasisOut, FigureOut, FlagOut, ProductSummary, SourceRef, SpecOut
 from app.schemas.results import CriterionOut, ProductDetail
-from app.services.catalog import Catalog
 from app.services.criteria import Result
 
 KEY_ATTRS = ("Memory", "Power Envelope", "Power Envelope, Super mode", "Max Power Consumption",

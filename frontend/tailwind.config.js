@@ -23,6 +23,7 @@ export default {
       boxShadow: {
         card: "0 1px 0 rgb(var(--line) / .6), 0 1px 2px rgb(0 0 0 / .04)",
         lift: "0 12px 32px -12px rgb(0 0 0 / .25), 0 0 0 1px rgb(var(--accent) / .35)",
+        pop: "0 14px 36px -12px rgb(0 0 0 / .35), 0 0 0 1px rgb(var(--line))",
         glow: "0 0 0 1px rgb(var(--accent) / .45), 0 0 32px -4px rgb(var(--accent) / .35)",
       },
       keyframes: {

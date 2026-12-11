@@ -150,6 +150,14 @@ def test_sort_by_ai_tops_missing_last(client):
     order = ids(j)
     assert order[0] == "NVIDIA_Jetson_AGX_Thor_T5000" and order[1] == "NVIDIA_Jetson_T4000"
     assert order[-1] in {"NVIDIA_Jetson_Nano", "NVIDIA_Jetson_TX2", "NVIDIA_IGX_T5000"}
+    # full monotonic check, both directions; products without the figure always trail
+    import re
+    top = lambda i: max((float(re.sub(r"[^\d.]", "", f["value"])) for f in next(x for x in j["items"] if x["product_id"] == i)["figures"] if f["metric"] == "AI_TOPS"), default=None)
+    have = [top(i) for i in order if top(i) is not None]
+    assert have == sorted(have, reverse=True) and all(top(i) is None for i in order[len(have):])
+    asc = client.get("/api/products", params={"sort": "ai_tops", "order": "asc", "category": "module", "limit": 100}).json()
+    vals = [top(i) for i in ids(asc) if top(i) is not None]
+    assert vals == sorted(vals)
 
 
 @pytest.mark.parametrize("params,code", [
@@ -195,7 +203,9 @@ def test_datasheet_download(client, catalog):
         pytest.skip("datasheet PDFs are not committed")
     r = client.get("/api/datasheets/Vecow_EAC_2100")
     assert r.status_code == 200 and r.headers["content-type"] == "application/pdf" and r.content[:4] == b"%PDF"
-    assert client.get("/api/datasheets/../../etc/passwd").status_code in (404, 422)
+    for evil in ("..%2F..%2Fetc%2Fpasswd", "%2e%2e%2fsecret", "Vecow_EAC_2100%00"):
+        r = client.get(f"/api/datasheets/{evil}")
+        assert r.status_code == 404 and r.json()["error"]["code"] in {"PRODUCT_NOT_FOUND", "HTTP_ERROR"}   # only catalog ids can ever resolve to a file
     assert client.get("/api/datasheets/ghost").status_code == 404
 
 

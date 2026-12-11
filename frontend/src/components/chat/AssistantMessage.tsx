@@ -28,14 +28,16 @@ export function AssistantMessage({ id, r, onSend, animate = false }: { id: strin
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
     el?.classList.remove("flash"); void el?.offsetWidth; el?.classList.add("flash");
   };
-  const comparable = r.products.length >= 2 && ["compare", "rank", "filter", "recommend"].includes(r.intent);
+  const status = (id: string) => r.product_statuses?.[id];                       // CONFIRMED | UNVERIFIED | NOT_MET (filter / recommend answers only)
+  const confirmed = r.products.filter((p) => !status(p.product_id) || status(p.product_id) === "CONFIRMED");
+  const comparable = confirmed.length >= 2 && ["compare", "rank", "filter", "recommend"].includes(r.intent);
   const copy = async () => {
     try { await navigator.clipboard.writeText(r.answer); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch { /* clipboard blocked */ }
   };
   return (
     <div className="space-y-4" data-testid="assistant-message">
       <div className="relative">
-        <Markdownish text={shown} onCite={cite} />
+        <Markdownish text={shown} onCite={cite} valid={new Set(r.sources.map((c) => c.n))} />
         {!done && <span aria-hidden className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 animate-caret bg-accent" />}
       </div>
 
@@ -51,20 +53,24 @@ export function AssistantMessage({ id, r, onSend, animate = false }: { id: strin
 
         {r.products.length > 0 && (
           <div>
-            <p className="label">Products referenced</p>
+            <p className="label">{r.product_statuses && Object.keys(r.product_statuses).length ? "Candidates (status shown; only confirmed products are matches)" : "Products referenced"}</p>
             <ul className="stagger grid gap-2 sm:grid-cols-2">
               {r.products.slice(0, 6).map((p) => (
                 <li key={p.product_id}>
                   <Link to={`/catalog/${p.product_id}`} data-cursor="card" className="surface-interactive flex items-center justify-between gap-2 px-3.5 py-2.5">
                     <span className="min-w-0"><span className="block truncate text-sm font-semibold">{p.name}</span><span className="block truncate text-xs text-subtle">{p.manufacturer ?? p.platform ?? ""}</span></span>
-                    <CategoryBadge p={p} />
+                    <span className="flex shrink-0 flex-col items-end gap-1">
+                      {status(p.product_id) === "UNVERIFIED" && <Badge tone="amber" title="The catalog cannot confirm this requirement for this product">Unverified</Badge>}
+                      {status(p.product_id) === "NOT_MET" && <Badge tone="red">Not met</Badge>}
+                      <CategoryBadge p={p} />
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
             {comparable && (
-              <Button size="sm" className="mt-2.5" onClick={() => { cmp.set(r.products.slice(0, 6).map((p) => p.product_id)); nav("/compare"); }}>
-                <GitCompareArrows className="h-3.5 w-3.5" />Compare these {Math.min(r.products.length, 6)}
+              <Button size="sm" className="mt-2.5" onClick={() => { cmp.set(confirmed.slice(0, 6).map((p) => p.product_id)); nav("/compare"); }}>
+                <GitCompareArrows className="h-3.5 w-3.5" />Compare these {Math.min(confirmed.length, 6)}
               </Button>
             )}
           </div>
@@ -85,7 +91,7 @@ export function AssistantMessage({ id, r, onSend, animate = false }: { id: strin
                 <li key={c.n} id={`src-${id}-${c.n}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3.5 py-2.5 text-xs">
                   <span className="num grid h-5 min-w-5 place-items-center rounded-md bg-accent-soft px-1 text-2xs font-bold text-accent-strong">{c.n}</span>
                   <span className="font-medium">{c.product_name}</span>
-                  <span className="text-muted">{c.source.attribute}: <span className="num font-medium text-fg">{c.source.value}</span></span>
+                  <span className="text-muted">{c.source.attribute}: <span className="num font-medium text-fg">{c.source.value ?? "Not in catalog"}</span></span>
                   <span className="ml-auto"><SourceChip productId={c.product_id} source={c.source} /></span>
                 </li>
               ))}

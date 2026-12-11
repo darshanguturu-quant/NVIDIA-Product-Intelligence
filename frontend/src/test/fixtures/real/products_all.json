@@ -530,7 +530,7 @@
       "sparsity": "sparse",
       "mode": null,
       "source": "summary",
-      "text": "Max FP4 AI Performance (TFLOPS)"
+      "text": "2070 FP4 TFLOPS (sparse)"
      },
      "spec": {
       "spec_id": "S0104",
@@ -620,7 +620,7 @@
       "sparsity": "sparse",
       "mode": null,
       "source": "summary",
-      "text": "Max FP4 AI Performance (TFLOPS)"
+      "text": "2070 FP4 TFLOPS (sparse)"
      },
      "spec": {
       "spec_id": "S0120",
@@ -2556,26 +2556,5 @@
   }
  ],
  "unverified": [],
- "criteria": {
-  "Aetina_AIB_MN33_S1": [],
-  "AI_Blox_Blox_MX1010_1": [],
-  "Vecow_EAC_2100": [],
-  "NVIDIA_IGX_Orin_700": [],
-  "NVIDIA_IGX_T5000": [],
-  "NVIDIA_IGX_Thor_Developer_Kit_Mini": [],
-  "NVIDIA_Jetson_AGX_Orin_32GB": [],
-  "NVIDIA_Jetson_AGX_Orin_64GB": [],
-  "NVIDIA_Jetson_AGX_Orin_Industrial": [],
-  "NVIDIA_Jetson_AGX_Thor_T5000": [],
-  "NVIDIA_Jetson_AGX_Xavier_32GB": [],
-  "NVIDIA_Jetson_Nano": [],
-  "NVIDIA_Jetson_Orin_Nano_8GB": [],
-  "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit": [],
-  "NVIDIA_Jetson_Orin_NX_16GB": [],
-  "NVIDIA_Jetson_T4000": [],
-  "NVIDIA_Jetson_TX2": [],
-  "NVIDIA_Jetson_Xavier_NX_16GB": [],
-  "Neousys_NRU_120S": [],
-  "Seeed_Studio_reComputer_Industrial_J2012": []
- }
+ "criteria": {}
 }

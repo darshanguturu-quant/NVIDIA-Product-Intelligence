@@ -139,9 +139,9 @@ describe("Compare", () => {
     const m = mockFetch({ "GET /api/products": productsAll, "POST /api/compare": compareNx64 });
     renderApp(<ComparePage />);
     await userEvent.type(screen.getByLabelText("Find a product to add"), "nano");
-    await userEvent.click(within(await screen.findByRole("listbox")).getByText("Jetson Nano"));
+    await userEvent.click(within(await screen.findByRole("list", { name: "Matching products" })).getByText("Jetson Nano"));
     await userEvent.type(screen.getByLabelText("Find a product to add"), "tx2");
-    await userEvent.click(within(await screen.findByRole("listbox")).getByText("Jetson TX2"));
+    await userEvent.click(within(await screen.findByRole("list", { name: "Matching products" })).getByText("Jetson TX2"));
     await waitFor(() => expect(m.last("/api/compare")).toBeTruthy());
     expect((m.last("/api/compare")!.body as { product_ids: string[] }).product_ids).toEqual(["NVIDIA_Jetson_Nano", "NVIDIA_Jetson_TX2"]);
   });

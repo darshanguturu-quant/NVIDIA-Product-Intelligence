@@ -35,12 +35,12 @@ def derive_category(p: Product) -> tuple[str, str]:
 
 def _basis_for(p: Product, attr: str, metric: str, number: float, mode: str | None) -> Basis:
     if metric in FIXED_PRECISION:  # precision is part of the attribute name
-        sparsity = None
+        sparsity, text = None, attr
         for m in _CLAIM.finditer(p.summary.value or "" if p.summary else ""):
             if float(m["num"].replace(",", "")) == number and m["qual"] and m["qual"].lower() in ("sparse", "dense"):
-                sparsity = m["qual"].lower()
+                sparsity, text = m["qual"].lower(), m.group(0)          # keep the datasheet wording, e.g. "2070 FP4 TFLOPS (sparse)"
         src = "summary" if sparsity else "attribute"
-        return Basis(FIXED_PRECISION[metric], sparsity, mode, src, attr)
+        return Basis(FIXED_PRECISION[metric], sparsity, mode, src, text)
     # AI TOPS: the table's "AI Performance Basis" row wins if it covers this mode.
     brow = p.get("AI Performance Basis")
     if brow and brow.value and (mode != "super" or re.search(r"super", brow.value, re.I)):

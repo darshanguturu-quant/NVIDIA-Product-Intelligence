@@ -49,6 +49,8 @@ export default function CatalogPage() {
   const meta = useAsync((s) => api.meta(s), []);
   const res = useAsync((s) => api.products(params, s), [JSON.stringify(params)]);
   const n = activeCount(f);
+  const isUnverified = (id: string) => (res.data?.criteria[id] ?? []).some((c) => c.status === "UNVERIFIED");
+  const unverifiedShown = res.data ? res.data.items.filter((p) => isUnverified(p.product_id)).length : 0;
   const toggleCat = (c: Category) => set("categories", f.categories.includes(c) ? f.categories.filter((x) => x !== c) : [...f.categories, c]);
 
   const filters = (
@@ -72,6 +74,8 @@ export default function CatalogPage() {
         <input aria-label="Minimum AI performance" className="input num" inputMode="decimal" placeholder="Minimum value" value={f.minAi} onChange={(e) => set("minAi", e.target.value)} />
         <p className="text-2xs leading-snug text-subtle">Metrics are never converted: TOPS, FP4 TFLOPS and FP32 TFLOPS are separate.</p>
       </fieldset>
+      {(f.minAi && !f.aiMetric) && <p role="note" className="-mt-2 text-2xs text-warn">Choose a metric above - the minimum is ignored without one.</p>}
+      {(f.aiMetric && !f.minAi) && <p role="note" className="-mt-2 text-2xs text-warn">Enter a minimum value to apply this metric.</p>}
       <Field label="Mode">
         <select className="input" value={f.mode} onChange={(e) => set("mode", e.target.value as Filters["mode"])}>
           <option value="any">Base or Super mode</option><option value="base">Base (not labelled Super)</option><option value="super">Super mode only</option>
@@ -125,7 +129,8 @@ export default function CatalogPage() {
           {res.data && (
             <>
               <p className="mb-4 text-sm text-muted">
-                <span className="num font-semibold text-fg">{res.data.total}</span> product{res.data.total === 1 ? "" : "s"}{n ? " match" : ""}
+                <span className="num font-semibold text-fg">{res.data.total - unverifiedShown}</span> product{res.data.total - unverifiedShown === 1 ? "" : "s"}{n ? " confirmed" : ""}
+                {unverifiedShown > 0 && <span className="text-warn"> · {unverifiedShown} unverified (not confirmed matches)</span>}
                 {res.loading && <span className="ml-2 text-xs text-subtle">updating…</span>}
               </p>
               {res.data.items.length === 0 ? (

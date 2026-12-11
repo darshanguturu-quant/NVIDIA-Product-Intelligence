@@ -46,7 +46,11 @@ def squash(text: str) -> str:
 # --------------------------------------------------------------------------- #
 def extract_pdf(path: Path) -> dict:
     """Return {'title','summary','rows':[(page,type,attr,value)],'problems':[...]}."""
-    doc = fitz.open(path)
+    with fitz.open(path) as doc:
+        return _extract_open(path, doc)
+
+
+def _extract_open(path: Path, doc) -> dict:
     out = {"file": path.name, "pages": len(doc), "title": "", "summary": "",
            "rows": [], "problems": []}
     for pno, page in enumerate(doc, start=1):
@@ -65,7 +69,7 @@ def extract_pdf(path: Path) -> dict:
                     continue
                 page_rows.append(cells)
         # Completeness check: table cells must account for every character after the header.
-        if "Value" in text:
+        if "Spec type" in text and "Value" in text.split("Spec type", 1)[1]:
             after = text.split("Spec type", 1)[1].split("Value", 1)[1]
             if squash(after) != squash("".join("".join(c) for c in page_rows)):
                 out["problems"].append(f"page {pno}: table cells do not account for all page text")

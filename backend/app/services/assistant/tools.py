@@ -12,7 +12,6 @@ from app.services.assistant.understand import Understanding
 from app.services.catalog import Catalog
 from app.services.compare import compare
 from app.services.criteria import METRIC_LABEL, POWER_ATTRS
-from app.services.derive import FIGURE_ATTRS
 from app.services.listing import run_query
 from app.services.recommend import recommend
 
@@ -36,14 +35,18 @@ class Evidence:
     clarification: Clarification | None = None
     direct_reply: str | None = None                            # no LLM wording needed
     counts: dict = field(default_factory=dict)
+    dropped: int = 0                                           # facts not shown because of MAX_FACTS
 
     def fact(self, spec: Spec, product: Product, note: str | None = None) -> str:
         self.specs[spec.spec_id] = spec
-        if not any(f["id"] == spec.spec_id for f in self.facts) and len(self.facts) < MAX_FACTS:
-            f = {"id": spec.spec_id, "product": product.name, "attribute": spec.attribute, "value": spec.value}
-            if note:
-                f["note"] = note
-            self.facts.append(f)
+        if not any(f["id"] == spec.spec_id for f in self.facts):
+            if len(self.facts) < MAX_FACTS:
+                f = {"id": spec.spec_id, "product": product.name, "attribute": spec.attribute, "value": spec.value}
+                if note:
+                    f["note"] = note
+                self.facts.append(f)
+            else:
+                self.dropped += 1
         return spec.spec_id
 
     def limit(self, text: str) -> None:
@@ -56,6 +59,12 @@ class Evidence:
 
 
 def _flag_limits(ev: Evidence, catalog: Catalog) -> None:
+    if ev.intent in ("compare", "product_info", "spec_lookup"):   # product-level notes (summary-only values, config-dependent figures)
+        for p in ev.products:
+            attrs = {sp.attribute for sp in p.specs}
+            for f in p.flags:
+                if f.severity != "INFO" and (not f.attribute or f.attribute not in attrs) and not any(f.message in l for l in ev.limitations):
+                    ev.limit(f"[{f.severity.title()}] {p.name}: {f.message}")
     for sid, spec in list(ev.specs.items()):
         for f in catalog.flags_for(spec.flag_ids):
             if f.severity != "INFO" and not any(f.message in l for l in ev.limitations):
@@ -67,20 +76,35 @@ def _basis_text(f) -> str:
     return b.text if b.text else "basis not stated in datasheet"
 
 
+def _scope_notes(ev: Evidence, rows: list[dict], with_modes: bool = False) -> None:
+    """Honest scope warnings: modules, kits and complete systems (and Base vs Super figures) are different things."""
+    cats = {r["category"] for r in rows}
+    if len(cats) > 1:
+        ev.limit("These results mix different kinds of products (" + ", ".join(sorted(c.replace("_", " ") for c in cats))
+                 + "). Module, kit and complete-system figures describe different things and are not directly equivalent; "
+                   "ask for a specific category (for example 'modules' or 'systems') to compare like with like.")
+    if with_modes and any("(Super mode)" in (r.get("basis") or "") for r in rows) and any("(Super mode)" not in (r.get("basis") or "") for r in rows):
+        ev.limit("Rows marked Super mode are the Super-mode figure and are not comparable with unmarked (base / unlabelled) figures.")
+
+
 # ---------------- rank
 def _rank(catalog: Catalog, u: Understanding, qs: QuerySpec | None) -> Evidence:
     ev = Evidence("rank")
     keys = u.rank_by or ["ai_tops", "fp4_tflops"]
     base = qs.model_dump(exclude_none=True) if qs else {}
-    base.pop("mode", None)
+    mode = base.pop("mode", "any")
     heads, rankings = [], {}
     for key in keys:
-        q = ProductQuery(**base, sort=key, order=u.order, limit=100, include_unverified=True)
-        items = run_query(catalog, q).items
+        q = ProductQuery(**base, sort=key, order=u.order, limit=100, include_unverified=False)
+        res = run_query(catalog, q)                     # products that cannot be verified against the filters are NOT ranked
+        items = res.items
+        if res.unverified:
+            ev.limit(f"{len(res.unverified)} product(s) could not be verified against the requested filters and are not ranked: "
+                     f"{', '.join(x.name for x in res.unverified[:6])}{'...' if len(res.unverified) > 6 else ''}.")
         rows = []
         for item in items:
             p = catalog.products[item.product_id]
-            specs = _metric_specs(p, key)
+            specs = _metric_specs(p, key, mode)
             if not specs:
                 continue
             ev.add_product(p)
@@ -88,14 +112,13 @@ def _rank(catalog: Catalog, u: Understanding, qs: QuerySpec | None) -> Evidence:
             note = None
             if key in RANK_LABEL:
                 fig = next(f for f in p.figures if f.spec.spec_id == top[0].spec_id)
-                note = _basis_text(fig)
+                note = _basis_text(fig) + (" (Super mode)" if fig.mode == "super" else "")
                 if fig.basis.source == "unstated":
                     ev.limit(f"{p.name}: the {top[0].attribute} figure has no precision/sparsity basis stated in its datasheet.")
             rows.append({"rank": len(rows) + 1, "product": p.name, "category": p.category, "attribute": top[0].attribute,
                          "value": top[0].value, "basis": note, "id": top[0].spec_id})
             if len(rows) >= u.limit:
                 break
-        shown = {r["product"] for r in rows}
         for r in rows:
             ev.fact(catalog.specs[r["id"]], catalog.products[next(i.product_id for i in items if i.name == r["product"])], r["basis"])
         rankings[key] = rows
@@ -104,9 +127,10 @@ def _rank(catalog: Catalog, u: Understanding, qs: QuerySpec | None) -> Evidence:
             heads.append(f"By {label}: {rows[0]['product']} ({rows[0]['attribute']} = {rows[0]['value']})")
         else:
             heads.append(f"No product in scope lists {label}.")
-        missing = len(items) - len([1 for i in items if _metric_specs(catalog.products[i.product_id], key)])
+        missing = len(items) - len([1 for i in items if _metric_specs(catalog.products[i.product_id], key, mode)])
         if missing:
             ev.limit(f"{missing} product(s) in scope list no {label} figure and are not ranked by it.")
+    _scope_notes(ev, [r for rows in rankings.values() for r in rows], with_modes=True)
     if len(keys) > 1:
         ev.limit("Each metric is ranked separately; INT8/other TOPS, FP4 TFLOPS and FP32 TFLOPS are different "
                  "measures and are never converted or merged into one ranking.")
@@ -116,10 +140,10 @@ def _rank(catalog: Catalog, u: Understanding, qs: QuerySpec | None) -> Evidence:
     return ev
 
 
-def _metric_specs(p: Product, key: str) -> list[tuple[Spec, float]]:
+def _metric_specs(p: Product, key: str, mode: str = "any") -> list[tuple[Spec, float]]:
     from app.services.parsing import parse_quantity
     if key in RANK_LABEL:
-        return [(f.spec, f.number) for f in p.figures if f.metric == RANK_LABEL[key]]
+        return [(f.spec, f.number) for f in p.figures if f.metric == RANK_LABEL[key] and (mode == "any" or (mode == "super") == (f.mode == "super"))]
     attrs = ["Memory"] if key == "ram_gb" else list(POWER_ATTRS)
     out = []
     for a in attrs:
@@ -139,7 +163,7 @@ def _compare(catalog: Catalog, u: Understanding) -> Evidence:
     r = compare(catalog, res.resolved, None, False)
     for p in res.resolved:
         ev.add_product(p)
-    rows, n = [], 0
+    rows, n, total_diff = [], 0, sum(1 for x in r.rows if x.differs)
     for row in r.rows:
         if not row.differs or n >= 18:
             continue
@@ -153,20 +177,23 @@ def _compare(catalog: Catalog, u: Understanding) -> Evidence:
                      **({"note": row.comparability_note} if row.comparability_note else {})})
         if not row.directly_comparable:
             ev.limit(f"'{row.attribute}' is not directly comparable: {row.comparability_note}")
+    if total_diff > n:
+        ev.limit(f"Only the first {n} of {total_diff} differing attributes are shown; ask about a specific attribute to see the rest.")
     ev.sections["differing_attributes"] = rows
     for w in r.warnings:
         ev.limit(w)
     for f in r.flags:
         ev.limit(f"[{f.severity.title()}] {catalog.products[f.product_id].name}: {f.message}")
-    ev.headline = f"{' vs '.join(p.name for p in res.resolved)}: {len(rows)} attribute(s) differ in the catalog."
-    ev.counts = {"differing_attributes": len(rows)}
+    ev.headline = f"{' vs '.join(p.name for p in res.resolved)}: {total_diff} attribute(s) differ in the catalog."
+    ev.counts = {"differing_attributes": total_diff, "shown": len(rows)}
     return ev
 
 
 def _need_products(ev: Evidence, res, what: str) -> Evidence:
     if res.ambiguous:
         mention, cands = res.ambiguous[0]
-        ev.clarification = Clarification(question=f"'{mention}' matches several catalog products. Which one do you mean?",
+        ev.clarification = Clarification(question=(f"'{mention}' is not in the catalog. Did you mean {cands[0].name}?" if len(cands) == 1
+                                                   else f"'{mention}' matches several catalog products. Which one do you mean?"),
                                          options=[ClarificationOption(product_id=c.product_id, name=c.name) for c in cands[:6]])
         ev.direct_reply = ev.clarification.question
     elif res.unresolved:
@@ -207,6 +234,8 @@ def _filter(catalog: Catalog, u: Understanding, qs: QuerySpec | None) -> Evidenc
         ev.limit(f"{len(unver)} product(s) could not be verified for: {'; '.join(reqs)} - the catalog has no value to confirm "
                  f"or rule them out ({', '.join(x['product'] for x in unver[:8])}{'...' if len(unver) > 8 else ''}). "
                  "They are not confirmed matches.")
+    if not qs.category:
+        _scope_notes(ev, confirmed)
     ev.sections.update(confirmed_matches=confirmed, unverified_not_confirmed=[x["product"] for x in unver])
     names = [c["product"] for c in confirmed]
     ev.headline = (f"{len(names)} product(s) confirmed by the catalog: {', '.join(names)}." if names
@@ -240,6 +269,8 @@ def _recommend(catalog: Catalog, u: Understanding, qs: QuerySpec | None) -> Evid
             ev.limit(f"{p.name}: could not verify {'; '.join(c.label for c in rec.unverified)} from the catalog - not a confirmed match.")
         if rec.not_met:
             ev.limit(f"{p.name} does not meet: {'; '.join(c.label for c in rec.not_met)}.")
+    if not qs.category:
+        _scope_notes(ev, recs)
     ev.sections["recommendations"] = recs
     full = [x["product"] for x in recs if x["status"] == "CONFIRMED"]
     ev.headline = (f"Confirmed match: {', '.join(full)}." if full else
@@ -332,4 +363,6 @@ def gather(catalog: Catalog, u: Understanding, qs: QuerySpec | None) -> Evidence
           "filter": lambda: _filter(catalog, u, qs), "recommend": lambda: _recommend(catalog, u, qs),
           "spec_lookup": lambda: _lookup(catalog, u), "product_info": lambda: _info(catalog, u)}[u.intent]()
     _flag_limits(ev, catalog)
+    if ev.dropped:
+        ev.limit(f"{ev.dropped} further catalog value(s) are not shown to keep this answer short; ask about a specific attribute to see them.")
     return ev

@@ -24,8 +24,9 @@ const flush = (n = 1) => { for (let i = 0; i < n; i++) { const f = frames; frame
 
 beforeEach(() => {
   frames = [];
-  vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => (frames.push(cb), frames.length));
-  vi.stubGlobal("cancelAnimationFrame", vi.fn((id: number) => { frames[id - 1] = () => {}; }));
+  let nextId = 0; const ids = new Map<number, FrameRequestCallback>();
+  vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => { frames.push(cb); ids.set(++nextId, cb); return nextId; });
+  vi.stubGlobal("cancelAnimationFrame", vi.fn((id: number) => { const cb = ids.get(id); if (cb) frames = frames.filter((f) => f !== cb); }));
   document.documentElement.classList.remove("custom-cursor");
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -125,6 +126,26 @@ describe("custom cursor", () => {
     expect(screen.getByTestId("custom-cursor").dataset.hidden).toBe("1");
   });
 
+  it("starts hidden and idle (no flash at the top-left corner before the first move)", () => {
+    setEnv({ fine: true, reduce: false });
+    render(<CustomCursor />);
+    const root = screen.getByTestId("custom-cursor");
+    expect(root.dataset).toMatchObject({ hidden: "1", state: "idle", down: "0" });
+  });
+
+  it("clears the pressed state when a gesture is cancelled (drag-and-drop, context menu, pointercancel) and hides on window blur", () => {
+    setEnv({ fine: true, reduce: false });
+    render(<CustomCursor />);
+    const root = screen.getByTestId("custom-cursor");
+    pointer("pointermove", { x: 5, y: 5 });
+    for (const type of ["pointercancel", "dragend", "contextmenu"]) {
+      pointer("pointerdown"); expect(root.dataset.down).toBe("1");
+      pointer(type); expect(root.dataset.down).toBe("0");
+    }
+    act(() => { window.dispatchEvent(new Event("blur")); });
+    expect(root.dataset.hidden).toBe("1");
+  });
+
   it("hides when the mouse leaves the window", () => {
     setEnv({ fine: true, reduce: false });
     render(<CustomCursor />);
@@ -145,7 +166,7 @@ describe("custom cursor", () => {
     unmount();
     expect(document.documentElement).not.toHaveClass("custom-cursor");
     expect(remove.mock.calls.filter(([t]) => ["pointermove", "pointerdown", "pointerup"].includes(String(t))).length).toBe(added);
-    expect(cancelAnimationFrame).toHaveBeenCalled();
+    expect(frames.length).toBe(0);            // the pending animation frame was really cancelled (not just cancelAnimationFrame(0))
     add.mockRestore(); remove.mockRestore();
   });
 });

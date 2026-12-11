@@ -34,17 +34,24 @@ FORMAT (markdown, concise, professional):
 **Explanation** - brief comparison/recommendation reasoning (omit if not needed).
 Return JSON: {"answer": "<markdown>"}"""
 
-_NUM = re.compile(r"(?<![A-Za-z0-9.])-?\d[\d,]*(?:\.\d+)?")
-_CITE = re.compile(r"\[(S\d{3,5})\]")
-_HEDGE = re.compile(r"unverif|not verif|cannot|can't|could not|couldn't|not confirmed|unable|does not|doesn't|do not|not met|"
-                    r"\bno\b|not listed|not stated|lack|missing|pending|not a confirmed|isn't|is not|are not|without", re.I)
+_NUM = re.compile(r"(?<![A-Za-z0-9.])-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?")
+_ID = r"S\d{3,6}"
+_CITE = re.compile(rf"\[({_ID})\]")
+UNITS = r"GB/s|GB|TB|MB|GHz|MHz|TFLOPS|GFLOPS|TOPS|\u00b0\s?C|W|V|mm|%"
+_CLAIM = re.compile(rf"(?<![A-Za-z0-9.])(-?(?:\d{{1,3}}(?:,\d{{3}})+|\d+)(?:\.\d+)?)\s*({UNITS})?(?![A-Za-z0-9])", re.I)
+# Only explicit "this is not a confirmed match / could not be verified" wording excuses mentioning an unconfirmed product.
+_HEDGE = re.compile(r"unverif|not (?:a )?confirm|(?:could|can)\s?not be verif|can't be verif|not verif|unable to verif|"
+                    r"(?:does|do|did)\s?n[o']t meet|not met|fails? (?:to meet|the requirement)|no (?:verified |catalog )?(?:value|data)|"
+                    r"(?:lacks?|missing) (?:a |the |any )?(?:catalog |verified )?(?:value|data|information|entry)|pending verification|"
+                    r"needs? (?:to be )?verif|not listed|not stated|not a match|no confirmed", re.I)
+_THRESHOLD = re.compile(r"\b(?:below|under|above|over|than|least|most|beyond|exceed\w*|within|down to|up to|minimum|maximum|requested|required|threshold|target)\b[^\d]*$", re.I)
 
 
 def normalize_citations(text: str) -> str:
-    """Models vary the bracket style: 【S0061】, [S0061, S0062], (S0061). Normalise to [S0061][S0062] (format only)."""
+    """Models vary the bracket style: 【S0061】, [S0061, S0062], [S0061 S0062], (S0061). Normalise to [S0061][S0062] (format only)."""
     t = re.sub(r"[\u3010\u3014\uFF3B]|\u3011|\u3015|\uFF3D", lambda m: "[" if m.group(0) in "\u3010\u3014\uFF3B" else "]", text)
-    t = re.sub(r"[\[(]\s*(S\d{3,5}(?:\s*[,;]\s*S\d{3,5})+)\s*[\])]", lambda m: "".join(f"[{x}]" for x in re.findall(r"S\d{3,5}", m.group(1))), t)
-    return re.sub(r"\((S\d{3,5})\)", r"[\1]", t)
+    t = re.sub(rf"[\[(]\s*({_ID}(?:\s*[,;]?\s*{_ID})+)\s*[\])]", lambda m: "".join(f"[{x}]" for x in re.findall(_ID, m.group(1))), t)
+    return re.sub(rf"\(({_ID})\)", r"[\1]", t)
 
 
 def payload(ev: Evidence, question: str) -> str:
@@ -53,30 +60,66 @@ def payload(ev: Evidence, question: str) -> str:
     return json.dumps(d, ensure_ascii=False, separators=(",", ":"))
 
 
+def _val(m: str) -> float:
+    return float(m.replace(",", ""))
+
+
 def _nums(text: str) -> set[float]:
-    out = set()
-    for m in _NUM.findall(text):
-        try:
-            out.add(float(m.replace(",", "")))
-        except ValueError:
-            pass
-    return out
+    return {_val(m) for m in _NUM.findall(text)}
+
+
+_LOOSE = re.compile(r"(?<![\d.])-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?")
+
+
+def _nums_loose(text: str) -> set[float]:
+    """Numbers inside CATALOG text, where values are glued to letters ("100x87mm", "699-pin", "69.6x45mm")."""
+    return {_val(m) for m in _LOOSE.findall(text)}
+
+
+def _unit(u: str | None) -> str | None:
+    return re.sub(r"\s", "", u).upper() if u else None
 
 
 def _sentences(text: str) -> list[str]:
-    """Claims: one per line / sentence. A citation at the end of a sentence belongs to that sentence only."""
+    """Claims: one per line / sentence. A citation placed after the full stop still belongs to the sentence before it."""
+    out: list[str] = []
+    protected = re.sub(r"\b(e\.g|i\.e|vs|approx)\.", lambda m: m.group(0).replace(".", "\u2024"), text)
+    for line in protected.split("\n"):
+        for seg in re.split(r"(?<=[.!?])\s+(?=[A-Z*\[(])", line):
+            seg = seg.replace("\u2024", ".")
+            if not seg.strip():
+                continue
+            if out and re.fullmatch(rf"\s*(?:\[{_ID}\]\s*)+[.!?]?\s*", seg) and "\n" not in seg:
+                out[-1] += " " + seg                      # "... 64 GB. [S0001]" -> keep the marker with its sentence
+            else:
+                out.append(seg)
+    return out
+
+
+def _name_variants(names: set[str]) -> list[tuple[re.Pattern[str], str]]:
+    """Regexes for every way the model may write a product name (with/without brand prefix, '16GB' vs '16 GB')."""
     out = []
-    for line in text.split("\n"):
-        out += [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z*\[(])", line) if x.strip()]
+    for name in sorted(names, key=len, reverse=True):
+        toks = name.split()
+        for i in range(len(toks)):
+            tail = toks[i:]
+            if len(tail) < 2 and i > 0:   # a lone trailing token such as "64GB" is a value, not a product name (a one-word full name like "EAC-2100" is)
+                continue
+            pat = r"\s+".join(re.sub(r"(\d)(GB|TB)$", r"\1\\s?\2", re.escape(t)).replace("\\\\s?", "\\s?") for t in tail)
+            out.append((re.compile(rf"(?<![A-Za-z0-9]){pat}(?![A-Za-z0-9])", re.I), name))
     return out
 
 
 def verify(answer: str, ev: Evidence, question: str) -> list[str]:
     """Deterministic grounding checks. Returns problems (empty = pass).
 
-    Claim-level citation rule: every number in a sentence must appear in the value/attribute/basis of a fact CITED IN THAT
-    SAME SENTENCE (or be a product-name digit, a number from the question, or a backend count). A citation therefore can
-    never vouch for a figure it does not contain."""
+    Claim-level rules, per sentence:
+      * every number must appear in a fact cited IN THAT SENTENCE (product-name digits are ignored);
+      * a number with a unit (GB, TOPS, TFLOPS, W, °C ...) must carry the unit of a cited fact when the sentence cites facts,
+        and must equal that fact's number - so "16 GB [fact: 64 GB]" and "64 TFLOPS [fact: 64 GB]" fail;
+      * a product named in a cited sentence must be the product of a cited fact;
+      * numbers from the question are only allowed as threshold phrases ("below -20 °C") or in sentences without citations;
+      * unconfirmed (UNVERIFIED / NOT_MET) products may only be mentioned with explicit 'not a confirmed match' wording."""
     problems = []
     cited = set(_CITE.findall(answer))
     unknown = sorted(c for c in cited if c not in ev.specs)
@@ -85,22 +128,51 @@ def verify(answer: str, ev: Evidence, question: str) -> list[str]:
     if ev.facts and not cited:
         problems.append("no [S...] citations")
     notes = {f["id"]: f.get("note") or "" for f in ev.facts}
-    names = " ".join({p.name for p in ev.products} | {f["product"] for f in ev.facts} | set(ev.statuses))
-    free = _nums(question) | _nums(names) | {float(v) for v in ev.counts.values()} | {1.0, 2.0}
+    names = {p.name for p in ev.products} | {f["product"] for f in ev.facts} | set(ev.statuses)
+    variants = _name_variants(names)
+    fact_product = {f["id"]: f["product"] for f in ev.facts}
+    q_nums = _nums(question)
+    free = {float(v) for v in ev.counts.values()} | {1.0, 2.0}
     for sent in _sentences(answer):
         ids = [c for c in _CITE.findall(sent) if c in ev.specs]
-        supported = set()
+        supported: set[float] = set(); units: set[str] = set(); unit_nums: dict[str, set[float]] = {}
         for c in ids:
             sp = ev.specs[c]
-            supported |= _nums(f"{sp.value or ''} {sp.attribute} {notes.get(c, '')}")
+            blob = f"{sp.value or ''} {sp.attribute} {notes.get(c, '')}"
+            supported |= _nums_loose(blob)
+            for m in _CLAIM.finditer(blob):
+                if m.group(2):
+                    unit_nums.setdefault(_unit(m.group(2)), set()).add(_val(m.group(1)))
+            units |= {_unit(u) for u in re.findall(rf"({UNITS})", blob, re.I)}
         body = re.sub(r"^\s*\d+[.)]\s", "", _CITE.sub("", sent))
-        bad = sorted(n for n in _nums(body) if n not in supported and n not in free)
-        if bad:
-            problems.append(f"claim not supported by its own citation(s): numbers {bad} in \"{sent.strip()[:90]}\"")
-    bad_status = [n for n, s in ev.statuses.items() if s != "CONFIRMED"]
-    for sent in re.split(r"(?<=[.!?\n])\s+", answer):
+        mentioned = set()
+        for rx, nm in variants:                                   # remove product names (and remember them) before reading numbers
+            if rx.search(body):
+                mentioned.add(nm)
+                body = rx.sub(" ", body)
+        for m in _CLAIM.finditer(body):
+            n, u = _val(m.group(1)), _unit(m.group(2))
+            before = body[max(0, m.start() - 32): m.start()]
+            threshold = n in q_nums and bool(_THRESHOLD.search(before))
+            if ids:
+                if n in supported and (not u or u in units or not units):
+                    # right number; if the cited fact states numbers for this unit they must include it
+                    if u and u in unit_nums and n not in unit_nums[u] and not threshold:
+                        problems.append(f"number {m.group(0).strip()} does not match the cited fact for {u}: {sorted(unit_nums[u])}")
+                    continue
+                if threshold or n in free:
+                    continue
+                problems.append(f"claim not supported by its own citation(s): {m.group(0).strip()!r} in \"{sent.strip()[:90]}\"")
+            elif n not in free and n not in q_nums:
+                problems.append(f"claim not supported by its own citation(s): {m.group(0).strip()!r} in \"{sent.strip()[:90]}\" (uncited)")
+        if ids and mentioned:
+            cited_products = {fact_product[c] for c in ids if c in fact_product}
+            if cited_products and not (mentioned & cited_products):
+                problems.append(f"sentence about {sorted(mentioned)} cites facts of {sorted(cited_products)}")
+    bad_status = [n for n, st in ev.statuses.items() if st != "CONFIRMED"]
+    for seg in re.split(r"(?<=[.!?])\s+|\n+", answer):
         for name in bad_status:
-            if name.lower() in sent.lower() and not _HEDGE.search(sent):
+            if name.lower() in seg.lower() and not _HEDGE.search(seg):
                 problems.append(f"presents unconfirmed product '{name}' without qualification")
     return problems
 
@@ -112,7 +184,10 @@ def generate(llm: LLM, ev: Evidence, question: str) -> tuple[str | None, list[st
     problems: list[str] = []
     for attempt in (1, 2):
         try:
-            text = normalize_citations(str(extract_json(llm.complete(msgs, json_mode=True, max_tokens=1200)).get("answer", ""))).strip()
+            raw_answer = extract_json(llm.complete(msgs, json_mode=True, max_tokens=1200)).get("answer", "")
+            if not isinstance(raw_answer, str):
+                raise LLMError("bad_output", "Model answer was not text.")
+            text = normalize_citations(raw_answer).strip()
         except LLMError as e:
             if e.kind != "bad_output":
                 raise
@@ -138,7 +213,7 @@ def template(ev: Evidence) -> str:
             st = ev.statuses.get(f["product"], "CONFIRMED")
             tag = "" if st == "CONFIRMED" else (" - NOT a confirmed match: requirement could not be verified from the catalog"
                                                 if st == "UNVERIFIED" else " - does not meet the requirement")
-            lines.append(f"- {f['product']}: {f['attribute']} = {f['value']}{note} [{f['id']}]{tag}")
+            lines.append(f"- {f['product']}: {f['attribute']} = {f['value'] if f['value'] is not None else 'not stated in catalog'}{note} [{f['id']}]{tag}")
     return "\n".join(lines)
 
 
@@ -161,5 +236,5 @@ def compose(text: str, ev: Evidence) -> tuple[str, list[Citation], list[str]]:
         out += "\n\n**Limitations**\n" + "\n".join(f"- {l}" for l in ev.limitations)
     if cites:
         out += "\n\n**Sources**\n" + "\n".join(
-            f"[{c.n}] {c.source.datasheet}, page {c.source.page} - {c.source.attribute}: {c.source.value}" for c in cites)
+            f"[{c.n}] {c.source.datasheet}, page {c.source.page} - {c.source.attribute}: {c.source.value if c.source.value is not None else 'not stated in catalog'}" for c in cites)
     return out, cites, ev.limitations

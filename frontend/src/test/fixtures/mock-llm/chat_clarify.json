@@ -2,6 +2,7 @@
  "answer": "'Orin Nano' matches several catalog products. Which one do you mean?",
  "intent": "compare",
  "products": [],
+ "product_statuses": {},
  "sources": [],
  "limitations": [],
  "grounding": {

@@ -25,6 +25,11 @@ export class ApiError extends Error {
   get isNetwork() { return this.code === "NETWORK_ERROR"; }
 }
 
+/** Any thrown value -> ApiError (so UI banners always have code/message). */
+export function asApiError(e: unknown): ApiError {
+  return e instanceof ApiError ? e : new ApiError(0, "UNKNOWN", (e as Error)?.message || "Unexpected error.");
+}
+
 export function toQuery(params: object): string {
   const sp = new URLSearchParams();
   for (const [k, v] of Object.entries(params as Record<string, unknown>)) {
@@ -86,18 +91,24 @@ async function chatStream(message: string, history: ChatTurn[], onStage: (e: Sta
   const reader = res.body.getReader();
   const dec = new TextDecoder();
   let buf = "";
+  const lost = () => new ApiError(0, "NETWORK_ERROR", "The connection to the backend was lost before the assistant finished.");
   for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
+    let chunk: ReadableStreamReadResult<Uint8Array>;
+    try { chunk = await reader.read(); } catch (e) { if ((e as Error).name === "AbortError") throw e; throw lost(); }
+    if (chunk.done) break;
+    buf += dec.decode(chunk.value, { stream: true }).replace(/\r\n?/g, "\n");   // tolerate CRLF from proxies
     let i: number;
     while ((i = buf.indexOf("\n\n")) >= 0) {
       const block = buf.slice(0, i);
       buf = buf.slice(i + 2);
-      const ev = /^event: (.+)$/m.exec(block)?.[1];
-      const raw = /^data: (.+)$/m.exec(block)?.[1];
+      let ev = "", raw = "";
+      for (const line of block.split("\n")) {                                        // line-based: also safe for U+2028/2029 in data
+        if (line.startsWith("event:")) ev = line.slice(6).trim();
+        else if (line.startsWith("data:")) raw += (raw ? "\n" : "") + line.slice(5).replace(/^ /, "");
+      }
       if (!ev || !raw) continue;
-      const data = JSON.parse(raw);
+      let data: any;
+      try { data = JSON.parse(raw); } catch { throw new ApiError(0, "BAD_STREAM", "The assistant sent an unreadable response."); }
       if (ev === "stage") onStage(data as StageEvent);
       else if (ev === "result") return data as ChatResponse;
       else if (ev === "error") throw new ApiError(data.status ?? 500, data.error?.code ?? "UNKNOWN", data.error?.message ?? "The assistant failed.", data.error?.details);

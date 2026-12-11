@@ -13,6 +13,7 @@
         var t = localStorage.getItem("nvm.theme");
         var dark = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.toggle("dark", dark);
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#08090A" : "#FAFAFA");
       } catch (e) {}
     </script>
   </head>

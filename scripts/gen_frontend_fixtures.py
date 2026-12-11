@@ -23,7 +23,9 @@ OUT = ROOT / "frontend" / "src" / "test" / "fixtures"
 (OUT / "mock-llm").mkdir(parents=True, exist_ok=True)
 
 
-def dump(kind, name, data):
+def dump(kind, name, data, expect_error=False):
+    if not expect_error and isinstance(data, dict) and "error" in data:
+        raise SystemExit(f"fixture {kind}/{name} is an error response: {data['error']}")
     (OUT / kind / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -37,7 +39,7 @@ with TestClient(app) as c:
     dump("real", "compare_nx_64", c.post("/api/compare", json={"product_ids": ["NVIDIA_Jetson_Orin_NX_16GB", "NVIDIA_Jetson_AGX_Orin_64GB"]}).json())
     dump("real", "compare_mixed", c.post("/api/compare", json={"product_ids": ["NVIDIA_Jetson_Xavier_NX_16GB", "Seeed_Studio_reComputer_Industrial_J2012"]}).json())
     dump("real", "recommend_gmsl", c.post("/api/recommend", json={"requirements": {"category": ["system"], "min_gmsl_inputs": 4}, "limit": 4}).json())
-    dump("real", "error_product_not_found", c.get("/api/products/ghost").json())
+    dump("real", "error_product_not_found", c.get("/api/products/ghost").json(), expect_error=True)
     app.state.llm = MockLLM()
     ask = lambda q: c.post("/api/assistant/chat", json={"message": q}).json()
     dump("mock-llm", "chat_rank", ask("Which NVIDIA Jetson module offers the highest AI performance?"))

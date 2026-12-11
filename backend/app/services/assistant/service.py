@@ -50,5 +50,7 @@ def chat(catalog: Catalog, llm: LLM, req: ChatRequest, on_stage: Stage | None = 
         g = Grounding(status="verified", checks=["citations_resolve", "numbers_in_evidence", "unverified_not_presented_as_match"],
                       attempts=attempts)
     final, cites, limits = ans.compose(text, ev)
-    return ChatResponse(answer=final, intent=ev.intent, products=[pr.summary(p) for p in ev.products],
+    by_name = {p.name: p.product_id for p in ev.products}
+    statuses = {by_name[n]: st for n, st in ev.statuses.items() if n in by_name}
+    return ChatResponse(answer=final, intent=ev.intent, products=[pr.summary(p) for p in ev.products], product_statuses=statuses,
                         sources=cites, limitations=limits, grounding=g, trace=trace, **base)

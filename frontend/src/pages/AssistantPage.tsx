@@ -6,9 +6,9 @@ import { ChatError } from "@/components/chat/ChatError";
 import { ProgressSteps } from "@/components/chat/ProgressSteps";
 import { Badge, Kbd, Spinner } from "@/components/ui";
 import { answerBody } from "@/lib/markdown";
-import { newMessage, useConversations, type Message } from "@/hooks/useConversations";
+import { markCancelled, newMessage, useConversations, type Message } from "@/hooks/useConversations";
 import { useAsync } from "@/hooks/useAsync";
-import { ApiError, api, type StageEvent } from "@/services/api";
+import { api, asApiError, type StageEvent } from "@/services/api";
 import type { ChatTurn } from "@/types/api";
 
 export const SUGGESTIONS = [
@@ -42,7 +42,8 @@ export default function AssistantPage() {
   const ctl = useRef<AbortController | null>(null);
   const status = useAsync((s) => api.assistantStatus(s), []);
 
-  useEffect(() => () => ctl.current?.abort(), []);
+  const inflight = useRef<string | null>(null);
+  useEffect(() => () => { if (inflight.current) markCancelled(inflight.current); ctl.current?.abort(); }, []);   // leaving mid-question leaves a visible note, not a dangling message
   useEffect(() => { endRef.current?.scrollIntoView?.({ behavior: "smooth", block: "end" }); }, [active.messages.length, loadingHere, stages.length]);
   useEffect(() => { const a = area.current; if (a) { a.style.height = "auto"; a.style.height = Math.min(a.scrollHeight, 180) + "px"; } }, [text]);
 
@@ -57,6 +58,7 @@ export default function AssistantPage() {
     setStages([]);
     setLoadingId(convId);
     ctl.current = new AbortController();
+    inflight.current = convId;
     try {
       const response = await api.chatStream(msg, toHistory(prior), (e) => setStages((s) => [...s, e]), ctl.current.signal);
       const m = newMessage("assistant", response.answer, { response });
@@ -64,9 +66,10 @@ export default function AssistantPage() {
       update(convId, (c) => ({ ...c, messages: [...c.messages, m] }));
     } catch (e) {
       if ((e as Error).name === "AbortError") return;
-      const err = e instanceof ApiError ? e : new ApiError(0, "UNKNOWN", (e as Error).message);
+      const err = asApiError(e);
       update(convId, (c) => ({ ...c, messages: [...c.messages, newMessage("assistant", err.message, { error: { code: err.code, message: err.message, retryAfter: err.retryAfter, status: err.status } })] }));
     } finally {
+      inflight.current = null;
       setLoadingId(null);
     }
   }, [active, loading, update]);
@@ -76,7 +79,8 @@ export default function AssistantPage() {
     if (userMsg?.role === "user") send(userMsg.content, active.messages.slice(0, idx - 1));
   };
   const submit = (e: FormEvent) => { e.preventDefault(); send(text); };
-  const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(text); } };
+  // Enter that confirms an IME (CJK) candidate must not send the half-typed message
+  const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(text); } };
   const s = status.data;
   const empty = active.messages.length === 0;
 
@@ -86,6 +90,7 @@ export default function AssistantPage() {
         placeholder="Ask about performance, memory, power, temperature, I/O, or compare products…"
         className="block max-h-44 min-h-[3rem] w-full resize-none bg-transparent px-3 py-2.5 text-[15px] text-fg placeholder:text-subtle focus:outline-none disabled:opacity-60" />
       <div className="flex items-center justify-between gap-3 px-2 pb-1">
+        {loading && !loadingHere && <p role="status" className="px-3 pb-1 text-2xs text-warn">Another conversation is still waiting for the assistant - you can send here once it finishes.</p>}
         <p className="hidden items-center gap-1.5 text-2xs text-subtle sm:flex"><Kbd>Enter</Kbd> to send <Kbd>Shift</Kbd>+<Kbd>Enter</Kbd> new line<span className="num ml-2">{text.length}/{MAX}</span></p>
         <button type="submit" disabled={loading || !text.trim()} aria-label="Send message"
           className="ml-auto grid h-9 w-9 place-items-center rounded-xl bg-accent text-accent-on transition hover:brightness-110 hover:shadow-glow active:scale-95 disabled:bg-sunken disabled:text-subtle disabled:shadow-none">
@@ -109,7 +114,7 @@ export default function AssistantPage() {
           {list.filter((c) => c.messages.length > 0).map((c) => (
             <div key={c.id} className={clsx("group flex min-w-[10rem] items-center justify-between rounded-xl px-3 py-2 text-sm transition lg:min-w-0", c.id === active.id ? "bg-sunken font-medium text-fg ring-1 ring-line" : "text-muted hover:bg-sunken/70")}>
               <button className="min-w-0 flex-1 truncate text-left" onClick={() => setActiveId(c.id)} aria-current={c.id === active.id}>{c.title}</button>
-              <button aria-label={`Delete conversation ${c.title}`} className="ml-2 text-subtle opacity-0 transition hover:text-danger group-hover:opacity-100 focus:opacity-100" onClick={() => remove(c.id)}><Trash2 className="h-3.5 w-3.5" /></button>
+              <button aria-label={`Delete conversation ${c.title}`} className="ml-2 text-subtle transition hover:text-danger max-lg:opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100" onClick={() => remove(c.id)}><Trash2 className="h-3.5 w-3.5" /></button>
             </div>
           ))}
         </nav>

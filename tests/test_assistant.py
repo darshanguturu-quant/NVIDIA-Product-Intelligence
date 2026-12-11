@@ -102,7 +102,7 @@ def test_demo3_temperature_filter(ask):
     lim = " ".join(j["limitations"])
     assert "could not be verified" in lim and "not confirmed matches" in lim      # 14 unverified products surfaced
     assert "conditional" in lim                                                    # operating-range caveat preserved
-    assert "Vecow" not in j["answer"] or "-20" not in j["answer"]
+    assert "Vecow_EAC_2100" not in {p["product_id"] for p in j["products"]}     # Vecow's minimum is exactly -20 C: "below" is strict
 
 
 def test_demo4_recommend_system_gmsl(ask):

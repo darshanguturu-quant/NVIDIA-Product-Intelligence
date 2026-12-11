@@ -8,7 +8,7 @@
 :root {
   --bg: 250 250 250; --surface: 255 255 255; --raised: 255 255 255; --sunken: 244 244 245;
   --line: 228 228 231; --line-strong: 212 212 216;
-  --fg: 9 9 11; --muted: 82 82 91; --subtle: 140 140 150; --inverse: 9 9 11; --on-inverse: 250 250 250;
+  --fg: 9 9 11; --muted: 82 82 91; --subtle: 100 100 112; --inverse: 9 9 11; --on-inverse: 250 250 250;
   --accent: 118 185 0; --accent-strong: 70 118 0; --accent-soft: 240 249 220; --accent-on: 9 9 11;
   --warn: 161 98 7; --warn-soft: 254 249 232; --warn-line: 245 222 160;
   --danger: 185 28 28; --danger-soft: 254 242 242; --danger-line: 252 205 205;
@@ -18,7 +18,7 @@
 .dark {
   --bg: 8 9 10; --surface: 15 16 18; --raised: 22 23 26; --sunken: 12 13 15;
   --line: 38 39 44; --line-strong: 56 58 64;
-  --fg: 244 244 245; --muted: 161 161 170; --subtle: 113 113 122; --inverse: 244 244 245; --on-inverse: 9 9 11;
+  --fg: 244 244 245; --muted: 161 161 170; --subtle: 140 140 150; --inverse: 244 244 245; --on-inverse: 9 9 11;
   --accent: 118 185 0; --accent-strong: 154 214 46; --accent-soft: 24 36 8; --accent-on: 9 9 11;
   --warn: 245 190 80; --warn-soft: 36 28 10; --warn-line: 84 64 20;
   --danger: 252 140 140; --danger-soft: 40 16 16; --danger-line: 92 36 36;
@@ -46,7 +46,7 @@
   .num { @apply font-mono tabular-nums tracking-tight; }
   .eyebrow { @apply text-2xs font-semibold uppercase tracking-[0.14em] text-accent-strong; }
   .hairline { @apply border-t border-line; }
-  .text-gradient { background: linear-gradient(120deg, rgb(var(--fg)) 30%, rgb(var(--accent)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .text-gradient { background: linear-gradient(120deg, rgb(var(--fg)) 30%, rgb(var(--accent-strong)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .grid-bg {
     background-image: linear-gradient(rgb(var(--line) / .55) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .55) 1px, transparent 1px);
     background-size: 44px 44px; mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000 30%, transparent 75%);
@@ -54,7 +54,7 @@
   .aurora { background: radial-gradient(520px 260px at 50% 0%, rgb(var(--accent) / .22), transparent 70%); }
   .skeleton { background: linear-gradient(90deg, rgb(var(--sunken)) 25%, rgb(var(--line) / .7) 37%, rgb(var(--sunken)) 63%); background-size: 960px 100%; animation: shimmer 1.4s infinite linear; }
   .flash { animation: flashBg 1.4s ease-out; }
-  .stagger > * { animation: fade-up .5s cubic-bezier(.2,.7,.2,1) both; }
+  .stagger > * { animation: fade-up .5s cubic-bezier(.2,.7,.2,1) backwards; }   /* backwards (not both): a forwards fill would freeze transform and kill hover lift */
   .stagger > *:nth-child(1) { animation-delay: .02s } .stagger > *:nth-child(2) { animation-delay: .07s } .stagger > *:nth-child(3) { animation-delay: .12s }
   .stagger > *:nth-child(4) { animation-delay: .17s } .stagger > *:nth-child(5) { animation-delay: .22s } .stagger > *:nth-child(6) { animation-delay: .27s }
   .stagger > *:nth-child(n+7) { animation-delay: .3s }
@@ -75,14 +75,14 @@ html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 .cursor-layer { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
 .cursor-layer > i { position: absolute; display: block; border-radius: 9999px; transform: translate(-50%, -50%); pointer-events: none; }
 .cursor-dot {
-  width: 5px; height: 5px; background: rgb(var(--accent)); box-shadow: 0 0 6px 0 rgb(var(--accent) / .55);
+  width: 5px; height: 5px; background: rgb(var(--accent)); box-shadow: 0 0 0 1px rgb(0 0 0 / .55), 0 0 6px 0 rgb(var(--accent) / .55);   /* dark hairline keeps the dot visible over green buttons */
   transition: transform .18s ease-out, width .18s ease-out, height .18s ease-out, border-radius .18s ease-out, opacity .15s;
 }
 .cursor-ring {
   width: 22px; height: 22px; border: 1px solid rgb(var(--accent) / .4); box-shadow: 0 0 12px 0 rgb(var(--accent) / .16);
   transition: transform .2s ease-out, border-color .2s, box-shadow .2s, opacity .15s;
 }
-html:not(.dark) .cursor-dot { background: rgb(var(--accent-strong)); box-shadow: 0 0 5px 0 rgb(var(--accent) / .45); }
+html:not(.dark) .cursor-dot { background: rgb(var(--accent-strong)); box-shadow: 0 0 0 1px rgb(255 255 255 / .8), 0 0 5px 0 rgb(var(--accent) / .45); }
 html:not(.dark) .cursor-ring { border-color: rgb(var(--accent-strong) / .4); box-shadow: 0 0 10px 0 rgb(var(--accent) / .12); }
 
 /* hover: a small scale change only (links/buttons and cards); a caret-like bar over text fields; slight press */

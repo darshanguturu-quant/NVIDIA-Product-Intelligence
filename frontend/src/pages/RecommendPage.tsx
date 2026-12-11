@@ -6,7 +6,7 @@ import { Badge, Button, EmptyState, ErrorBanner, PageHeader, Skeleton, Spinner }
 import { CheckPill } from "@/components/ui/Pill";
 import { useAsync } from "@/hooks/useAsync";
 import { CATEGORIES, CATEGORY_LABEL, METRIC_LABEL } from "@/lib/format";
-import { ApiError, api } from "@/services/api";
+import { ApiError, api, asApiError } from "@/services/api";
 import type { AiMetric, Category, ChatResponse, RecommendResponse, Requirements } from "@/types/api";
 
 interface Form {
@@ -18,8 +18,8 @@ const EMPTY: Form = { categories: [], platform: "", aiMetric: "", minAi: "", mod
 const n = (s: string) => (s.trim() === "" || Number.isNaN(Number(s)) ? undefined : Number(s));
 const s = (v: number | undefined) => (v === undefined ? "" : String(v));
 
-export function formToReq(f: Form): Requirements {
-  const r: Requirements = {};
+export function formToReq(f: Form, extra: Requirements = {}): Requirements {
+  const r: Requirements = { ...extra };
   if (f.categories.length) r.category = f.categories;
   if (f.platform) r.platform = f.platform;
   if (f.lifecycle) r.lifecycle = f.lifecycle;
@@ -35,11 +35,18 @@ export function formToReq(f: Form): Requirements {
   if (n(f.eth) !== undefined) r.min_ethernet_ports = n(f.eth);
   return r;
 }
+/** Constraints the form has no field for. They are kept (and shown as removable chips) so the form never searches more broadly than the assistant did. */
+const EXTRA_KEYS = ["max_ai_performance", "max_ram_gb", "max_temp_c_gte", "min_temp_c_lt", "ai_precision", "ai_sparsity", "manufacturer"] as const;
+export function extraOf(r: Requirements): Requirements {
+  const out: Record<string, unknown> = {};
+  for (const k of EXTRA_KEYS) if (r[k] !== undefined) out[k] = r[k];
+  return out as Requirements;
+}
 /** Requirements extracted by the assistant are shown in the form so the user can see and edit exactly what was searched. */
 export function reqToForm(r: Requirements): Form {
   return {
     ...EMPTY, categories: r.category ?? [], platform: r.platform ?? "", lifecycle: r.lifecycle ?? "", aiMetric: r.ai_metric ?? "", minAi: s(r.min_ai_performance),
-    mode: r.mode ?? "any", minRam: s(r.min_ram_gb), maxPower: s(r.max_power_w), tempDown: s(r.min_temp_c_lte ?? r.min_temp_c_lt), features: r.features ?? [],
+    mode: r.mode ?? "any", minRam: s(r.min_ram_gb), maxPower: s(r.max_power_w), tempDown: s(r.min_temp_c_lte), features: r.features ?? [],
     cellular: r.cellular ?? "", gmsl: s(r.min_gmsl_inputs), mipi: s(r.min_mipi_inputs), eth: s(r.min_ethernet_ports),
   };
 }
@@ -50,6 +57,7 @@ const EXAMPLES = ["Industrial edge AI system with four GMSL2 camera inputs", "Fa
 export default function RecommendPage() {
   const [nl, setNl] = useState("");
   const [form, setForm] = useState<Form>(EMPTY);
+  const [extra, setExtra] = useState<Requirements>({});
   const [busy, setBusy] = useState<"nl" | "form" | null>(null);
   const [result, setResult] = useState<RecommendResponse | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
@@ -61,13 +69,13 @@ export default function RecommendPage() {
 
   const run = async (req: Requirements, from: "nl" | "form") => {
     setBusy(from); setError(null);
-    try { setResult(await api.recommend(req)); } catch (e) { setError(e as ApiError); setResult(null); } finally { setBusy(null); }
+    try { setResult(await api.recommend(req)); } catch (e) { setError(asApiError(e)); setResult(null); } finally { setBusy(null); }
   };
-  const submitForm = () => { setAiAnswer(null); setAiNote(null); const r = formToReq(form); if (!hasReq(r)) { setError(new ApiError(422, "NO_REQUIREMENTS", "Provide at least one requirement.")); return; } run(r, "form"); };
+  const submitForm = () => { setAiAnswer(null); setAiNote(null); const r = formToReq(form, extra); if (!hasReq(r)) { setResult(null); setError(new ApiError(422, "NO_REQUIREMENTS", "Provide at least one requirement.")); return; } run(r, "form"); };
 
   const askAi = async () => {
     if (!nl.trim()) return;
-    setBusy("nl"); setAiError(null); setAiAnswer(null); setAiNote(null); setError(null);
+    setBusy("nl"); setAiError(null); setAiAnswer(null); setAiNote(null); setError(null); setResult(null);
     try {
       const r = await api.chat(nl.trim(), []);
       setAiAnswer(r);
@@ -75,10 +83,10 @@ export default function RecommendPage() {
       // "rank" questions (e.g. highest AI performance) are answered by the assistant only: running the requirements through
       // the recommender would list every module as a "match" without ranking it.
       if (hasReq(req) && ["recommend", "filter"].includes(r.intent)) {
-        setForm(reqToForm(req));
+        setForm(reqToForm(req)); setExtra(extraOf(req));
         await run(req, "nl");
       } else setAiNote("The assistant answered, but this wasn't a requirements search (or no requirements could be extracted), so no recommendation list was generated. Describe what you need, or use the form below.");
-    } catch (e) { setAiError(e as ApiError); } finally { setBusy((b) => (b === "nl" ? null : b)); }
+    } catch (e) { setAiError(asApiError(e)); } finally { setBusy((b) => (b === "nl" ? null : b)); }
   };
 
   const chk = <T extends string>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -107,7 +115,7 @@ export default function RecommendPage() {
       {aiAnswer && <section className="surface animate-fade-up mb-6 p-6" aria-label="Assistant summary"><h2 className="label flex items-center gap-2"><Lightbulb className="h-3.5 w-3.5" />Assistant summary</h2><AssistantMessage id="rec" r={aiAnswer} onSend={(t) => setNl(t)} /></section>}
 
       <section className="surface mb-10 p-6" aria-label="Requirement form">
-        <div className="mb-5 flex items-center justify-between"><h2 className="text-lg font-semibold">Requirements</h2>{JSON.stringify(form) !== JSON.stringify(EMPTY) && <Button size="sm" variant="ghost" onClick={() => setForm(EMPTY)}>Reset</Button>}</div>
+        <div className="mb-5 flex items-center justify-between"><h2 className="text-lg font-semibold">Requirements</h2>{(JSON.stringify(form) !== JSON.stringify(EMPTY) || Object.keys(extra).length > 0) && <Button size="sm" variant="ghost" onClick={() => { setForm(EMPTY); setExtra({}); }}>Reset</Button>}</div>
         <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           <fieldset className="sm:col-span-2 lg:col-span-4"><legend className="label">Category</legend><div className="flex flex-wrap gap-2">{CATEGORIES.map((c) => <CheckPill key={c} checked={form.categories.includes(c)} onChange={() => set("categories", chk(form.categories, c))}>{CATEGORY_LABEL[c]}</CheckPill>)}</div></fieldset>
           <label><span className="label">Platform</span><select className="input" value={form.platform} onChange={(e) => set("platform", e.target.value)}><option value="">Any</option>{meta.data?.platforms.map((p) => <option key={p}>{p}</option>)}</select></label>
@@ -124,6 +132,19 @@ export default function RecommendPage() {
           <label><span className="label">Cellular</span><select className="input" value={form.cellular} onChange={(e) => set("cellular", e.target.value)}><option value="">Not required</option><option value="any">Any</option>{meta.data?.cellular.map((c) => <option key={c}>{c}</option>)}</select></label>
           <fieldset className="sm:col-span-2 lg:col-span-4"><legend className="label">Required features</legend><div className="flex flex-wrap gap-2">{Object.entries(meta.data?.features ?? {}).map(([k, v]) => <CheckPill key={k} checked={form.features.includes(k)} onChange={() => set("features", chk(form.features, k))}>{v}</CheckPill>)}</div></fieldset>
         </div>
+        {Object.keys(extra).length > 0 && (
+          <div className="mt-5 rounded-xl border border-line bg-sunken p-3.5" aria-label="Constraints from the assistant">
+            <p className="label">Also applied from your description (no form field)</p>
+            <div className="flex flex-wrap gap-1.5">
+              {Object.entries(extra).map(([k, v]) => (
+                <button key={k} type="button" onClick={() => setExtra((x) => { const n = { ...x }; delete (n as Record<string, unknown>)[k]; return n; })} title="Remove this constraint"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-2xs font-medium text-muted transition hover:border-danger-line hover:text-danger">{k} = {Array.isArray(v) ? v.join(", ") : String(v)} ×</button>
+              ))}
+            </div>
+          </div>
+        )}
+        {(form.minAi && !form.aiMetric) && <p role="note" className="mt-4 text-xs text-warn">Choose an AI metric - a minimum value is ignored without one (TOPS, FP4 TFLOPS and FP32 TFLOPS are never converted).</p>}
+        {(form.aiMetric && !form.minAi) && <p role="note" className="mt-4 text-xs text-warn">Enter a minimum AI performance value for the selected metric to apply it.</p>}
         <div className="mt-6 flex items-center gap-3"><Button variant="dark" onClick={submitForm} disabled={busy !== null}>{busy === "form" && <Spinner className="h-4 w-4 text-on-inverse" />}Recommend from requirements</Button><span className="text-xs text-subtle">Works without the AI service.</span></div>
       </section>
 

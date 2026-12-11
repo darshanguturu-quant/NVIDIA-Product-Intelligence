@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ArrowUpRight, Check, GitCompareArrows, Plus } from "lucide-react";
+import { ArrowUpRight, Check, CircleHelp, GitCompareArrows, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge, Button } from "@/components/ui";
 import { CategoryBadge, KeyFigures, SourceChip } from "@/components/product/parts";
@@ -9,6 +9,7 @@ import type { CriterionOut, ProductSummary } from "@/types/api";
 export function ProductCard({ p, criteria }: { p: ProductSummary; criteria?: CriterionOut[] }) {
   const cmp = useCompareSelection();
   const picked = cmp.has(p.product_id);
+  const unverified = !!criteria?.some((c) => c.status === "UNVERIFIED");
   const spec = (a: string) => p.key_specs.find((s) => s.attribute === a);
   const mem = spec("Memory");
   const power = p.key_specs.filter((s) => /^(Power Envelope|Max Power Consumption)/.test(s.attribute));
@@ -35,15 +36,19 @@ export function ProductCard({ p, criteria }: { p: ProductSummary; criteria?: Cri
         </div>
       </dl>
       {criteria && criteria.length > 0 && (
-        <ul className="mt-3 space-y-1.5 rounded-xl border border-accent/25 bg-accent-soft px-3 py-2.5 text-xs text-fg/90" aria-label="Why this matched">
+        <ul className={clsx("mt-3 space-y-1.5 rounded-xl border px-3 py-2.5 text-xs text-fg/90", unverified ? "border-warn-line bg-warn-soft" : "border-accent/25 bg-accent-soft")} aria-label={unverified ? "Why this is not confirmed" : "Why this matched"}>
           {criteria.map((c) => (
-            <li key={c.requirement} className="flex gap-1.5"><Check className="mt-0.5 h-3 w-3 shrink-0 text-accent-strong" /><span>{c.detail}{c.caveats.map((v) => <em key={v} className="block not-italic text-warn">{v}</em>)}</span></li>
+            <li key={c.requirement} className="flex gap-1.5">
+              {c.status === "UNVERIFIED" ? <CircleHelp className="mt-0.5 h-3 w-3 shrink-0 text-warn" /> : <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent-strong" />}
+              <span>{c.status === "UNVERIFIED" ? <strong className="font-semibold">Could not be verified - not a confirmed match. </strong> : null}{c.detail}{c.caveats.map((v) => <em key={v} className="block not-italic text-warn">{v}</em>)}</span>
+            </li>
           ))}
         </ul>
       )}
       <div className="relative z-10 mt-4 flex flex-wrap items-center gap-1.5">
         <SourceChip productId={p.product_id} source={{ datasheet: p.datasheet, page: 1 }} />
         {p.lifecycle && <Badge tone={p.lifecycle === "EOL" ? "red" : "green"}>{p.lifecycle}</Badge>}
+        {unverified && <Badge tone="amber" title="The catalog has no value to confirm a requirement for this product">Unverified</Badge>}
         {p.flag_count > 0 && <Badge tone="amber" title="Datasheet conflicts/ambiguities are listed on the detail page">{p.flag_count} note{p.flag_count > 1 ? "s" : ""}</Badge>}
       </div>
       <div className="relative z-10 mt-5 flex items-center justify-between gap-2">

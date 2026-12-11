@@ -2,12 +2,15 @@
 import re
 from pathlib import Path
 
-import fitz
 import openpyxl
 import pytest
 
+fitz = pytest.importorskip("fitz", reason="PyMuPDF is needed to re-verify the catalog against the PDFs (pip install pymupdf)")
+
 ROOT = Path(__file__).resolve().parent.parent
 PDFS = sorted((ROOT / "datasheets").glob("*.pdf"))
+if not PDFS:
+    pytest.skip("datasheets/*.pdf are not in the repository (git-ignored); skipping catalog-vs-PDF verification", allow_module_level=True)
 XLSX = ROOT / "data" / "nvidia_product_catalog.xlsx"
 
 

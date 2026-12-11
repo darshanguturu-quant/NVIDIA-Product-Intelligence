@@ -46,4 +46,4 @@ def search_product(p: Product, tokens: list[str]) -> tuple[float, list[Spec], li
 
 
 def tokenize(q: str) -> list[str]:
-    return [t for t in norm_text(q).split(" ") if t]
+    return [t for t in norm_text(q).split(" ") if t and squash(t)]   # punctuation-only tokens ("-", "/") would match everything

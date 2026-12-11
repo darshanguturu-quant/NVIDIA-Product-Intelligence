@@ -1,7 +1,6 @@
 """Step 1: Groq turns the question into a structured intent. It never answers or supplies ids/values."""
 from __future__ import annotations
 
-import json
 from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError

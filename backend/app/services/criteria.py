@@ -170,7 +170,8 @@ def _cellular(p: Product, want: str):
     label = f"Cellular = {want}"
     if not s or not s.value:
         return _unverified("cellular", label, "Catalog does not list 'Cellular' for this product.")
-    ok = norm_text(want) == "any" or norm_text(want) in norm_text(s.value)
+    negative = norm_text(s.value) in {"no", "none", "n/a", "not available", "-"}     # an explicit "No" is never a cellular option
+    ok = not negative and (norm_text(want) == "any" or norm_text(want) in norm_text(s.value))
     return Result("cellular", label, "MET" if ok else "NOT_MET", f"Cellular = {s.value}.", [s])
 
 

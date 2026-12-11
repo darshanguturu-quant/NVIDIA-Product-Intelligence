@@ -29,7 +29,7 @@ QUESTIONS = [
 def ask(c: httpx.Client, q: str) -> dict:
     t = time.perf_counter()
     try:
-        r = c.post("/api/assistant/chat", json={"message": q, "history": []}, timeout=90)
+        r = c.post("/api/assistant/chat", json={"message": q, "history": []}, timeout=240)
         body = r.json()
         status = r.status_code
         retry_header = r.headers.get("retry-after")
@@ -56,8 +56,8 @@ def md(results: dict) -> str:
             continue
         g = r["grounding"]
         L += [f"- Intent: `{r['intent']}` | grounding: `{g['status']}` (attempts {g['attempts']}) | checks: {g['checks']}",
-              f"- Understanding: `{json.dumps(r['understanding'], ensure_ascii=False)}`", "", "**Answer (exact):**", "", "```text",
-              r["answer"], "```", "", "**Citations:**", ""]
+              f"- Understanding: `{json.dumps(r['understanding'], ensure_ascii=False)}`", "", "**Answer (exact):**", "", "~~~~text",
+              r["answer"], "~~~~", "", "**Citations:**", ""]
         L += [f"- [{s['n']}] {s['datasheet']}, page {s['page']} - {s['attribute']}: {s['value']}" for s in r["sources"]] or ["- none"]
         L += ["", "**Limitations:**", ""] + ([f"- {x}" for x in r["limitations"]] or ["- none"]) + [""]
     if results.get("burst"):

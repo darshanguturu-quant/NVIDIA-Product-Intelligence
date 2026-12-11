@@ -9,8 +9,8 @@ import { useEffect, useRef, useState } from "react";
  *  - One requestAnimationFrame loop that sleeps when everything has settled; positions are written straight to the DOM,
  *    so React never re-renders while the mouse moves.
  */
-const INTERACTIVE = 'a[href], button, [role="button"], summary, select, label, input, textarea, [contenteditable="true"], [data-cursor]';
-const TEXT = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"]';
+const INTERACTIVE = 'a[href], button, [role="button"], summary, select, label, input, textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"], [data-cursor]';
+const TEXT = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="color"]):not([type="image"]):not([type="hidden"]), textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]';
 
 export type CursorState = "idle" | "link" | "card" | "text";
 
@@ -19,9 +19,9 @@ export function cursorStateFor(target: EventTarget | null): CursorState {
   const el = (target instanceof Element ? target : null)?.closest(INTERACTIVE) as HTMLElement | null;
   if (!el) return "idle";
   const explicit = el.getAttribute("data-cursor");
+  if (el.matches(":disabled, [aria-disabled='true']")) return "idle";     // disabled controls never look interactive, whatever their type
   if (explicit === "card" || explicit === "link" || explicit === "text") return explicit;
   if (el.matches(TEXT)) return "text";
-  if (el.matches(":disabled, [aria-disabled='true']")) return "idle";
   return "link";
 }
 
@@ -86,6 +86,8 @@ function CursorLayer() {
     };
     const onDown = (e: PointerEvent) => { if (e.pointerType === "mouse") r.dataset.down = "1"; else { html.classList.remove("custom-cursor"); show(false); } };
     const onUp = () => { r.dataset.down = "0"; };
+    const onAbort = () => { r.dataset.down = "0"; };                       // cancelled gestures (drag-and-drop, context menu) never send pointerup
+    const onBlur = () => { r.dataset.down = "0"; show(false); };             // alt-tab / focus moved to another window: do not leave a frozen dot behind
     const onLeave = (e: MouseEvent) => { if (!e.relatedTarget) show(false); };
     const onEnter = () => { if (html.classList.contains("custom-cursor")) show(true); };
     const onVis = () => { if (!document.hidden && awake === false) wake(); };
@@ -94,6 +96,10 @@ function CursorLayer() {
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("pointercancel", onAbort, { passive: true });
+    window.addEventListener("dragend", onAbort);
+    window.addEventListener("contextmenu", onAbort);
+    window.addEventListener("blur", onBlur);
     document.addEventListener("mouseout", onLeave);
     document.addEventListener("mouseover", onEnter);
     document.addEventListener("visibilitychange", onVis);
@@ -102,6 +108,10 @@ function CursorLayer() {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onAbort);
+      window.removeEventListener("dragend", onAbort);
+      window.removeEventListener("contextmenu", onAbort);
+      window.removeEventListener("blur", onBlur);
       document.removeEventListener("mouseout", onLeave);
       document.removeEventListener("mouseover", onEnter);
       document.removeEventListener("visibilitychange", onVis);
@@ -110,7 +120,7 @@ function CursorLayer() {
   }, []);
 
   return (
-    <div ref={root} className="cursor-root" aria-hidden="true" data-testid="custom-cursor" style={{ pointerEvents: "none" }}>
+    <div ref={root} className="cursor-root" aria-hidden="true" data-testid="custom-cursor" data-hidden="1" data-state="idle" data-down="0" style={{ pointerEvents: "none" }}>
       <div ref={ring} className="cursor-layer" style={{ pointerEvents: "none" }}><i className="cursor-ring" /></div>
       <div ref={dot} className="cursor-layer" style={{ pointerEvents: "none" }}><i className="cursor-dot" /></div>
     </div>

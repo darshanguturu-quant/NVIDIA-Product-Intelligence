@@ -5,8 +5,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
 class ApiError(Exception):
-    def __init__(self, status: int, code: str, message: str, details: object | None = None):
-        self.status, self.code, self.message, self.details = status, code, message, details
+    def __init__(self, status: int, code: str, message: str, details: object | None = None, headers: dict[str, str] | None = None):
+        self.status, self.code, self.message, self.details, self.headers = status, code, message, details, headers
 
 
 class CatalogError(Exception):
@@ -23,7 +23,7 @@ def _body(code: str, message: str, details: object | None = None) -> dict:
 def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def _api(_: Request, e: ApiError):
-        return JSONResponse(_body(e.code, e.message, e.details), status_code=e.status)
+        return JSONResponse(_body(e.code, e.message, e.details), status_code=e.status, headers=e.headers)
 
     @app.exception_handler(RequestValidationError)
     async def _val(_: Request, e: RequestValidationError):

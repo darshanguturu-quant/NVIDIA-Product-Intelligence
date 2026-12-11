@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 
 _N = r"-?\d[\d,]*(?:\.\d+)?"
-_RANGE = re.compile(rf"(?P<lo>{_N})\s*–\s*(?P<hi>{_N})\s*(?P<unit>[^\d\s][^\s,;]*)?")
+_RANGE = re.compile(rf"(?P<lo>{_N})\s*[\u2013\u2014-]\s*(?P<hi>{_N})\s*(?P<unit>[^\d\s][^\s,;]*)?")   # en dash, em dash or hyphen between two numbers
 _SINGLE = re.compile(rf"(?P<n>{_N})\s*(?P<unit>[^\d\s][^\s,;]*)?")
 _PRECISION = re.compile(r"\b(INT8|INT4|FP4|FP8|FP16|BF16|FP32)\b", re.I)
 
@@ -21,17 +21,23 @@ def _f(s: str) -> float:
     return float(s.replace(",", ""))
 
 
+def _unit(u: str | None) -> str | None:
+    u = (u or "").rstrip(".,;:)")
+    return u or None
+
+
 def parse_quantity(text: str | None) -> Quantity | None:
     """'16 GB' -> 16 GB; '10–25 W' -> 10..25 W; '-25 °C' -> -25 °C. None if no number."""
     if not text:
         return None
+    text = text.replace("\u2212", "-")                      # unicode minus -> ASCII (otherwise "\u221225 \u00b0C" would parse as +25)
     m = _RANGE.search(text)
     if m:
-        return Quantity(_f(m["lo"]), _f(m["hi"]), (m["unit"] or None))
+        return Quantity(_f(m["lo"]), _f(m["hi"]), _unit(m["unit"]))
     m = _SINGLE.search(text)
     if m:
         v = _f(m["n"])
-        return Quantity(v, v, (m["unit"] or None))
+        return Quantity(v, v, _unit(m["unit"]))
     return None
 
 

@@ -147,7 +147,7 @@ cd frontend
 npm install
 npm run dev            # http://localhost:5173
 ```
-Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 61 tests).
+Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 93 tests).
 Set `VITE_BACKEND_URL` to point the dev proxy at a different backend (default `http://127.0.0.1:8000`).
 
 | Page | Route | Backend |
@@ -175,7 +175,7 @@ python scripts/check_groq.py                      # verifies the key AND that GR
 cd backend && uvicorn app.main:app --port 8000    # terminal 1
 cd frontend && npm install && npm run dev         # terminal 2 -> http://localhost:5173
 ```
-Tests: `python -m pytest` (backend, 147) and `cd frontend && npm test` (61). Neither calls Groq.
+Tests: `python -m pytest` (backend + catalog + audit regressions, 178) and `cd frontend && npm test` (93). `pip install -r requirements-dev.txt` installs everything the suite and scripts need; the PDF-vs-catalog tests skip themselves when `datasheets/*.pdf` (git-ignored) are absent. Neither calls Groq.
 Real-Groq demo recording (needs the backend running with a valid key; both refuse to record otherwise):
 `python scripts/live_demo.py [--burst 12]` (API level, writes `docs/live_demo_results.{json,md}`) and
 `cd frontend && npm run e2e:live` (drives the React UI, writes `docs/live_demo_ui.json` + screenshots).
@@ -337,9 +337,9 @@ Other real-API error paths verified earlier: invalid key -> `LLM_AUTH_FAILED` (H
 The UI's 429 countdown/retry was tested with a mock only; it was not triggered in the live UI run.
 
 ### D. Frontend and tests
-- Frontend: `npm test` **61 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
+- Frontend: `npm test` **93 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
 - Cursor: 27 real-browser checks passed (dot + ring only, small sizes, subtle hover scaling, input/typing/scroll/selection unaffected, touch and reduced-motion untouched, ~61 fps while moving, loop sleeps at rest).
-- Backend: `python -m pytest` **147 passed** (mocked LLM; none of these call Groq).
+- Backend: `python -m pytest` **178 passed** (mocked LLM; none of these call Groq).
 
 ### E. Remaining limitations
 - LLM-wording variance: roughly 2 of 5 live UI answers needed the catalog-value fallback; the strict verifier trades prose quality for traceability.
@@ -347,3 +347,36 @@ The UI's 429 countdown/retry was tested with a mock only; it was not triggered i
 - The free Groq tier rate-limits aggressively (two calls per question); keep >=30 s between scripted questions. A 429 burst test (`--burst`) was not run to avoid exhausting the daily quota.
 - The grounding checks verify numbers, citations and unconfirmed-product handling; they cannot judge the quality of explanatory prose.
 - Datasheet PDFs are not committed (git-ignored); the "Open datasheet" links work only where `datasheets/` exists next to the backend.
+
+## Full code audit (all layers) - what was found and fixed
+Three independent read-only reviewers audited the backend, the frontend app code and the 3D/cursor/tooling code; every report was checked against the
+code before being acted on, and each confirmed defect now has a regression test (`tests/test_audit_regressions.py`, `frontend/src/test/audit.test.tsx`).
+Highlights (all fixed):
+- **Grounding verifier hardened.** A number from the question or from a product name could launder a wrong value (`"16 GB [fact: 64 GB]"` passed); units, the
+  product named in a sentence, bare-newline bullets, an over-broad "hedge" list, citation-after-period and comma-grouped numbers are now handled.
+  Non-text model answers are rejected instead of stringified.
+- **Wrong-product substitution.** A fuzzy name match answered "Jetson Orin NX 8GB" with the 16GB module's specs; it now asks "did you mean ...?".
+- **Rankings** included UNVERIFIED products, mixed Base and Super figures, and mixed modules with complete systems without saying so; now unverified
+  products are excluded and reported, `mode` is honoured, Super rows are labelled, and mixed categories get an explicit limitation. Truncated comparisons say so.
+- **UI honesty.** "Include unverified" showed unverified products with green "why this matched" ticks; assistant candidate lists mixed confirmed and unverified
+  products and "Compare these" took them all; the recommendation form dropped constraints the assistant had extracted (and turned "below" into "at or below").
+- **Robustness.** Corrupt/oversized localStorage no longer blanks the app (error boundary + validation + quota fallback); SSE parsing handles CRLF, split chunks,
+  U+2028/9 and mid-stream drops; an interrupted question leaves a visible note; IME Enter no longer sends; the compare table dims while reloading; the Compare URL race
+  is gone; invented 30 s retry countdown removed; catalog load validates duplicate ids, severities and page numbers.
+- **3D / cursor.** A regression of mine had removed the environment map (`scene.environment` was never set), leaving the metals dark - restored; the poster now
+  fades out only after real frames are rendered; a lost GPU context falls back to the poster; hidden hero copy/legend are no longer clickable or focusable;
+  textures are shared and disposed; adaptive resolution ignores one-off hitches; WebGL2 (not WebGL1) is required; the cursor handles cancelled gestures, window blur,
+  disabled and non-text inputs, `contenteditable`, and no longer flashes at the top-left.
+- **Smaller:** Retry-After header on 429s, a concurrency guard on the assistant, `/api/health` no longer reveals the server path, punctuation-only searches no longer
+  match everything, `GET /api/products` no longer returns an empty criteria object per product, `POST /api/recommend` rejects requirement sets that select nothing,
+  light-theme text contrast (`--subtle`, gradient headline), `shadow-pop` defined, hover lift restored on staggered cards.
+
+**Live re-check after the audit (real Groq, `openai/gpt-oss-120b`; raw output in `docs/runs/live_run4_post_audit.*`).** The stricter verifier was run on the five demo
+questions: 4 of 5 verified; the comparison fell back to catalog values because the datasheet writes dimensions as `100x87mm` while the model wrote `100×87 mm` - a
+verifier false-negative that was fixed (numbers glued to letters in catalog text are now read) and given a regression test. Re-asking the comparison 3 times afterwards
+gave 2 verified and 1 template fallback (a multi-figure sentence whose power range was not cited to the power fact). The stricter rules therefore trade some prose polish for
+traceability; a fallback answer is always correct, just plainer.
+
+Known limitations that remain: the assistant's explanatory prose is verified for numbers, units, products and citations but not for the quality of comparative wording;
+a few flags attached to a summary-only value are shown as product-level notes (not on a specific spec row); `-25 -20 °C`-style free text is not parsed as a range; software-GL
+detection depends on the browser reporting a performance caveat (a browser forced onto SwiftShader still runs the 3D hero, slowly).

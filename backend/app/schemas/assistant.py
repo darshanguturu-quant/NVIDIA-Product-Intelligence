@@ -46,6 +46,7 @@ class ChatResponse(BaseModel):
     answer: str = Field(description="Markdown: answer with [n] citations, then Limitations and Sources")
     intent: str
     products: list[ProductSummary] = []
+    product_statuses: dict[str, Literal["CONFIRMED", "UNVERIFIED", "NOT_MET"]] = Field({}, description="product_id -> status for filter/recommend answers; products absent from this map carry no requirement")
     sources: list[Citation] = []
     limitations: list[str] = []
     grounding: Grounding

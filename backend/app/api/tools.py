@@ -4,7 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 
-from app.api.deps import get_catalog, require_product
+from app.api.deps import get_catalog
 from app.core.errors import ApiError
 from app.schemas.query import FEATURES
 from app.schemas.results import (CompareRequest, CompareResponse, RecommendRequest, RecommendResponse,
@@ -87,5 +87,5 @@ def filters_meta(catalog: Catalog = Depends(get_catalog)):
 
 @router.get("/health", tags=["meta"], summary="Service and catalog status")
 def health(catalog: Catalog = Depends(get_catalog)):
-    return {"status": "ok", "catalog": {"path": str(catalog.source), "products": len(catalog.products),
+    return {"status": "ok", "catalog": {"file": catalog.source.name, "products": len(catalog.products),
                                          "specifications": catalog.spec_count, "flags": len(catalog.flags)}}

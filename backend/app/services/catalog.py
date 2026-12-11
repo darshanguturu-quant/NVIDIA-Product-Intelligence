@@ -28,6 +28,16 @@ def _sheet(wb, name: str) -> list[dict]:
     return [dict(zip(head, r)) for r in ws.iter_rows(min_row=2, values_only=True) if any(v is not None for v in r)]
 
 
+def _page(v, what: str) -> int:
+    try:
+        n = int(v)
+    except (TypeError, ValueError) as e:
+        raise CatalogError(f"{what}: page {v!r} is not a number") from e
+    if n < 1:
+        raise CatalogError(f"{what}: page must be >= 1")
+    return n
+
+
 def _s(v) -> str | None:
     return None if v is None or str(v).strip() == "" else str(v)
 
@@ -67,8 +77,12 @@ class Catalog:
         for r in _sheet(wb, "Flags"):
             if r["product_id"] not in products:
                 raise CatalogError(f"Flag {r['flag_id']} references unknown product {r['product_id']}")
+            if r["severity"] not in ("CONFLICT", "AMBIGUOUS", "INFO"):
+                raise CatalogError(f"Flag {r['flag_id']} has invalid severity {r['severity']!r}")
+            if r["flag_id"] in flags:
+                raise CatalogError(f"Duplicate flag_id {r['flag_id']}")
             f = Flag(r["flag_id"], r["product_id"], r["severity"], r["kind"], _s(r["attribute"]),
-                     r["message"], r["source_pdf"], int(r["page"]))
+                     r["message"], r["source_pdf"], _page(r["page"], r["flag_id"]))
             flags[f.flag_id] = f
             products[f.product_id].flags.append(f)
         for r in _sheet(wb, "Specifications"):
@@ -79,8 +93,10 @@ class Catalog:
             bad = [i for i in ids if i not in flags]
             if bad:
                 raise CatalogError(f"Spec {r['spec_id']} references unknown flags {bad}")
+            if any(r["spec_id"] == x.spec_id for x in products[pid].specs) or (products[pid].summary and products[pid].summary.spec_id == r["spec_id"]):
+                raise CatalogError(f"Duplicate spec_id {r['spec_id']}")
             s = Spec(r["spec_id"], pid, r["spec_type"], r["attribute"], _s(r["value"]),
-                     r["source_pdf"], int(r["page"]), ids)
+                     r["source_pdf"], _page(r["page"], r["spec_id"]), ids)
             if s.spec_type == SUMMARY_TYPE:
                 products[pid].summary = s
             else:

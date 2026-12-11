@@ -6,7 +6,8 @@ import type { ChatError as E } from "@/hooks/useConversations";
 
 /** Chat failures: the assistant needs Groq, but the deterministic pages keep working. */
 export function ChatError({ e, onRetry }: { e: E; onRetry: () => void }) {
-  const [left, setLeft] = useState(() => (e.code === "LLM_RATE_LIMITED" ? Math.ceil(e.retryAfter ?? 30) : 0));
+  const total = e.code === "LLM_RATE_LIMITED" && e.retryAfter ? Math.ceil(e.retryAfter) : 0;   // only count down when the backend gave a real figure
+  const [left, setLeft] = useState(total);
   useEffect(() => {
     if (left <= 0) return;
     const t = setTimeout(() => setLeft((s) => s - 1), 1000);
@@ -25,8 +26,8 @@ export function ChatError({ e, onRetry }: { e: E; onRetry: () => void }) {
       <p className="mt-1.5 text-fg/90">{e.message}</p>
       {rate && (
         <div className="mt-3">
-          <div className="h-1 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-warn transition-all duration-1000 ease-linear" style={{ width: `${Math.min(100, (left / Math.max(1, Math.ceil(e.retryAfter ?? 30))) * 100)}%` }} /></div>
-          <p className="mt-1.5 text-xs text-muted">{left > 0 ? `You can retry in ${left}s.` : "You can retry now."} Free Groq accounts limit how many requests and tokens can be used per minute.</p>
+          {total > 0 && <div className="h-1 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-warn transition-all duration-1000 ease-linear" style={{ width: `${Math.min(100, (left / total) * 100)}%` }} /></div>}
+          <p className="mt-1.5 text-xs text-muted">{total === 0 ? "Please try again shortly." : left > 0 ? `You can retry in ${left}s.` : "You can retry now."} Free Groq accounts limit how many requests and tokens can be used per minute.</p>
         </div>
       )}
       <p className="mt-2 text-xs text-muted">No answer was generated — nothing was guessed. Error code: <code>{e.code}</code></p>

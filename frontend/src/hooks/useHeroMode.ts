@@ -3,10 +3,14 @@ import { useEffect, useState } from "react";
 export type HeroMode = "3d" | "static";
 export interface HeroModeInfo { mode: HeroMode; reason: "ok" | "small-screen" | "reduced-motion" | "no-webgl" | "touch" }
 
+/** three.js r169 needs WebGL2. Software renderers (major performance caveat) are rejected: they run the scene at ~1-2 fps. */
 export function hasWebGL(): boolean {
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    const gl = c.getContext("webgl2", { failIfMajorPerformanceCaveat: true }) as WebGL2RenderingContext | null;
+    if (!gl) return false;
+    gl.getExtension?.("WEBGL_lose_context")?.loseContext?.();   // do not leak a context just for feature detection
+    return true;
   } catch { return false; }
 }
 

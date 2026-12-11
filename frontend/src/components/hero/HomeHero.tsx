@@ -23,6 +23,7 @@ export function HomeHero({ stats }: { stats?: { products: number; specifications
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(true);
   const [layer, setLayer] = useState(0);
+  const [phase, setPhase] = useState({ copy: true, legend: false });   // what is actually visible (and therefore focusable/clickable) at this scroll position
   const section = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const snapshotP = import.meta.env.DEV ? Number(new URLSearchParams(location.search).get("poster")) || null : null; // dev-only: capture the poster
@@ -40,11 +41,13 @@ export function HomeHero({ stats }: { stats?: { products: number; specifications
       const p = scrollProgress(r.top, r.height, window.innerHeight);
       progress.current = p; el.style.setProperty("--p", p.toFixed(4));
       const idx = activeLayerIndex(p); setLayer((l) => (l === idx ? l : idx));
+      const copy = p < 0.5, legend = p > 0.4;
+      setPhase((s0) => (s0.copy === copy && s0.legend === legend ? s0 : { copy, legend }));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); setReady(false); setVisible(true); progress.current = 0; };   // leaving 3D mode: the poster must cover the next scene
   }, [is3d]);
 
   // render only while on screen and the tab is visible
@@ -59,10 +62,10 @@ export function HomeHero({ stats }: { stats?: { products: number; specifications
   }, [is3d]);
 
   const onReady = useCallback(() => setReady(true), []);
-  const onError = useCallback(() => setFailed(true), []);
+  const onError = useCallback(() => setFailed(true), []);   // render crash or lost GPU context -> static poster
 
   const copy = (
-    <div className="relative z-10 max-w-xl" style={is3d ? { opacity: "clamp(0, calc(1.6 - var(--p, 0) * 3.2), 1)", transform: "translate3d(calc(var(--p, 0) * -48px), 0, 0)" } as React.CSSProperties : undefined}>
+    <div className="relative z-10 max-w-xl" style={is3d ? { opacity: "clamp(0, calc(1.6 - var(--p, 0) * 3.2), 1)", transform: "translate3d(calc(var(--p, 0) * -48px), 0, 0)", visibility: phase.copy ? "visible" : "hidden" } as React.CSSProperties : undefined}>
       <p className="eyebrow mb-4 animate-fade-up">Industrial edge AI · Jetson &amp; IGX</p>
       <h1 className="animate-fade-up text-[2.6rem] font-semibold leading-[1.04] tracking-tight [animation-delay:60ms] sm:text-6xl">
         Choose edge-AI hardware <span className="text-gradient">you can prove.</span>
@@ -80,7 +83,12 @@ export function HomeHero({ stats }: { stats?: { products: number; specifications
     </div>
   );
 
-  const scrim = <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-[5] hidden w-[62%] bg-gradient-to-r from-bg via-bg/80 to-transparent lg:block" />;
+  const scrim = (
+    <>
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-[5] hidden w-[62%] bg-gradient-to-r from-bg via-bg/80 to-transparent lg:block" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[62%] bg-gradient-to-b from-bg via-bg/80 to-transparent lg:hidden" />
+    </>
+  );
 
   if (!is3d) {
     return (
@@ -97,17 +105,17 @@ export function HomeHero({ stats }: { stats?: { products: number; specifications
 
   return (
     <section ref={section} data-testid="hero-3d" data-mode="3d" className="relative h-[250vh]" style={{ "--p": 0 } as React.CSSProperties}>
-      <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden border-b border-line">
+      <div className="sticky top-[65px] h-[calc(100svh-65px)] overflow-hidden border-b border-line">
         <div aria-hidden className="aurora absolute inset-x-0 top-0 h-80" />
         <CircuitBackground className="opacity-90 [mask-image:radial-gradient(ellipse_90%_90%_at_60%_45%,#000_20%,transparent_85%)]" />
         {scrim}
         {/* 3D stage: poster first (no layout shift), cross-fades to the live scene once the first frame is ready */}
         <div className="absolute inset-x-0 bottom-0 z-[1] h-[52%] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[68%]">
-          <div className={clsx("absolute inset-0 flex items-center justify-center transition-opacity duration-700", ready ? "opacity-0" : "opacity-100")}><ChipPoster className="w-full max-w-2xl" float={false} /></div>
-          <div className={clsx("absolute inset-0 transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")} data-testid="hero-canvas">
+          <div aria-hidden={ready} className={clsx("absolute inset-0 flex items-center justify-center transition-opacity duration-700", ready ? "opacity-0" : "opacity-100")}><ChipPoster className="w-full max-w-2xl" float={false} /></div>
+          <div aria-hidden className={clsx("absolute inset-0 transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")} data-testid="hero-canvas">
             <SceneBoundary onError={onError}>
               <Suspense fallback={null}>
-                <ChipScene progress={progress} active={visible || !!snapshotP} onReady={onReady} snapshot={snapshotP ? { p: snapshotP } : undefined} />
+                <ChipScene progress={progress} active={visible || !!snapshotP} onReady={onReady} onLost={onError} snapshot={snapshotP ? { p: snapshotP } : undefined} />
               </Suspense>
             </SceneBoundary>
           </div>
@@ -115,7 +123,7 @@ export function HomeHero({ stats }: { stats?: { products: number; specifications
         <div className="relative z-10 mx-auto flex h-full max-w-7xl items-start px-4 pt-10 sm:px-6 lg:items-center lg:pt-0">{copy}</div>
 
         {/* module anatomy: appears as the stack opens */}
-        <aside aria-label="Module layers" className="absolute left-8 top-1/2 z-10 hidden w-64 -translate-y-1/2 lg:block" style={{ opacity: "clamp(0, calc((var(--p, 0) - 0.4) * 5), 1)" } as React.CSSProperties}>
+        <aside aria-label="Module layers" className="pointer-events-none absolute left-8 top-1/2 z-10 hidden w-64 -translate-y-1/2 lg:block" style={{ opacity: "clamp(0, calc((var(--p, 0) - 0.4) * 5), 1)", visibility: phase.legend ? "visible" : "hidden" } as React.CSSProperties}>
           <p className="label">Module anatomy</p>
           <ol className="space-y-1.5">
             {LAYERS.map((l, i) => (

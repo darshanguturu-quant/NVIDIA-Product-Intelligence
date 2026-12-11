@@ -7,13 +7,14 @@ export function answerBody(answer: string): string {
 }
 
 /** Inline: **bold** and [n] citation markers. */
-export function renderInline(text: string, onCite?: (n: number) => void): ReactNode[] {
+export function renderInline(text: string, onCite?: (n: number) => void, valid?: Set<number>): ReactNode[] {
   const out: ReactNode[] = [];
   const re = /\*\*(.+?)\*\*|\[(\d{1,2})\]/g;
   let last = 0, m: RegExpExecArray | null, k = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    if (m[1] !== undefined) out.push(<strong key={k++} className="font-semibold text-fg">{m[1]}</strong>);
+    if (m[1] !== undefined) out.push(<strong key={k++} className="font-semibold text-fg">{renderInline(m[1], onCite, valid)}</strong>);
+    else if (valid && !valid.has(Number(m[2]))) out.push(m[0]);          // "[7]" with no matching source stays plain text
     else {
       const n = Number(m[2]);
       out.push(
@@ -27,12 +28,12 @@ export function renderInline(text: string, onCite?: (n: number) => void): ReactN
   return out;
 }
 
-export function Markdownish({ text, onCite }: { text: string; onCite?: (n: number) => void }) {
+export function Markdownish({ text, onCite, valid }: { text: string; onCite?: (n: number) => void; valid?: Set<number> }) {
   const blocks: ReactNode[] = [];
   let list: string[] = [];
   const flush = () => {
     if (list.length) {
-      blocks.push(<ul key={blocks.length} className="my-2 list-disc space-y-1 pl-5 marker:text-accent">{list.map((l, i) => <li key={i}>{renderInline(l, onCite)}</li>)}</ul>);
+      blocks.push(<ul key={blocks.length} className="my-2 list-disc space-y-1 pl-5 marker:text-accent">{list.map((l, i) => <li key={i}>{renderInline(l, onCite, valid)}</li>)}</ul>);
       list = [];
     }
   };
@@ -40,7 +41,7 @@ export function Markdownish({ text, onCite }: { text: string; onCite?: (n: numbe
     const b = line.match(/^\s*[-*]\s+(.*)$/);
     if (b) { list.push(b[1]); continue; }
     flush();
-    if (line.trim()) blocks.push(<p key={blocks.length} className="my-2">{renderInline(line, onCite)}</p>);
+    if (line.trim()) blocks.push(<p key={blocks.length} className="my-2">{renderInline(line, onCite, valid)}</p>);
   }
   flush();
   return <div className="text-[15px] leading-7 text-fg/90">{blocks}</div>;

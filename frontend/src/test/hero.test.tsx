@@ -1,4 +1,5 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
+import { useEffect } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildTraces } from "@/components/hero/CircuitBackground";
@@ -6,10 +7,11 @@ import { EXPLODE_Y, LAYERS, activeLayerIndex, cameraAt, explodeAmount, scrollPro
 import { mockFetch } from "./utils";
 
 // The real scene needs WebGL; the page logic is what is under test, so stand in for the lazy 3D chunk.
-let sceneMode: "ok" | "throw" = "ok";
+let sceneMode: "ok" | "throw" | "lost" = "ok";
 vi.mock("@/components/hero/ChipScene", () => ({
-  default: ({ active }: { active: boolean }) => {
+  default: ({ active, onLost }: { active: boolean; onLost?: () => void }) => {
     if (sceneMode === "throw") throw new Error("WebGL context lost");
+    useEffect(() => { if (sceneMode === "lost") onLost?.(); }, [onLost]);       // a lost GPU context throws nothing; the scene reports it
     return <div data-testid="fake-scene" data-active={String(active)} />;
   },
 }));
@@ -102,7 +104,8 @@ describe("home hero modes", () => {
     await home();
     expect(await screen.findByTestId("hero-3d")).toHaveAttribute("data-mode", "3d");
     expect(await screen.findByTestId("fake-scene")).toBeInTheDocument();
-    expect(screen.getByRole("complementary", { name: "Module layers" })).toBeInTheDocument();
+    const legend = document.querySelector<HTMLElement>('aside[aria-label="Module layers"]')!;
+    expect(legend).toHaveStyle({ visibility: "hidden" });          // not focusable / announced until it is actually visible
     expect(screen.getByTestId("circuit-bg").querySelectorAll(".circuit-pulse").length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: /Ask the AI assistant/ })).toBeInTheDocument();
   });
@@ -129,7 +132,9 @@ describe("home hero modes", () => {
     act(() => { window.dispatchEvent(new Event("scroll")); });
     flush();
     expect(Number(hero.style.getPropertyValue("--p"))).toBe(1);
-    expect(screen.getByRole("complementary", { name: "Module layers" })).toHaveTextContent("LPDDR memory, flash, power passives, board connector");
+    const legend = screen.getByRole("complementary", { name: "Module layers" });         // now visible, so it is in the accessibility tree
+    expect(legend).toHaveTextContent("LPDDR memory, flash, power passives, board connector");
+    expect(screen.getByRole("heading", { level: 1, hidden: true }).closest("div[style]")).toHaveStyle({ visibility: "hidden" });   // faded-out headline/CTAs are not focusable or clickable
     vi.unstubAllGlobals();
   });
 
@@ -139,6 +144,13 @@ describe("home hero modes", () => {
     await home();
     await waitFor(() => expect(screen.getByTestId("hero-static")).toHaveAttribute("data-reason", "scene-error"));
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+  });
+
+  it("falls back to the poster when the GPU context is lost (nothing throws)", async () => {
+    env({}); sceneMode = "lost";
+    await home();
+    await waitFor(() => expect(screen.getByTestId("hero-static")).toHaveAttribute("data-reason", "scene-error"));
+    expect(screen.queryByTestId("hero-3d")).toBeNull();
   });
 
   it("links to the four product areas and keeps working if the backend stats are unavailable", async () => {

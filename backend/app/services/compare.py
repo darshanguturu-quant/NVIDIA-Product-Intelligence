@@ -35,8 +35,11 @@ def compare(catalog: Catalog, products: list[Product], attributes: list[str] | N
         for s in p.specs:
             if (s.spec_type, s.attribute) not in order:
                 order.append((s.spec_type, s.attribute))
+    unknown_attrs: list[str] = []
     if attributes:
         wanted = {norm_text(a) for a in attributes}
+        have = {norm_text(o[1]) for o in order}
+        unknown_attrs = [a for a in attributes if norm_text(a) not in have]
         order = [o for o in order if norm_text(o[1]) in wanted]
     rows: list[CompareRow] = []
     for spec_type, attr in order:
@@ -53,7 +56,7 @@ def compare(catalog: Catalog, products: list[Product], attributes: list[str] | N
         if attr in FIGURE_ATTRS and len(present) > 1:
             bases = {c.product_id: _basis_key(next(p for p in products if p.product_id == c.product_id), attr)
                      for c in present}
-            sig = {(b.precision, b.sparsity, b.mode) for b in bases.values() if b}
+            sig = {(b.precision, b.sparsity, b.mode == "super") for b in bases.values() if b}   # unlabelled and "Base" are the same; only Super differs
             unknown = [pid for pid, b in bases.items() if not b or b.precision is None
                        or (FIGURE_ATTRS[attr][0] != "FP32_TFLOPS" and b.sparsity is None)]
             if len(sig) > 1 or unknown:
@@ -75,6 +78,8 @@ def compare(catalog: Catalog, products: list[Product], attributes: list[str] | N
         rows = [r for r in rows if r.differs]
 
     warnings: list[str] = []
+    if unknown_attrs:
+        warnings.append("Not found in any compared product (ignored): " + ", ".join(unknown_attrs) + ".")
     cats = {p.category for p in products}
     if len(cats) > 1:
         warnings.append("Products belong to different categories ("

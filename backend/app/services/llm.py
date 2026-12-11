@@ -87,7 +87,8 @@ class GroqLLM:
     def complete(self, messages, *, json_mode=True, max_tokens=1500):
         last: LLMError | None = None
         use_json = json_mode
-        for attempt in range(self.max_attempts):
+        attempt = 0
+        while attempt < self.max_attempts:   # parameter fallbacks below `continue` without consuming an attempt
             try:
                 kw = dict(model=self.model, messages=messages, temperature=0, max_completion_tokens=max_tokens)
                 if use_json:
@@ -119,6 +120,7 @@ class GroqLLM:
                 if last.kind == "rate_limited" and (last.retry_after or 0) > 25:
                     break  # long wait: surface to the client instead of blocking the request
                 time.sleep(wait)
+            attempt += 1
         raise last or LLMError("service_error", "Groq call failed.")
 
     def list_models(self) -> list[str]:

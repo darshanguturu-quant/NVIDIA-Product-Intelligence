@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
@@ -63,8 +63,8 @@ class SourcesResponse(BaseModel):
 
 
 class CompareRequest(BaseModel):
-    product_ids: list[str] = Field(min_length=2, max_length=6)
-    attributes: list[str] | None = Field(None, description="Restrict to these attribute names")
+    product_ids: list[Annotated[str, Field(max_length=120)]] = Field(min_length=2, max_length=6)
+    attributes: list[Annotated[str, Field(max_length=120)]] | None = Field(None, max_length=50, description="Restrict to these attribute names")
     differences_only: bool = False
 
 

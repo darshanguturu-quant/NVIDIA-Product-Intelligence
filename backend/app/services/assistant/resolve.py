@@ -43,7 +43,10 @@ def resolve_one(catalog: Catalog, mention: str) -> tuple[list[Product], bool]:
         return sub, False  # ambiguous: ask the user rather than guess
     best = difflib.get_close_matches(m, [_norm(p.name) for p in prods], n=1, cutoff=0.82)
     if best:
-        return [next(p for p in prods if _norm(p.name) == best[0])], True
+        cand = next(p for p in prods if _norm(p.name) == best[0])
+        digits = lambda t: {x for x in t.split() if any(c.isdigit() for c in x)}
+        # Same spelling up to a typo -> accept. A DIFFERENT capacity/size ("Orin NX 8GB" vs "16GB") is a different product: suggest, never substitute.
+        return [cand], digits(m) == digits(_norm(cand.name))
     return [], False
 
 

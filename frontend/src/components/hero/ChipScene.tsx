@@ -7,6 +7,8 @@ import { EXPLODE_Y, cameraAt, explodeAmount } from "@/lib/heroMath";
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/edge-ai-module.glb`;
 const GREEN = 0x76b900;
+/** Dev-friendly timing that leaves no entries behind in the performance buffer. */
+const timed = (name: string, start: number) => { try { performance.measure(name, { start, end: performance.now() }); performance.clearMeasures(name); } catch { /* ignore */ } };
 
 export interface SceneProps {
   /** Shared, mutable scroll progress (0..1). Written by the page, read every frame: no React re-renders while scrolling. */
@@ -14,6 +16,8 @@ export interface SceneProps {
   /** Render only while the hero is on screen and the tab is visible. */
   active: boolean;
   onReady?: () => void;
+  /** The GPU context was lost: the parent should fall back to the static poster. */
+  onLost?: () => void;
   /** Dev-only: freeze the pose and keep the drawing buffer so a transparent poster can be captured. */
   snapshot?: { p: number };
 }
@@ -72,11 +76,12 @@ function Module({ progress, onReady, onCompiled, snapshot }: Pick<SceneProps, "p
     const t0 = performance.now();
     const root = gltf.scene.clone(true);
     const pcb = drawBoard(11, "pcb"), die = drawBoard(29, "die");
-    performance.measure("hero:textures", { start: t0, end: performance.now() });
+    timed("hero:textures", t0);
+    const T = { pcbColor: tex(pcb.color), pcbEmis: tex(pcb.emissive), dieColor: tex(die.color), dieEmis: tex(die.emissive), shadow: radialShadow() };
     const mats: Record<string, THREE.Material> = {
-      pcb: new THREE.MeshStandardMaterial({ map: tex(pcb.color), emissive: GREEN, emissiveMap: tex(pcb.emissive), emissiveIntensity: 0.7, roughness: 0.6, metalness: 0.15 }),
-      soc_substrate: new THREE.MeshStandardMaterial({ color: 0x2a3b33, map: tex(pcb.color), emissive: GREEN, emissiveMap: tex(pcb.emissive), emissiveIntensity: 0.35, roughness: 0.5, metalness: 0.2 }),
-      die: new THREE.MeshPhysicalMaterial({ map: tex(die.color), emissive: GREEN, emissiveMap: tex(die.emissive), emissiveIntensity: 1.2, metalness: 0.85, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.25 }),
+      pcb: new THREE.MeshStandardMaterial({ map: T.pcbColor, emissive: GREEN, emissiveMap: T.pcbEmis, emissiveIntensity: 0.7, roughness: 0.6, metalness: 0.15 }),
+      soc_substrate: new THREE.MeshStandardMaterial({ color: 0x2a3b33, map: T.pcbColor, emissive: GREEN, emissiveMap: T.pcbEmis, emissiveIntensity: 0.35, roughness: 0.5, metalness: 0.2 }),
+      die: new THREE.MeshPhysicalMaterial({ map: T.dieColor, emissive: GREEN, emissiveMap: T.dieEmis, emissiveIntensity: 1.2, metalness: 0.85, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.25 }),
       ihs: new THREE.MeshStandardMaterial({ color: 0xb4bac0, metalness: 1, roughness: 0.38 }),
       heatsink: new THREE.MeshStandardMaterial({ color: 0xa3abb2, metalness: 0.9, roughness: 0.5 }),
       memory: new THREE.MeshPhysicalMaterial({ color: 0x0d0e10, metalness: 0.25, roughness: 0.38, clearcoat: 0.4 }),
@@ -99,37 +104,37 @@ function Module({ progress, onReady, onCompiled, snapshot }: Pick<SceneProps, "p
     for (let i = -6, n = 0; i <= 6; i++) for (let j = -6; j <= 6; j++) { mtx.makeTranslation(i * 0.105, 0, j * 0.105); ball.setMatrixAt(n++, mtx); }
     ball.name = "bga"; ball.position.set(-0.35, 0.078, 0); root.add(ball);
     parts.push({ mesh: ball, base: 0.078, off: EXPLODE_Y.bga, name: "bga" });
-    const shadowMat = new THREE.MeshBasicMaterial({ map: radialShadow(), transparent: true, depthWrite: false, opacity: 0.55 });
+    const shadowMat = new THREE.MeshBasicMaterial({ map: T.shadow, transparent: true, depthWrite: false, opacity: 0.55 });
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMat);
     shadow.rotation.x = -Math.PI / 2; shadow.position.y = -0.09; shadow.scale.set(7.4, 5.2, 1); shadow.visible = !snapshot; // the poster gets a CSS drop-shadow instead
-    return { root, parts, mats, shadow, disposables: [ball.geometry, shadow.geometry, shadowMat, ...Object.values(mats)] };
+    return { root, parts, mats, shadow, disposables: [ball, ball.geometry, shadow.geometry, shadowMat, ...Object.values(mats), ...Object.values(T)] as { dispose: () => void }[] };
   }, [gltf]);
 
   useEffect(() => () => built.disposables.forEach((d) => d.dispose()), [built]);
   // Compile every shader program with KHR_parallel_shader_compile BEFORE the first frame, so the main thread is never
   // blocked by synchronous program linking (the dominant cost on ANGLE/D3D11). Frames start only when this resolves.
   useEffect(() => {
-    let alive = true, raf = 0;
+    let alive = true;
     const t0 = performance.now();
     const done = () => {
       if (!alive) return;
-      performance.measure("hero:shader-compile", { start: t0, end: performance.now() });
-      onCompiled();                                   // frames start now ...
-      const t1 = performance.now();                   // ... and once a few have been painted the poster cross-fades out
-      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => { performance.measure("hero:first-frames", { start: t1, end: performance.now() }); onReady?.(); }); }); });
+      timed("hero:shader-compile", t0);
+      onCompiled();                                   // frames may start now; the poster fades out only after real frames (see useFrame below)
     };
     const compile = (gl as unknown as { compileAsync?: (o: THREE.Object3D, c: THREE.Camera, t?: THREE.Scene) => Promise<void> }).compileAsync;
     if (compile) compile.call(gl, scene, camera).then(done, done); else done();
-    return () => { alive = false; cancelAnimationFrame(raf); };
-  }, [gl, scene, camera, built, onCompiled, onReady]);
+    return () => { alive = false; };
+  }, [gl, scene, camera, built, onCompiled]);
   useEffect(() => {
     const mv = (e: PointerEvent) => { mouse.current.x = (e.clientX / window.innerWidth) * 2 - 1; mouse.current.y = (e.clientY / window.innerHeight) * 2 - 1; };
     window.addEventListener("pointermove", mv, { passive: true });
     return () => window.removeEventListener("pointermove", mv);
   }, []);
 
+  const painted = useRef({ n: 0, t0: performance.now() });
   useFrame((s, rawDt) => {
     const dt = Math.min(rawDt, 0.05), st = state.current, m = mouse.current;
+    if (painted.current.n < 3 && ++painted.current.n === 3) { timed("hero:first-frames", painted.current.t0); onReady?.(); }   // 3 frames really rendered -> cross-fade the poster out
     const target = snapshot ? snapshot.p : progress.current;
     st.p += (target - st.p) * (1 - Math.exp(-dt * 5));                      // smoothed scroll progress
     m.sx += (m.x - m.sx) * (1 - Math.exp(-dt * 3)); m.sy += (m.y - m.sy) * (1 - Math.exp(-dt * 3));
@@ -156,29 +161,38 @@ function Module({ progress, onReady, onCompiled, snapshot }: Pick<SceneProps, "p
   );
 }
 
-function Setup() {
+function Setup({ onLost }: { onLost?: () => void }) {
   const { gl, scene } = useThree();
   useEffect(() => {
     gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; gl.outputColorSpace = THREE.SRGBColorSpace;
     const t0 = performance.now();
     const pm = new THREE.PMREMGenerator(gl), env = new RoomEnvironment();
     const rt = pm.fromScene(env, 0.04);
-    performance.measure("hero:environment", { start: t0, end: performance.now() });
+    scene.environment = rt.texture; scene.environmentIntensity = 1.15;      // image-based lighting for the metals (set BEFORE shaders compile)
+    timed("hero:environment", t0);
     return () => { scene.environment = null; rt.dispose(); pm.dispose(); env.dispose(); };
   }, [gl, scene]);
-  // adaptive resolution: if frames are consistently slow, render fewer pixels instead of dropping frames
-  const acc = useRef({ t: 0, n: 0, level: 0 });
+  useEffect(() => { // a lost GPU context draws nothing and throws nothing: hand control back so the poster is shown again
+    const el = gl.domElement;
+    const lost = (e: Event) => { e.preventDefault(); onLost?.(); };
+    el.addEventListener("webglcontextlost", lost);
+    return () => el.removeEventListener("webglcontextlost", lost);
+  }, [gl, onLost]);
+  // adaptive resolution: if most frames are consistently slow, render fewer pixels (ignores one-off hitches and the warm-up frames)
+  const acc = useRef({ slow: 0, n: 0, level: 0, skip: 30 });
   useFrame((_, dt) => {
-    const a = acc.current; a.t += dt; a.n++;
+    const a = acc.current;
+    if (a.skip > 0) { a.skip--; return; }
+    a.n++; if (dt > 0.026) a.slow++;
     if (a.n >= 90) {
-      const avg = a.t / a.n; a.t = 0; a.n = 0;
-      if (avg > 0.026 && a.level < 2) { a.level++; gl.setPixelRatio(Math.max(0.75, gl.getPixelRatio() * 0.75)); }
+      const mostlySlow = a.slow / a.n > 0.6; a.slow = 0; a.n = 0;
+      if (mostlySlow && a.level < 2) { a.level++; gl.setPixelRatio(Math.max(0.75, gl.getPixelRatio() * 0.75)); }
     }
   });
   return null;
 }
 
-export default function ChipScene({ progress, active, onReady, snapshot }: SceneProps) {
+export default function ChipScene({ progress, active, onReady, onLost, snapshot }: SceneProps) {
   const [compiled, setCompiled] = useState(false);
   const onCompiled = useCallback(() => setCompiled(true), []);
   return (
@@ -190,7 +204,7 @@ export default function ChipScene({ progress, active, onReady, snapshot }: Scene
         if (snapshot) (window as unknown as { __heroSnapshot: () => string }).__heroSnapshot = () => gl.domElement.toDataURL("image/png"); }}
       style={{ background: "transparent" }}
     >
-      <Setup />
+      <Setup onLost={onLost} />
       <ambientLight intensity={0.25} />
       <directionalLight position={[4, 6, 3]} intensity={1.7} color={0xf2f6ff} />
       <pointLight position={[-3.2, 2.2, -2.6]} intensity={22} distance={12} decay={2} color={GREEN} />

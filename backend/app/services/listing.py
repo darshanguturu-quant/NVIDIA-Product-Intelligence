@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from app.models.domain import Product
-from app.schemas.query import ProductQuery
+from app.schemas.query import ProductQuery, QuerySpec
 from app.schemas.results import ProductList, UnverifiedItem
 from app.services import presenters as pr
 from app.services.catalog import Catalog
@@ -31,7 +31,8 @@ def run_query(catalog: Catalog, query: ProductQuery) -> ProductList:
     connectivity and more. Products are only returned when every requirement is MET; products the catalog
     cannot verify are listed in `unverified` (or returned when `include_unverified=true`)."""
     tokens = tokenize(query.q) if query.q else []
-    has_criteria = bool(query.active().keys() - {"q"})
+    # criteria = only the QuerySpec filter fields (sort/order/limit/offset/include_unverified/q are not requirements)
+    has_criteria = bool(QuerySpec.model_validate({k: v for k, v in query.model_dump(exclude_none=True).items() if k in QuerySpec.model_fields}).active())
     items: list[Product] = []
     scores: dict[str, float] = {}
     unverified: list[UnverifiedItem] = []

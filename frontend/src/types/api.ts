@@ -159,7 +159,7 @@ export interface Requirements {
 }
 export interface ProductQueryParams extends Requirements {
   q?: string;
-  sort?: "name" | "relevance" | "relevance" | "ai_tops" | "fp4_tflops" | "fp32_tflops" | "ram_gb" | "power_w";
+  sort?: "name" | "relevance" | "ai_tops" | "fp4_tflops" | "fp32_tflops" | "ram_gb" | "power_w";
   order?: "asc" | "desc";
   include_unverified?: boolean;
   limit?: number;
@@ -189,6 +189,8 @@ export interface ChatResponse {
   answer: string;
   intent: string;
   products: ProductSummary[];
+  /** product_id -> CONFIRMED | UNVERIFIED | NOT_MET for filter/recommend answers (absent = not applicable). */
+  product_statuses?: Record<string, "CONFIRMED" | "UNVERIFIED" | "NOT_MET">;
   sources: Citation[];
   limitations: string[];
   grounding: Grounding;
@@ -218,5 +220,5 @@ export interface MetaFilters {
 }
 export interface Health {
   status: string;
-  catalog: { path: string; products: number; specifications: number; flags: number };
+  catalog: { file: string; products: number; specifications: number; flags: number };
 }

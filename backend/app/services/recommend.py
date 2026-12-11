@@ -1,6 +1,7 @@
 """Rank products against structured requirements using the shared criteria engine."""
 from __future__ import annotations
 
+from app.core.errors import ApiError
 from app.models.domain import Product
 from app.schemas.query import QuerySpec
 from app.schemas.results import Recommendation, RecommendResponse
@@ -38,7 +39,10 @@ def recommend(catalog: Catalog, q: QuerySpec, limit: int, include_partial: bool)
     out = [Recommendation(rank=i, product=pr.summary(t[5]), fit=t[6], met=t[7], not_met=t[8], unverified=t[9],
                           caveats=t[10], explanation=_explain(t[5], t[6], t[7], t[8], t[9]))
            for i, t in enumerate(recs[:limit], start=1)]
-    labels = [r.label for r in evaluate(next(iter(catalog.products.values())), q)]
+    first = next(iter(catalog.products.values()), None)
+    labels = [r.label for r in evaluate(first, q)] if first else []
+    if not labels:
+        raise ApiError(422, "NO_REQUIREMENTS", "None of the given fields is a usable requirement (for example ai_metric alone, or mode, selects nothing).")
     notes = ["Specifications come only from the Excel catalog; precision/sparsity/mode distinctions are preserved "
              "and TOPS, FP4 TFLOPS and FP32 TFLOPS are never converted.",
              "UNVERIFIED means the catalog has no value to confirm the requirement - absence is not treated as 'No'."]

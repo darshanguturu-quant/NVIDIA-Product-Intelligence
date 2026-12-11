@@ -395,6 +395,11 @@
    ]
   }
  ],
+ "product_statuses": {
+  "Vecow_EAC_2100": "CONFIRMED",
+  "Aetina_AIB_MN33_S1": "UNVERIFIED",
+  "AI_Blox_Blox_MX1010_1": "UNVERIFIED"
+ },
  "sources": [
   {
    "n": 1,

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import logging
+import math
 import queue
 import threading
 
@@ -16,6 +18,8 @@ from app.services.catalog import Catalog
 from app.services.llm import LLM, LLMError, NullLLM
 
 router = APIRouter(prefix="/assistant", tags=["assistant"])
+log = logging.getLogger(__name__)
+_SLOTS = threading.BoundedSemaphore(4)   # each question can start up to ~6 Groq calls; bound the work one client can queue up
 
 _HTTP = {"not_configured": (503, "LLM_NOT_CONFIGURED"), "rate_limited": (429, "LLM_RATE_LIMITED"),
          "timeout": (504, "LLM_TIMEOUT"), "unreachable": (503, "LLM_UNREACHABLE"), "auth": (503, "LLM_AUTH_FAILED"),
@@ -27,17 +31,30 @@ def get_llm(request: Request) -> LLM:
     return request.app.state.llm
 
 
+def _llm_api_error(e: LLMError) -> ApiError:
+    status, code = _HTTP.get(e.kind, (503, "LLM_ERROR"))
+    headers = {"Retry-After": str(max(1, math.ceil(e.retry_after)))} if e.retry_after else None
+    return ApiError(status, code, e.message, {"retry_after_seconds": e.retry_after,
+                                              "deterministic_endpoints": ["/api/products", "/api/compare", "/api/recommend", "/api/search"]}, headers)
+
+
+_BUSY = ApiError(429, "ASSISTANT_BUSY", "The assistant is already handling several questions. Please retry in a few seconds.",
+                 {"retry_after_seconds": 3}, {"Retry-After": "3"})
+
+
 @router.post("/chat", response_model=ChatResponse, summary="Ask a natural-language product question")
 def chat(body: ChatRequest, catalog: Catalog = Depends(get_catalog), llm: LLM = Depends(get_llm)):
     """Groq interprets the question; every fact comes from the deterministic catalog services and is cited by
     datasheet file and page. If Groq is unavailable this returns a structured error - no answer is invented.
     The deterministic endpoints (/api/products, /api/compare, /api/recommend ...) keep working."""
+    if not _SLOTS.acquire(blocking=False):
+        raise _BUSY
     try:
         return run_chat(catalog, llm, body)
     except LLMError as e:
-        status, code = _HTTP.get(e.kind, (503, "LLM_ERROR"))
-        raise ApiError(status, code, e.message, {"retry_after_seconds": e.retry_after,
-                                                 "deterministic_endpoints": ["/api/products", "/api/compare", "/api/recommend", "/api/search"]})
+        raise _llm_api_error(e) from e
+    finally:
+        _SLOTS.release()
 
 
 @router.get("/status", response_model=AssistantStatus, summary="Is Groq configured and is the model available?")
@@ -68,15 +85,21 @@ def chat_stream(body: ChatRequest, catalog: Catalog = Depends(get_catalog), llm:
     q: queue.Queue = queue.Queue()
 
     def work():
+        if not _SLOTS.acquire(blocking=False):
+            q.put(("error", {"status": 429, "error": {"code": "ASSISTANT_BUSY", "message": _BUSY.message, "details": _BUSY.details}}))
+            q.put(None)
+            return
         try:
             res = run_chat(catalog, llm, body, on_stage=lambda s, st, d: q.put(("stage", {"stage": s, "status": st, "detail": d})))
             q.put(("result", res.model_dump(mode="json")))
         except LLMError as e:
-            status, code = _HTTP.get(e.kind, (503, "LLM_ERROR"))
-            q.put(("error", {"status": status, "error": {"code": code, "message": e.message, "details": {
-                "retry_after_seconds": e.retry_after, "deterministic_endpoints": ["/api/products", "/api/compare", "/api/recommend", "/api/search"]}}}))
-        except Exception:  # never leave the client hanging
+            ae = _llm_api_error(e)
+            q.put(("error", {"status": ae.status, "error": {"code": ae.code, "message": ae.message, "details": ae.details}}))
+        except Exception:  # never leave the client hanging, and never swallow the cause silently
+            log.exception("assistant stream failed")
             q.put(("error", {"status": 500, "error": {"code": "INTERNAL_ERROR", "message": "The assistant failed unexpectedly."}}))
+        finally:
+            _SLOTS.release()
         q.put(None)
 
     threading.Thread(target=work, daemon=True).start()

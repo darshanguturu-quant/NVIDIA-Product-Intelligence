@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { AlertTriangle, GitCompareArrows, Info, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CategoryBadge, FlagList, FlagMark, SourceChip } from "@/components/product/parts";
 import { Badge, Button, EmptyState, ErrorBanner, PageHeader, Skeleton } from "@/components/ui";
@@ -28,10 +28,10 @@ function Picker() {
         ))}
         {cmp.ids.length > 0 && <Button size="sm" variant="ghost" onClick={cmp.clear}>Clear all</Button>}
       </div>
-      <input className="input" aria-label="Find a product to add" placeholder={cmp.full ? `Maximum of ${MAX_COMPARE} products reached` : "Search products to add…"} value={q} disabled={cmp.full} onChange={(e) => setQ(e.target.value)} />
+      <input className="input" aria-label="Find a product to add" onKeyDown={(e) => { if (e.key === "Escape") setQ(""); }} placeholder={cmp.full ? `Maximum of ${MAX_COMPARE} products reached` : "Search products to add…"} value={q} disabled={cmp.full} onChange={(e) => setQ(e.target.value)} />
       {all.error && <div className="mt-3"><ErrorBanner error={all.error} onRetry={all.reload} /></div>}
       {q && !cmp.full && (
-        <ul className="animate-scale-in absolute inset-x-5 top-full z-30 mt-1 max-h-64 divide-y divide-line overflow-auto rounded-xl border border-line bg-raised shadow-pop" role="listbox" aria-label="Matching products">
+        <ul className="animate-scale-in absolute inset-x-5 top-full z-30 mt-1 max-h-64 divide-y divide-line overflow-auto rounded-xl border border-line bg-raised shadow-pop" aria-label="Matching products">
           {options.length === 0 && <li className="p-3 text-sm text-muted">No matching product.</li>}
           {options.slice(0, 20).map((p) => (
             <li key={p.product_id}><button className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm transition hover:bg-accent-soft" onClick={() => { cmp.add(p.product_id); setQ(""); }}>
@@ -68,7 +68,12 @@ export default function ComparePage() {
     if (ids.length && ids.join() !== cmp.ids.join()) cmp.set(ids);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => { setSp(cmp.ids.length ? { ids: cmp.ids.join(",") } : {}, { replace: true }); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [cmp.ids.join()]);
+  const firstSync = useRef(true);   // the first run would overwrite a shared ?ids= link with the not-yet-seeded (empty) selection
+  useEffect(() => {
+    if (firstSync.current) { firstSync.current = false; return; }
+    setSp(cmp.ids.length ? { ids: cmp.ids.join(",") } : {}, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cmp.ids.join()]);
 
   const ready = cmp.ids.length >= 2;
   const res = useAsync((s) => api.compare(cmp.ids, s), [cmp.ids.join()], ready);
@@ -101,7 +106,7 @@ export default function ComparePage() {
               <span aria-hidden className="relative h-5 w-9 rounded-full bg-line-strong transition peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-4" />
               Differences only</label>
           </div>
-          <div className="surface overflow-x-auto">
+          <div className={clsx("surface overflow-x-auto transition-opacity", res.loading && "pointer-events-none opacity-50")} aria-busy={res.loading}>
             <table className="w-full min-w-[40rem] border-collapse text-left text-sm" aria-label="Product comparison">
               <thead>
                 <tr className="border-b border-line bg-sunken/60 align-top">
