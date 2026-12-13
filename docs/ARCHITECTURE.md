@@ -111,6 +111,28 @@ flowchart LR
 Limits: SQLite on one server; no password reset, SSO, MFA or audit log; login throttling is per process. For
 internet use set `AUTH_MODE` deliberately and `COOKIE_SECURE=true` behind HTTPS.
 
+## Document management
+
+```mermaid
+stateDiagram-v2
+  [*] --> queued: upload (admin)
+  queued --> processing
+  processing --> extracted: deterministic extraction
+  processing --> failed: problems recorded
+  failed --> processing: reprocess
+  extracted --> published: publish snapshot
+  published --> published: roll back / forward
+```
+
+- Extraction is `scripts/build_catalog.py`, loaded unchanged: **no model call**, and every specification keeps
+  its source file and page. Text that looks like instructions to a model fails extraction for manual review.
+- Upload limits: PDF only, 10 MB, 50 pages. Versions are kept per organization.
+- Nothing goes live until **publish**, which builds and validates a new snapshot and reports added, removed and
+  changed products; removals need confirmation. The committed NVIDIA workbook is never overwritten.
+- The extractor only understands the layout of the current datasheets (one `Spec type / Attribute / Value`
+  table per page). Other layouts appear as extraction failures; supporting one needs a new extractor.
+- Background processing is in-process; a server restart leaves a job `processing` until it is reprocessed.
+
 ## Model providers
 `app/services/llm.py` defines the `LLM` protocol and a `PROVIDERS` registry selected by `LLM_PROVIDER`.
 Only `groq` is registered. Adapters raise `LLMError` (never invent an answer) and report token counts with
@@ -136,5 +158,5 @@ Calls and time are measured by the `MeteredLLM` wrapper. Token counts come from 
 | Verifier | Comparative wording is not checked; Unicode minus handling | Deferred |
 
 ## Not implemented
-Document management, analytics, NVIDIA NIM
+Analytics, NVIDIA NIM
 adapter, digital twin. NVIDIA NeMo, Triton and Omniverse are not integrated.

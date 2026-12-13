@@ -16,6 +16,14 @@ CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), email TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('admin','customer')),
   active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS documents (
+  id INTEGER PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), filename TEXT NOT NULL,
+  selected_version INTEGER, archived INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, UNIQUE (org_id, filename));
+CREATE TABLE IF NOT EXISTS document_versions (
+  id INTEGER PRIMARY KEY, document_id INTEGER NOT NULL REFERENCES documents(id), version INTEGER NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('queued','processing','extracted','failed')), problems TEXT NOT NULL DEFAULT '[]',
+  title TEXT, spec_count INTEGER, flag_count INTEGER, pages INTEGER, sha256 TEXT NOT NULL, uploaded_by TEXT,
+  created_at TEXT NOT NULL, processed_at TEXT, UNIQUE (document_id, version));
 """
 _ready: set[Path] = set()
 

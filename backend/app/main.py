@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import admin, assistant, auth, products, tools
+from app.api import admin, assistant, auth, documents, products, tools
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.services.catalog import Catalog
@@ -35,6 +35,7 @@ def create_app() -> FastAPI:
     app.include_router(assistant.router, prefix="/api")
     app.include_router(auth.router, prefix="/api")
     app.include_router(admin.router, prefix="/api")
+    app.include_router(documents.router, prefix="/api")
     return app
 
 
