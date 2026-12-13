@@ -4,7 +4,10 @@ from __future__ import annotations
 import json
 import re
 import time
-from typing import Protocol
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass
+from typing import Callable, Iterator, Protocol
 
 import groq
 
@@ -26,7 +29,66 @@ class LLM(Protocol):
     def list_models(self) -> list[str]: ...
 
 
+@dataclass
+class Usage:
+    """Model usage for one request. Token counts stay None unless the provider actually reports them."""
+    calls: int = 0
+    errors: int = 0
+    llm_ms: float = 0.0
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+
+
+_usage: ContextVar[Usage | None] = ContextVar("llm_usage", default=None)
+
+
+@contextmanager
+def track_usage() -> Iterator[Usage]:
+    u = Usage()
+    token = _usage.set(u)
+    try:
+        yield u
+    finally:
+        _usage.reset(token)
+
+
+def record_tokens(prompt: int | None, completion: int | None) -> None:
+    """Called by provider adapters with the counts from the API response (retries included)."""
+    u = _usage.get()
+    if u is None:
+        return
+    if prompt is not None:
+        u.prompt_tokens = (u.prompt_tokens or 0) + prompt
+    if completion is not None:
+        u.completion_tokens = (u.completion_tokens or 0) + completion
+
+
+class MeteredLLM:
+    """Wraps any provider so calls, errors and latency are measured the same way for all of them."""
+
+    def __init__(self, inner: LLM):
+        self.inner = inner
+        self.model = inner.model
+
+    def complete(self, messages: list[dict], *, json_mode: bool = True, max_tokens: int = 1500) -> str:
+        u, t0 = _usage.get(), time.perf_counter()
+        try:
+            return self.inner.complete(messages, json_mode=json_mode, max_tokens=max_tokens)
+        except LLMError:
+            if u:
+                u.errors += 1
+            raise
+        finally:
+            if u:
+                u.calls += 1
+                u.llm_ms += (time.perf_counter() - t0) * 1000
+
+    def list_models(self) -> list[str]:
+        return self.inner.list_models()
+
+
 class NullLLM:
+    provider = "none"
     model = "(not configured)"
 
     def complete(self, messages, *, json_mode=True, max_tokens=1500):
@@ -55,6 +117,8 @@ def extract_json(text: str) -> dict:
 
 
 class GroqLLM:
+    provider = "groq"
+
     def __init__(self, api_key: str, model: str, timeout_s: float = 25.0, max_attempts: int = 3):
         self.model = model
         self.max_attempts = max(1, max_attempts)
@@ -97,6 +161,8 @@ class GroqLLM:
                     kw["reasoning_effort"] = "low"
                     kw["max_completion_tokens"] = max_tokens + 1500  # headroom for hidden reasoning tokens
                 r = self._client.chat.completions.create(**kw)
+                usage = getattr(r, "usage", None)
+                record_tokens(getattr(usage, "prompt_tokens", None), getattr(usage, "completion_tokens", None))
                 content = r.choices[0].message.content if r.choices else None
                 if not content:
                     raise LLMError("bad_output", "Groq returned an empty response.")
@@ -130,8 +196,19 @@ class GroqLLM:
             raise self._map(e) from e
 
 
-def build_llm(s: Settings) -> LLM:
+def _build_groq(s: Settings) -> LLM:
     key = s.groq_api_key.get_secret_value().strip() if s.groq_api_key else ""
     if not key or key.startswith("your-"):
         return NullLLM()
     return GroqLLM(key, s.groq_model, s.groq_timeout_s, s.groq_max_attempts)
+
+
+# Provider adapters register here; LLM_PROVIDER selects one.
+PROVIDERS: dict[str, Callable[[Settings], LLM]] = {"groq": _build_groq}
+
+
+def build_llm(s: Settings) -> LLM:
+    name = s.llm_provider.strip().lower()
+    if name not in PROVIDERS:
+        raise ValueError(f"Unknown LLM_PROVIDER '{s.llm_provider}'. Available: {', '.join(sorted(PROVIDERS))}.")
+    return PROVIDERS[name](s)

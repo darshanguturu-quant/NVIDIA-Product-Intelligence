@@ -1,20 +1,32 @@
 from __future__ import annotations
 
+import time
 from typing import Callable
 
-from app.schemas.assistant import ChatRequest, ChatResponse, Grounding
+from app.schemas.assistant import ChatRequest, ChatResponse, Grounding, Telemetry
 from app.services import presenters as pr
 from app.services.assistant import answer as ans
 from app.services.assistant.tools import gather
 from app.services.assistant.understand import understand
 from app.services.catalog import Catalog
-from app.services.llm import LLM
+from app.services.llm import LLM, MeteredLLM, track_usage
 
 
 Stage = Callable[[str, str, str], None]  # (stage, "start"|"done", detail)
 
 
 def chat(catalog: Catalog, llm: LLM, req: ChatRequest, on_stage: Stage | None = None) -> ChatResponse:
+    """Run the pipeline and attach the measured model usage and latency."""
+    t0 = time.perf_counter()
+    with track_usage() as u:
+        res = _pipeline(catalog, MeteredLLM(llm), req, on_stage)
+    res.telemetry = Telemetry(provider=getattr(llm, "provider", "custom"), llm_calls=u.calls, llm_errors=u.errors,
+                              llm_ms=round(u.llm_ms), total_ms=round((time.perf_counter() - t0) * 1000),
+                              prompt_tokens=u.prompt_tokens, completion_tokens=u.completion_tokens)
+    return res
+
+
+def _pipeline(catalog: Catalog, llm: LLM, req: ChatRequest, on_stage: Stage | None) -> ChatResponse:
     """question -> Groq understanding -> deterministic services -> evidence -> Groq wording -> verification."""
     trace = []
     emit = on_stage or (lambda *_: None)

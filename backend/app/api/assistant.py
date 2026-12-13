@@ -60,15 +60,16 @@ def chat(body: ChatRequest, catalog: Catalog = Depends(get_catalog), llm: LLM = 
 @router.get("/status", response_model=AssistantStatus, summary="Is Groq configured and is the model available?")
 def status(llm: LLM = Depends(get_llm)):
     if isinstance(llm, NullLLM):
-        return AssistantStatus(configured=False, model=get_settings().groq_model, model_available=None,
+        return AssistantStatus(configured=False, provider=get_settings().llm_provider, model=get_settings().groq_model, model_available=None,
                                message="GROQ_API_KEY is not set in backend/.env; the assistant is disabled. "
                                        "Product, search, compare and recommend endpoints are unaffected.")
+    provider = getattr(llm, "provider", "custom")
     try:
         models = llm.list_models()
     except LLMError as e:
-        return AssistantStatus(configured=True, model=llm.model, model_available=None, message=e.message)
+        return AssistantStatus(configured=True, provider=provider, model=llm.model, model_available=None, message=e.message)
     ok = llm.model in models
-    return AssistantStatus(configured=True, model=llm.model, model_available=ok, available_models=models,
+    return AssistantStatus(configured=True, provider=provider, model=llm.model, model_available=ok, available_models=models,
                            message="Model is available." if ok else
                            f"Model '{llm.model}' is not in your Groq model list; set GROQ_MODEL to one of available_models.")
 

@@ -42,6 +42,17 @@ class Grounding(BaseModel):
     attempts: int = 0
 
 
+class Telemetry(BaseModel):
+    """Measured for this request. Token counts are null when the provider did not report them."""
+    provider: str
+    llm_calls: int
+    llm_errors: int = 0
+    llm_ms: int
+    total_ms: int
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+
+
 class ChatResponse(BaseModel):
     answer: str = Field(description="Markdown: answer with [n] citations, then Limitations and Sources")
     intent: str
@@ -54,11 +65,13 @@ class ChatResponse(BaseModel):
     understanding: dict = {}
     trace: list[str] = []
     model: str | None = None
+    telemetry: Telemetry | None = None
 
 
 class AssistantStatus(BaseModel):
     model_config = ConfigDict(protected_namespaces=())
     configured: bool
+    provider: str = "groq"
     model: str
     model_available: bool | None = Field(None, description="null when it could not be checked")
     available_models: list[str] = []
