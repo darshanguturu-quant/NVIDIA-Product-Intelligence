@@ -255,3 +255,9 @@ def test_dimensions_written_differently_from_the_catalog_still_verify(catalog):
     text = f"Form factor: 699\u2011pin B2B 100\u00d787\u202fmm [{a}] vs 260\u2011pin SO\u2011DIMM 69.6\u00d745\u202fmm [{b}]"
     assert verify(text.replace("Form factor:", "AGX Orin 64GB:", 0), ev, "q") == []
     assert verify(f"Form factor: 100\u00d788 mm [{a}]", ev, "q")                     # a wrong dimension is still caught
+
+
+@pytest.mark.parametrize("query", ["min_temp_c_lt=nan", "max_temp_c_gte=nan", "max_power_w=inf", "min_ram_gb=inf"])
+def test_non_finite_filter_values_are_rejected(client, query):
+    r = client.get(f"/api/products?{query}")
+    assert r.status_code == 422 and r.json()["error"]["code"] == "INVALID_REQUEST"

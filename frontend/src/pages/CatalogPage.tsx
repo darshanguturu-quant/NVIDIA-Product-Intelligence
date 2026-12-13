@@ -18,7 +18,8 @@ export const EMPTY_FILTERS: Filters = {
   q: "", categories: [], platform: "", lifecycle: "", aiMetric: "", minAi: "", mode: "any", minRam: "", maxPower: "",
   tempDown: "", sort: "name", order: "asc", includeUnverified: false,
 };
-const num = (s: string) => (s.trim() === "" || Number.isNaN(Number(s)) ? undefined : Number(s));
+const num = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? undefined : Number(s));
+const NUMERIC_FIELDS = [["minAi", "Minimum AI performance"], ["minRam", "Min. memory"], ["maxPower", "Max. power"], ["tempDown", "Operates down to"]] as const;
 
 export function toParams(f: Filters): ProductQueryParams {
   const minAi = num(f.minAi);
@@ -49,6 +50,7 @@ export default function CatalogPage() {
   const meta = useAsync((s) => api.meta(s), []);
   const res = useAsync((s) => api.products(params, s), [JSON.stringify(params)]);
   const n = activeCount(f);
+  const ignored = NUMERIC_FIELDS.filter(([k]) => f[k].trim() !== "" && num(f[k]) === undefined).map(([, label]) => label);
   const isUnverified = (id: string) => (res.data?.criteria[id] ?? []).some((c) => c.status === "UNVERIFIED");
   const unverifiedShown = res.data ? res.data.items.filter((p) => isUnverified(p.product_id)).length : 0;
   const toggleCat = (c: Category) => set("categories", f.categories.includes(c) ? f.categories.filter((x) => x !== c) : [...f.categories, c]);
@@ -86,6 +88,7 @@ export default function CatalogPage() {
         <Field label="Max. power (W)"><input className="input num" inputMode="decimal" placeholder="30" value={f.maxPower} onChange={(e) => set("maxPower", e.target.value)} /></Field>
       </div>
       <Field label="Operates down to (°C)"><input className="input num" inputMode="decimal" placeholder="-20" value={f.tempDown} onChange={(e) => set("tempDown", e.target.value)} /></Field>
+      {ignored.length > 0 && <p role="note" className="text-2xs text-warn">Not applied - enter a number only (no units): {ignored.join(", ")}.</p>}
       <Field label="Lifecycle">
         <select className="input" value={f.lifecycle} onChange={(e) => set("lifecycle", e.target.value)}>
           <option value="">Any</option>{meta.data?.lifecycles.map((p) => <option key={p}>{p}</option>)}

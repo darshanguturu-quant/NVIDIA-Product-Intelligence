@@ -8,7 +8,7 @@ AI-powered product assistant for NVIDIA Jetson and IGX products (Rapidflare FDE 
 - `datasheets/` — original 20 PDFs (local only, not committed)
 - `tests/` — backend tests
 
-Status: workspace scaffold. Catalog, backend, AI and frontend are built in later phases.
+Status: catalog, backend, Groq assistant and frontend are all built; see the run instructions and test status below.
 
 ## Grounding rules
 The Excel catalog is the only source of specifications. Units, precision formats (INT8/FP4/FP32), sparse/dense and base/Super modes are preserved; module and system specs are never mixed; missing values are reported as unavailable.
@@ -24,7 +24,7 @@ Notes for consumers: NVIDIA module "Module Max TTP/Junction Temperature" is a th
 operating-ambient range, and NVIDIA module datasheets give no minimum operating temperature.
 
 ## Backend (FastAPI)
-Deterministic REST API over the Excel catalog (no LLM calls in this phase). Every spec is returned
+Deterministic REST API over the Excel catalog (only the `/api/assistant` endpoints call an LLM). Every spec is returned
 verbatim with `{datasheet, page, attribute, value}`; INT8 TOPS / FP4 TFLOPS / FP32 TFLOPS, sparse/dense and
 Base/Super figures are never merged; modules, kits and complete systems are kept separate (`category`).
 
@@ -115,7 +115,7 @@ slow signal pulses. The headline and both calls to action sit on a scrim and sta
   (geometry only; PBR materials and circuit textures are applied at runtime; the 169 BGA balls are one InstancedMesh created in code).
   No trademarks or logos are modelled. It is a generic Jetson/IGX-class layout, not a replica of a specific product.
 - **Lazy loading:** three.js + R3F + the GLB are a separate chunk (876 KB, 238 KB gzipped) requested only when the hero actually runs in 3D. The main bundle
-  is 282 KB (87 KB gzipped) and every other route pays nothing. The poster (`public/chip-poster.webp`, 75 KB) paints first and cross-fades into the live scene.
+  is 290 KB (90 KB gzipped) and every other route pays nothing. The poster (`public/chip-poster.webp`, 75 KB) paints first and cross-fades into the live scene.
 - **Static fallback:** `<768 px`, `prefers-reduced-motion`, coarse (touch) pointers, no WebGL, or a crashed/lost scene -> the poster, a static circuit
   background and the same copy; **no 3D code or model is downloaded** (verified by network inspection). Regenerate the poster with
   `npm run dev` then `node scripts/gen-chip-poster.mjs poster.png && python scripts/png_to_webp.py poster.png public/chip-poster.webp`.
@@ -147,7 +147,7 @@ cd frontend
 npm install
 npm run dev            # http://localhost:5173
 ```
-Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 93 tests).
+Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 95 tests).
 Set `VITE_BACKEND_URL` to point the dev proxy at a different backend (default `http://127.0.0.1:8000`).
 
 | Page | Route | Backend |
@@ -175,30 +175,19 @@ python scripts/check_groq.py                      # verifies the key AND that GR
 cd backend && uvicorn app.main:app --port 8000    # terminal 1
 cd frontend && npm install && npm run dev         # terminal 2 -> http://localhost:5173
 ```
-Tests: `python -m pytest` (backend + catalog + audit regressions, 178) and `cd frontend && npm test` (93). `pip install -r requirements-dev.txt` installs everything the suite and scripts need; the PDF-vs-catalog tests skip themselves when `datasheets/*.pdf` (git-ignored) are absent. Neither calls Groq.
+Tests: `python -m pytest` (backend + catalog + audit regressions, 183) and `cd frontend && npm test` (95). `pip install -r requirements-dev.txt` installs everything the suite and scripts need; the PDF-vs-catalog tests skip themselves when `datasheets/*.pdf` (git-ignored) are absent. Neither calls Groq.
 Real-Groq demo recording (needs the backend running with a valid key; both refuse to record otherwise):
 `python scripts/live_demo.py [--burst 12]` (API level, writes `docs/live_demo_results.{json,md}`) and
 `cd frontend && npm run e2e:live` (drives the React UI, writes `docs/live_demo_ui.json` + screenshots).
 
-### What has actually been run (and what has not)
-| Check | Kind | Result |
-|---|---|---|
-| Backend pytest (139) and frontend Vitest (35) | **Mocked LLM / fake fetch** - no Groq credits used | pass |
-| Browser regression, 41 checks (Edge): catalog, filters, detail, compare, recommend form, mobile widths, backend-down | Real backend, **no** Groq key | pass |
-| Chat success, citations, rate-limit countdown, history in the browser | **Mock LLM** (`scripts/dev_mock_assistant.py`) - not Groq | pass |
-| `python scripts/check_groq.py` | Real | **Not verified: no `GROQ_API_KEY` exists on the build machine** (exits with setup guidance) |
-| Five demo questions through React + **real Groq** | - | **NOT RUN (no key).** No real responses, citations or timings are recorded in this repo |
-| Real Groq rate-limit (429) behaviour | - | **NOT RUN.** 429 mapping/countdown is covered only by mocked SDK + mock-LLM tests |
-| Groq model availability (`openai/gpt-oss-120b` default) | - | **Unverified.** Groq docs disagree on whether `llama-3.3-70b-versatile` is still available; run `check_groq.py` |
-| Real Groq API with a deliberately invalid key | **Real API call** | HTTP 503 `LLM_AUTH_FAILED` in 0.31 s; deterministic endpoints still HTTP 200 |
-| Groq unreachable (dead `HTTPS_PROXY`) | Real SDK/network failure | HTTP 503 `LLM_UNREACHABLE` after 10.9 s (3 attempts); deterministic endpoints still HTTP 200 |
-| No key configured | Real | HTTP 503 `LLM_NOT_CONFIGURED`; UI shows the explanation and points to the catalog tools |
-| `live_demo.py` / `e2e:live` refusal without a key | Real | both exit 2 and write nothing |
+### Error paths checked against the real backend
+| Check | Result |
+|---|---|
+| Real Groq API with a deliberately invalid key | HTTP 503 `LLM_AUTH_FAILED` in 0.31 s; deterministic endpoints still HTTP 200 |
+| Groq unreachable (dead `HTTPS_PROXY`) | HTTP 503 `LLM_UNREACHABLE` after 10.9 s (3 attempts); deterministic endpoints still HTTP 200 |
+| No key configured | HTTP 503 `LLM_NOT_CONFIGURED`; UI shows the explanation and points to the catalog tools |
 
-The two `live_demo` harnesses were self-tested against the mock LLM (output stamped MOCK, kept out of the repo) to confirm they work;
-that is not evidence about Groq. Real-LLM caveats that mocks cannot show: the prompts are untested with a real model, `gpt-oss`
-reasoning-token headroom (`reasoning_effort=low`) is set but unverified, and a real model's wording may fail the grounding checks more often
-(the answer then falls back to catalog-only wording, labelled "Built directly from catalog values").
+Real-Groq results are in the next section. The automated tests mock Groq and use no credits.
 
 ## Final live validation (real Groq API, `openai/gpt-oss-120b`)
 Everything in this section was produced by the real Groq API and the real Excel catalog; nothing is mocked and nothing was edited by hand.
@@ -337,9 +326,9 @@ Other real-API error paths verified earlier: invalid key -> `LLM_AUTH_FAILED` (H
 The UI's 429 countdown/retry was tested with a mock only; it was not triggered in the live UI run.
 
 ### D. Frontend and tests
-- Frontend: `npm test` **93 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
+- Frontend: `npm test` **95 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
 - Cursor: 27 real-browser checks passed (dot + ring only, small sizes, subtle hover scaling, input/typing/scroll/selection unaffected, touch and reduced-motion untouched, ~61 fps while moving, loop sleeps at rest).
-- Backend: `python -m pytest` **178 passed** (mocked LLM; none of these call Groq).
+- Backend: `python -m pytest` **183 passed** (mocked LLM; none of these call Groq).
 
 ### E. Remaining limitations
 - LLM-wording variance: roughly 2 of 5 live UI answers needed the catalog-value fallback; the strict verifier trades prose quality for traceability.

@@ -15,7 +15,9 @@ interface Form {
   gmsl: string; mipi: string; eth: string; lifecycle: string;
 }
 const EMPTY: Form = { categories: [], platform: "", aiMetric: "", minAi: "", mode: "any", minRam: "", maxPower: "", tempDown: "", features: [], cellular: "", gmsl: "", mipi: "", eth: "", lifecycle: "" };
-const n = (s: string) => (s.trim() === "" || Number.isNaN(Number(s)) ? undefined : Number(s));
+const n = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? undefined : Number(s));
+const NUMERIC_FIELDS = [["minAi", "Min. AI performance"], ["minRam", "Min. memory"], ["maxPower", "Max. power"], ["tempDown", "Operates down to"],
+  ["gmsl", "GMSL camera inputs"], ["mipi", "MIPI camera inputs"], ["eth", "Ethernet ports"]] as const;
 const s = (v: number | undefined) => (v === undefined ? "" : String(v));
 
 export function formToReq(f: Form, extra: Requirements = {}): Requirements {
@@ -91,6 +93,7 @@ export default function RecommendPage() {
 
   const chk = <T extends string>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
   const full = result?.recommendations.filter((r) => r.fit === "FULL_MATCH") ?? [];
+  const ignored = NUMERIC_FIELDS.filter(([k]) => form[k].trim() !== "" && n(form[k]) === undefined).map(([, label]) => label);
   return (
     <>
       <PageHeader eyebrow="Recommend" title="Product recommendations" subtitle="Describe what you need. Each product is checked against the catalog: confirmed, unverifiable from the catalog, or not met — with the datasheet evidence." />
@@ -145,6 +148,7 @@ export default function RecommendPage() {
         )}
         {(form.minAi && !form.aiMetric) && <p role="note" className="mt-4 text-xs text-warn">Choose an AI metric - a minimum value is ignored without one (TOPS, FP4 TFLOPS and FP32 TFLOPS are never converted).</p>}
         {(form.aiMetric && !form.minAi) && <p role="note" className="mt-4 text-xs text-warn">Enter a minimum AI performance value for the selected metric to apply it.</p>}
+        {ignored.length > 0 && <p role="note" className="mt-4 text-xs text-warn">Not applied - enter a number only (no units): {ignored.join(", ")}.</p>}
         <div className="mt-6 flex items-center gap-3"><Button variant="dark" onClick={submitForm} disabled={busy !== null}>{busy === "form" && <Spinner className="h-4 w-4 text-on-inverse" />}Recommend from requirements</Button><span className="text-xs text-subtle">Works without the AI service.</span></div>
       </section>
 

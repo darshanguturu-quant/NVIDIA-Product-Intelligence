@@ -76,7 +76,8 @@ export default function AssistantPage() {
 
   const retry = (idx: number) => {
     const userMsg = active.messages[idx - 1];
-    if (userMsg?.role === "user") send(userMsg.content, active.messages.slice(0, idx - 1));
+    // only the failed question/error pair is replaced (re-asked at the end); later exchanges are kept
+    if (userMsg?.role === "user") send(userMsg.content, [...active.messages.slice(0, idx - 1), ...active.messages.slice(idx + 1)]);
   };
   const submit = (e: FormEvent) => { e.preventDefault(); send(text); };
   // Enter that confirms an IME (CJK) candidate must not send the half-typed message

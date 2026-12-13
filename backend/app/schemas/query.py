@@ -19,7 +19,7 @@ AiMetric = Literal["AI_TOPS", "FP4_TFLOPS", "FP32_TFLOPS"]
 
 class QuerySpec(BaseModel):
     """Requirements. Every field is optional; all given fields must hold (AND)."""
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, str_strip_whitespace=True)
 
     category: list[Category] | None = Field(None, description="module | developer_kit | board_kit | system")
     platform: str | None = Field(None, max_length=100, description="Substring of 'Compute Platforms', e.g. 'Jetson', 'IGX'")

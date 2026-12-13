@@ -213,3 +213,12 @@ describe("cursor state", () => {
     document.body.innerHTML = "";
   });
 });
+
+describe("numeric inputs", () => {
+  it("says when a typed requirement is not applied instead of silently ignoring it", async () => {
+    mockFetch({ "GET /api/meta/filters": meta });
+    wrap(<RecommendPage />);
+    await userEvent.type(screen.getByLabelText("Min. memory (GB)"), "32GB");
+    expect(screen.getByRole("note")).toHaveTextContent("Not applied - enter a number only (no units): Min. memory.");
+  });
+});

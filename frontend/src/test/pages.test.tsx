@@ -274,6 +274,22 @@ describe("Assistant", () => {
     expect(m.calls.filter((c) => c.url.endsWith("/assistant/chat/stream"))).toHaveLength(2);
   });
 
+  it("retrying an older failed question keeps the exchanges that came after it", async () => {
+    let n = 0;
+    mockFetch({ "GET /api/assistant/status": statusReady, "POST /api/assistant/chat/stream": () => (n++ === 0 ? [504, { error: { code: "LLM_TIMEOUT", message: "Groq did not respond in time." } }] : sse(chatPrice)) });
+    renderApp(<AssistantPage />);
+    await send("first question");
+    await screen.findByTestId("chat-error");
+    await send("second question");
+    await screen.findByTestId("assistant-message");
+    await userEvent.click(within(screen.getByTestId("chat-error")).getByRole("button", { name: "Retry" }));
+    await waitFor(() => expect(screen.getAllByTestId("assistant-message")).toHaveLength(2));
+    const log = screen.getByRole("log", { name: "Conversation" });
+    expect(log).toHaveTextContent("second question");
+    expect(log).toHaveTextContent("first question");
+    expect(screen.queryByTestId("chat-error")).toBeNull();
+  });
+
   it("not configured: clear message, no retry button, status badge", async () => {
     mockFetch({ "GET /api/assistant/status": STATUS_OFF, "POST /api/assistant/chat/stream": NOT_CONFIGURED });
     renderApp(<AssistantPage />);
