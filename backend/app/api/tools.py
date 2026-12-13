@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 
-from app.api.deps import get_catalog, get_datasheet_dir, require_product
+from app.api.deps import get_catalog, get_datasheet_dir, get_principal, get_tenant, require_product
 from app.core.config import get_settings
 from app.core.errors import ApiError
 from app.schemas.query import FEATURES
@@ -106,6 +106,8 @@ def compare_get(ids: str, differences_only: bool = False, catalog: Catalog = Dep
 def recommend_post(body: RecommendRequest, catalog: Catalog = Depends(get_catalog)):
     if not body.requirements.active():
         raise ApiError(422, "NO_REQUIREMENTS", "Provide at least one requirement.")
+    if not catalog.products:
+        raise ApiError(409, "EMPTY_CATALOG", "Your organization has no published products yet.")
     return recommend(catalog, body.requirements, body.limit, body.include_partial)
 
 
@@ -129,6 +131,11 @@ def filters_meta(catalog: Catalog = Depends(get_catalog)):
 
 
 @router.get("/health", tags=["meta"], summary="Service and catalog status")
-def health(catalog: Catalog = Depends(get_catalog)):
+def health(request: Request):
+    """Liveness is public; catalog counts are those of the caller's own organization."""
+    try:
+        catalog = get_tenant(request, get_principal(request)).catalog
+    except ApiError:
+        return {"status": "ok"}
     return {"status": "ok", "catalog": {"file": catalog.source.name, "products": len(catalog.products),
                                          "specifications": catalog.spec_count, "flags": len(catalog.flags)}}

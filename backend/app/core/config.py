@@ -20,6 +20,13 @@ class Settings(BaseSettings):
     groq_max_attempts: int = 3
 
     embeddings: str = "auto"          # auto | off (local model only; never downloaded at request time)
+    auth_mode: str = "open"           # open: anonymous visitors see the default organization; required: sign-in only
+    app_data_dir: Path = PROJECT_ROOT / "data" / "tenants"   # database and per-organization files (git-ignored)
+    session_secret: SecretStr | None = None                  # generated into app_data_dir when unset
+    session_ttl_hours: int = 12
+    cookie_secure: bool = False                              # set true behind HTTPS
+    default_org: str = "nvidia"
+    default_org_name: str = "NVIDIA Marketplace"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     def resolved(self, p: Path) -> Path:

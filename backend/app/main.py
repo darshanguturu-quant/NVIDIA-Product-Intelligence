@@ -3,11 +3,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import assistant, products, tools
+from app.api import admin, assistant, auth, products, tools
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.services.catalog import Catalog
 from app.services.llm import build_llm
+from app.services.tenancy import TenantRegistry
 
 DESCRIPTION = """
 Deterministic REST API over the validated NVIDIA product catalog (Excel).
@@ -20,6 +21,7 @@ and NVIDIA modules are never mixed with complete third-party systems.
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.catalog = Catalog.load(get_settings().catalog_file)  # fail fast if invalid
+    app.state.tenants = TenantRegistry(app.state.catalog)
     app.state.llm = build_llm(get_settings())  # NullLLM when no key: deterministic APIs still work
     yield
 
@@ -31,6 +33,8 @@ def create_app() -> FastAPI:
     app.include_router(products.router, prefix="/api")
     app.include_router(tools.router, prefix="/api")
     app.include_router(assistant.router, prefix="/api")
+    app.include_router(auth.router, prefix="/api")
+    app.include_router(admin.router, prefix="/api")
     return app
 
 

@@ -14,9 +14,10 @@ from app.services.assistant.followups import suggest, with_context
 from app.services.assistant.router import classify, compatibility_evidence, retrieval_evidence
 from app.services.assistant.tools import gather
 from app.services.assistant.understand import understand
+from app.services.accounts import AssistantSettings
 from app.services.catalog import Catalog
 from app.services.guardrails import REFUSAL, sanitize_history, screen
-from app.services.llm import LLM, MeteredLLM, track_usage
+from app.services.llm import LLM, ContextLLM, MeteredLLM, track_usage
 from app.services.retrieval.index import get_index
 
 
@@ -24,11 +25,18 @@ Stage = Callable[[str, str, str], None]  # (stage, "start"|"done", detail)
 
 
 def chat(catalog: Catalog, llm: LLM, req: ChatRequest, on_stage: Stage | None = None,
-         datasheet_dir: Path | None = None) -> ChatResponse:
+         datasheet_dir: Path | None = None, assistant: AssistantSettings | None = None) -> ChatResponse:
     """Run the pipeline and attach the measured model usage and latency."""
     t0 = time.perf_counter()
     with track_usage() as u:
-        res = _pipeline(catalog, MeteredLLM(llm), req, on_stage, datasheet_dir or get_settings().datasheet_folder)
+        model = MeteredLLM(llm)
+        if assistant and (assistant.name or assistant.scope_note):
+            model = ContextLLM(model, "DEPLOYMENT CONTEXT (set by the catalog owner; where the instructions above mention "
+                               "NVIDIA Jetson/IGX, apply them to this catalog instead): "
+                               f"{assistant.name} {assistant.scope_note}".strip())
+        res = _pipeline(catalog, model, req, on_stage, datasheet_dir or get_settings().datasheet_folder)
+    if assistant and assistant.out_of_scope_reply and res.intent == "out_of_scope":
+        res.answer = assistant.out_of_scope_reply
     res.confidence = assess(res)
     res.follow_ups = suggest(res.intent, [catalog.products[p.product_id] for p in res.products])
     res.telemetry = Telemetry(provider=getattr(llm, "provider", "custom"), llm_calls=u.calls, llm_errors=u.errors,

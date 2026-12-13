@@ -16,6 +16,9 @@ frontend/dist/
 .env.*
 !.env.example
 
+# Per-organization data, database and session secret
+data/tenants/
+
 # Original datasheets (kept locally, not versioned)
 datasheets/*.pdf
 

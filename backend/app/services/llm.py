@@ -87,6 +87,20 @@ class MeteredLLM:
         return self.inner.list_models()
 
 
+class ContextLLM:
+    """Adds organization context to the system prompt without changing the built-in prompts."""
+
+    def __init__(self, inner: LLM, context: str):
+        self.inner, self.context, self.model = inner, context, inner.model
+
+    def complete(self, messages: list[dict], *, json_mode: bool = True, max_tokens: int = 1500) -> str:
+        first = {**messages[0], "content": f"{messages[0]['content']}\n\n{self.context}"}
+        return self.inner.complete([first, *messages[1:]], json_mode=json_mode, max_tokens=max_tokens)
+
+    def list_models(self) -> list[str]:
+        return self.inner.list_models()
+
+
 class NullLLM:
     provider = "none"
     model = "(not configured)"

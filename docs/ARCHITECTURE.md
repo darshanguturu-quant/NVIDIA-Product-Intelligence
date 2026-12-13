@@ -85,6 +85,32 @@ ids or values, wording verified against the catalog) are the main protection.
 Limits: the set is small, and the attack examples were written together with the rules, so their scores do
 not show how unseen attacks fare. No live evaluation has been run.
 
+## Organizations, authentication and roles
+
+```mermaid
+flowchart LR
+  REQ["Request"] --> P{"session cookie<br/>or Bearer token"}
+  P -->|valid| U["user row -> org, role"]
+  P -->|none, AUTH_MODE=open| A["anonymous customer<br/>of the default org"]
+  P -->|none, AUTH_MODE=required| X["401"]
+  U --> T["TenantRegistry.get(org)"]
+  A --> T
+  T --> C[("that org's catalog,<br/>datasheets, search index")]
+```
+
+- The organization is read from the signed-in user's database row, never from request input. All catalog,
+  search, compare, recommend, compatibility, datasheet and assistant routes resolve data through it.
+- The repository catalog belongs to the default organization (`nvidia`). A new organization starts empty.
+- Roles: `customer` (use the product tools) and `admin` (also manage that organization's users and assistant
+  settings). Organizations are created by the server operator with `python scripts/manage.py`.
+- Passwords are hashed with scrypt; sessions are HMAC-signed, expiring tokens in an HttpOnly, SameSite=Strict
+  cookie. Deactivating a user takes effect on their next request. Failed sign-ins are throttled per process.
+- Per-organization assistant settings are screened by the guardrails and passed to the model as context. The
+  built-in prompts still use NVIDIA Jetson/IGX wording, and catalog filters expect the same attribute names.
+
+Limits: SQLite on one server; no password reset, SSO, MFA or audit log; login throttling is per process. For
+internet use set `AUTH_MODE` deliberately and `COOKIE_SECURE=true` behind HTTPS.
+
 ## Model providers
 `app/services/llm.py` defines the `LLM` protocol and a `PROVIDERS` registry selected by `LLM_PROVIDER`.
 Only `groq` is registered. Adapters raise `LLMError` (never invent an answer) and report token counts with
@@ -100,7 +126,7 @@ Calls and time are measured by the `MeteredLLM` wrapper. Token counts come from 
 | Area | Finding | Status |
 |---|---|---|
 | Grounding | Verbatim values with datasheet + page; answer verifier with catalog-value fallback | Existing strength |
-| Tenancy / auth | One global catalog, no authentication or roles | Open |
+| Tenancy / auth | One global catalog, no authentication or roles | Addressed |
 | Search | Keyword AND-match only; no datasheet passage search | Addressed by hybrid search |
 | Prompts | "NVIDIA Jetson/IGX" hardcoded | Open |
 | Observability | No latency or token capture | Addressed |
@@ -110,5 +136,5 @@ Calls and time are measured by the `MeteredLLM` wrapper. Token counts come from 
 | Verifier | Comparative wording is not checked; Unicode minus handling | Deferred |
 
 ## Not implemented
-Multi-company access, document management, analytics, NVIDIA NIM
+Document management, analytics, NVIDIA NIM
 adapter, digital twin. NVIDIA NeMo, Triton and Omniverse are not integrated.

@@ -1,12 +1,12 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import FileResponse
 
-from app.api.deps import get_catalog, require_product
-from app.core.config import get_settings
+from app.api.deps import get_catalog, get_datasheet_dir, require_product
 from app.core.errors import ApiError
 from app.schemas.common import FlagOut, SpecOut
 from app.schemas.query import ProductQuery
@@ -55,10 +55,11 @@ def get_spec(spec_id: str, catalog: Catalog = Depends(get_catalog)):
 
 @router.get("/datasheets/{product_id}", summary="Original datasheet PDF (open with #page=N)",
             response_class=FileResponse)
-def get_datasheet(product_id: str, catalog: Catalog = Depends(get_catalog)):
+def get_datasheet(product_id: str, catalog: Catalog = Depends(get_catalog),
+                  folder: Path = Depends(get_datasheet_dir)):
     p = require_product(catalog, product_id)
-    path = get_settings().datasheet_folder / p.source_pdf
-    if not path.is_file():
+    path = (folder / p.source_pdf).resolve()
+    if not path.is_relative_to(folder.resolve()) or not path.is_file():
         raise ApiError(404, "DATASHEET_FILE_MISSING", f"Datasheet file '{p.source_pdf}' is not available on the server.")
     return FileResponse(path, media_type="application/pdf", filename=p.source_pdf, content_disposition_type="inline")
 

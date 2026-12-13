@@ -1,3 +1,11 @@
+import os
+import tempfile
+
+# Keep test runs away from the real data folder and skip loading embedding weights.
+os.environ.setdefault("APP_DATA_DIR", tempfile.mkdtemp(prefix="fde-test-"))
+os.environ.setdefault("EMBEDDINGS", "off")
+os.environ.setdefault("AUTH_MODE", "open")
+
 import pytest
 from fastapi.testclient import TestClient
 
