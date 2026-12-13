@@ -99,7 +99,16 @@ export function AssistantMessage({ id, r, onSend, animate = false }: { id: strin
           </section>
         )}
 
+        {!!r.follow_ups?.length && !r.clarification && (
+          <div className="flex flex-wrap gap-2" aria-label="Suggested follow-up questions" role="group">
+            {r.follow_ups.map((q) => <Button key={q} size="sm" onClick={() => onSend(q)}>{q}</Button>)}
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
+          {r.confidence && r.confidence.level !== "not_applicable" && (
+            <Badge tone={r.confidence.level === "high" ? "green" : r.confidence.level === "medium" ? "amber" : "red"} title={r.confidence.reasons.join("\n")}>{r.confidence.level[0].toUpperCase() + r.confidence.level.slice(1)} confidence</Badge>
+          )}
           <Badge tone={g.tone} title={g.hint}>{g.tone === "green" && <BadgeCheck className="h-3 w-3" />}{g.label}</Badge>
           {r.model && r.grounding.status !== "deterministic" && <Badge title="Model used for understanding and wording">{r.model}</Badge>}
           <div className="ml-auto flex items-center gap-1">
@@ -114,6 +123,7 @@ export function AssistantMessage({ id, r, onSend, animate = false }: { id: strin
         {trace && (
           <ol className="animate-fade-in space-y-0.5 rounded-xl bg-sunken p-3.5 font-mono text-2xs leading-relaxed text-muted">
             {r.trace.map((t, i) => <li key={i}>{i + 1}. {t}</li>)}
+            {r.confidence?.reasons.map((x) => <li key={x} className="text-subtle">confidence: {x}</li>)}
             {r.grounding.checks.length > 0 && <li className="text-subtle">checks: {r.grounding.checks.join("; ")}</li>}
           </ol>
         )}

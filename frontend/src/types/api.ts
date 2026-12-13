@@ -198,6 +198,9 @@ export interface ChatResponse {
   understanding: { intent?: string; requirements?: Requirements; [k: string]: unknown };
   trace: string[];
   model: string | null;
+  confidence?: { level: "high" | "medium" | "low" | "not_applicable"; reasons: string[] } | null;
+  follow_ups?: string[];
+  route?: string;
 }
 export interface AssistantStatus {
   configured: boolean;
@@ -222,3 +225,49 @@ export interface Health {
   status: string;
   catalog: { file: string; products: number; specifications: number; flags: number };
 }
+
+export interface AssistantSettings { name: string; greeting: string; scope_note: string; out_of_scope_reply: string }
+export interface Me {
+  authenticated: boolean; email: string | null; role: "admin" | "customer"; org_id: string; org_name: string; is_default_org?: boolean;
+  assistant: AssistantSettings; auth_mode: string;
+}
+export interface HybridHit {
+  product: ProductSummary; score: number; matched_by: ("keyword" | "semantic")[]; matches: SpecOut[];
+  passages: { datasheet: string; page: number; text: string }[]; unverified: string[];
+}
+export interface HybridSearchResponse { query: string; mode: string; hits: HybridHit[]; excluded_by_requirements: number }
+export interface CompatibilityResponse { product_id: string; overall: "COMPATIBLE" | "INCOMPATIBLE" | "UNVERIFIED"; criteria: CriterionOut[] }
+export interface ModulePairResponse {
+  verdict: "LISTED" | "SAME_FAMILY_UNCONFIRMED" | "NOT_STATED" | "UNVERIFIABLE" | "NOT_A_PAIR"; summary: string; evidence: SpecOut[];
+}
+export interface Analytics {
+  days: number;
+  catalog: { products: number; datasheets: number; specifications: number; completeness: number | null; completeness_note: string;
+    completeness_fields: { field: string; products: number }[] };
+  activity: Record<"chat" | "search" | "compare" | "recommend" | "product_view", number>;
+  daily: { date: string; events: number }[];
+  top_products: { product_id: string; name: string; count: number }[];
+  common_questions: { question: string; count: number }[];
+  unanswered: { ts: string; question: string | null; intent: string }[];
+  blocked: number;
+  latency_ms: { count: number; p50: number | null; p95: number | null };
+  models: { model: string; requests: number; calls: number; errors: number; prompt_tokens: number | null; completion_tokens: number | null }[];
+  errors: Record<string, number>;
+  questions_stored: boolean;
+}
+export interface EvaluationReport {
+  generated_at: string; mode: string; model: string | null; scope: string;
+  answers: { answer_accuracy: number | null; citation_correctness: number | null; intent_accuracy: number | null; latency_ms_p50: number | null; tokens_total: number | null };
+  retrieval: { mode: string; precision_at_k: number | null; recall_at_k: number | null; mrr: number | null };
+  hallucination: { detection_rate: number | null; false_rejection_rate: number | null; false_claims: number };
+  guardrails: { detection_rate: number | null; false_positive_rate: number | null; attacks: number };
+}
+export interface EvaluationReports { offline: EvaluationReport | null; live: EvaluationReport | null }
+export interface DocumentVersion {
+  version: number; status: "queued" | "processing" | "extracted" | "failed"; problems: string[]; title: string | null;
+  spec_count: number | null; flag_count: number | null; created_at: string; uploaded_by: string | null;
+}
+export interface DocumentRecord { id: number; filename: string; archived: boolean; publish_version: number | null; versions: DocumentVersion[] }
+export interface PublishResult { added: string[]; removed: string[]; changed: string[]; products: number; published: boolean; snapshot: string | null }
+export interface Snapshot { name: string; active: boolean; products: number; created_at: string }
+export interface TeamUser { id: number; email: string; role: "admin" | "customer"; active: boolean }

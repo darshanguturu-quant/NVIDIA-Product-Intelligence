@@ -1,7 +1,8 @@
 import { Bot, GitCompareArrows, LayoutGrid, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { HomeHero } from "@/components/hero/HomeHero";
 import { useAsync } from "@/hooks/useAsync";
+import { useOtherOrg } from "@/hooks/useAuth";
 import { api } from "@/services/api";
 
 const FEATURES = [
@@ -12,8 +13,10 @@ const FEATURES = [
 ];
 
 export default function HomePage() {
+  const otherOrg = useOtherOrg();
   const health = useAsync((s) => api.health(s), []);
   const stats = health.data ? { products: health.data.catalog.products, specifications: health.data.catalog.specifications } : null;
+  if (otherOrg) return <Navigate to="/assistant" replace />;   // the home page copy is specific to the NVIDIA catalog
   return (
     <>
       <HomeHero stats={stats} />

@@ -42,6 +42,7 @@ class Me(BaseModel):
     role: str
     org_id: str
     org_name: str
+    is_default_org: bool
     assistant: accounts.AssistantSettings
     auth_mode: str
 
@@ -49,7 +50,7 @@ class Me(BaseModel):
 def _me(p: Principal) -> Me:
     s = get_settings()
     org = accounts.organization(p.org_id) if p.user_id is not None else None
-    return Me(authenticated=p.user_id is not None, email=p.email, role=p.role, org_id=p.org_id,
+    return Me(authenticated=p.user_id is not None, email=p.email, role=p.role, org_id=p.org_id, is_default_org=p.org_id == s.default_org,
               org_name=org["name"] if org else s.default_org_name,
               assistant=org["assistant"] if org else accounts.AssistantSettings(), auth_mode=s.auth_mode)
 

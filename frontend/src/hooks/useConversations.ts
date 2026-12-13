@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { scoped } from "@/lib/storageScope";
 import type { ChatResponse } from "@/types/api";
 
 export interface ChatError { code: string; message: string; retryAfter: number | null; status: number }
@@ -25,7 +26,7 @@ const validConv = (c: unknown): c is Conversation => !!c && typeof c === "object
 /** Reads saved conversations; anything malformed (old schema, manual edits, corruption) is dropped instead of crashing the app. Most recent first. */
 function load(): Conversation[] {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    const v = JSON.parse(localStorage.getItem(scoped(KEY)) ?? "[]");
     if (Array.isArray(v)) {
       const ok = v.filter(validConv).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       if (ok.length) return ok;
@@ -41,8 +42,8 @@ function slim(c: Conversation): Conversation {
 function save(list: Conversation[]) {
   let keep = list.slice(0, 30);
   for (;;) { // on quota errors keep progressively fewer (newest) conversations instead of silently saving nothing
-    try { localStorage.setItem(KEY, JSON.stringify(keep.map(slim))); return; } catch {
-      if (keep.length <= 1) { try { localStorage.removeItem(KEY); } catch { /* storage unavailable */ } return; }
+    try { localStorage.setItem(scoped(KEY), JSON.stringify(keep.map(slim))); return; } catch {
+      if (keep.length <= 1) { try { localStorage.removeItem(scoped(KEY)); } catch { /* storage unavailable */ } return; }
       keep = keep.slice(0, Math.ceil(keep.length / 2));
     }
   }
@@ -51,13 +52,13 @@ function save(list: Conversation[]) {
 /** If the user leaves the page while a question is in flight, record that on the saved conversation so it is not a silent dangling message. */
 export function markCancelled(convId: string) {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    const v = JSON.parse(localStorage.getItem(scoped(KEY)) ?? "[]");
     if (!Array.isArray(v)) return;
     const c = v.find((x: Conversation) => x?.id === convId);
     if (!c || !Array.isArray(c.messages) || c.messages[c.messages.length - 1]?.role !== "user") return;
     c.messages.push({ id: uid(), role: "assistant", content: "Request cancelled.", createdAt: Date.now(),
       error: { code: "CANCELLED", message: "This question was interrupted because you left the page before the answer arrived.", retryAfter: null, status: 0 } });
-    localStorage.setItem(KEY, JSON.stringify(v));
+    localStorage.setItem(scoped(KEY), JSON.stringify(v));
   } catch { /* storage unavailable */ }
 }
 

@@ -100,3 +100,7 @@ html:not(.dark) .cursor-ring { border-color: rgb(var(--accent-strong) / .4); box
 @keyframes posterFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .poster-float { animation: posterFloat 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .circuit-pulse, .poster-float { animation: none !important; } .circuit-pulse { display: none; } }
+
+/* Mermaid names its SVG text groups ".label", which collides with the form-label style above. Applies to every SVG
+   (not just the visible diagram) so Mermaid measures and draws text with the same metrics. */
+svg .label { margin: 0; display: inline; text-transform: none; letter-spacing: normal; font-size: inherit; line-height: inherit; font-weight: inherit; color: inherit; }

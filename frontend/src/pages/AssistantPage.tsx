@@ -8,6 +8,7 @@ import { Badge, Kbd, Spinner } from "@/components/ui";
 import { answerBody } from "@/lib/markdown";
 import { markCancelled, newMessage, useConversations, type Message } from "@/hooks/useConversations";
 import { useAsync } from "@/hooks/useAsync";
+import { useMe, useOtherOrg } from "@/hooks/useAuth";
 import { api, asApiError, type StageEvent } from "@/services/api";
 import type { ChatTurn } from "@/types/api";
 
@@ -40,6 +41,8 @@ export default function AssistantPage() {
   const endRef = useRef<HTMLDivElement>(null);
   const area = useRef<HTMLTextAreaElement>(null);
   const ctl = useRef<AbortController | null>(null);
+  const assistant = useMe()?.assistant;
+  const otherOrg = useOtherOrg();
   const status = useAsync((s) => api.assistantStatus(s), []);
 
   const inflight = useRef<string | null>(null);
@@ -133,12 +136,12 @@ export default function AssistantPage() {
             <div aria-hidden className="grid-bg pointer-events-none absolute inset-x-0 -top-24 h-[28rem] opacity-70" />
             <div aria-hidden className="aurora pointer-events-none absolute inset-x-0 -top-24 h-[28rem]" />
             <div className="relative animate-fade-up">
-              <h1 className="mx-auto max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl"><span className="text-gradient">AI product assistant</span></h1>
+              <h1 className="mx-auto max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl"><span className="text-gradient">{assistant?.name || "AI product assistant"}</span></h1>
               <p className="mx-auto mt-4 max-w-xl text-base text-muted">Ask in plain language. Every answer is built from the product catalog and cites the datasheet and page behind each number.</p>
-              <p className="mt-6 text-lg font-medium">What would you like to know?</p>
+              <p className="mt-6 text-lg font-medium">{assistant?.greeting || "What would you like to know?"}</p>
               <div className="mt-6">{composer}</div>
               <div className="stagger mx-auto mt-8 grid max-w-3xl gap-2.5 text-left sm:grid-cols-2">
-                {SUGGESTIONS.map(({ q, tag, Icon }) => (
+                {(otherOrg ? [] : SUGGESTIONS).map(({ q, tag, Icon }) => (
                   <button key={q} data-cursor="card" onClick={() => send(q)} disabled={loading} className="surface-interactive group flex items-start gap-3 p-4 text-left disabled:opacity-50">
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent-strong transition group-hover:bg-accent group-hover:text-accent-on"><Icon className="h-4 w-4" /></span>
                     <span><span className="eyebrow block">{tag}</span><span className="mt-0.5 block text-sm leading-snug">{q}</span></span>

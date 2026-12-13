@@ -2,6 +2,8 @@
 import type {
   AssistantStatus, ChatResponse, ChatTurn, CompareResponse, FlagOut, Health, MetaFilters, ProductDetail,
   ProductList, ProductQueryParams, RecommendResponse, Requirements,
+  Analytics, AssistantSettings, CompatibilityResponse, DocumentRecord, EvaluationReports, HybridSearchResponse, Me,
+  ModulePairResponse, PublishResult, Snapshot, TeamUser,
 } from "@/types/api";
 
 const BASE = ((import.meta.env.VITE_API_BASE as string | undefined) ?? "") + "/api";
@@ -46,7 +48,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   try {
     res = await fetch(BASE + path, {
       ...init,
-      headers: { Accept: "application/json", ...(init.body ? { "Content-Type": "application/json" } : {}), ...init.headers },
+      headers: { Accept: "application/json", ...(typeof init.body === "string" ? { "Content-Type": "application/json" } : {}), ...init.headers },
     });
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e;
@@ -132,6 +134,34 @@ export const api = {
   assistantStatus: (signal?: AbortSignal) => request<AssistantStatus>("/assistant/status", { signal }),
   chat: (message: string, history: ChatTurn[], signal?: AbortSignal) =>
     post<ChatResponse>("/assistant/chat", { message, history: history.slice(-8) }, signal),
+  me: (signal?: AbortSignal) => request<Me>("/auth/me", { signal }),
+  login: (email: string, password: string) => post<Me>("/auth/login", { email, password }),
+  logout: () => post<{ ok: boolean }>("/auth/logout", {}),
+  hybridSearch: (query: string, requirements?: Requirements, signal?: AbortSignal) =>
+    post<HybridSearchResponse>("/search/hybrid", { query, requirements, limit: 8 }, signal),
+  checkRequirements: (product_id: string, requirements: Requirements) =>
+    post<CompatibilityResponse>("/compatibility", { product_id, requirements }),
+  modulePair: (a: string, b: string) => request<ModulePairResponse>(`/compatibility/modules${toQuery({ a, b })}`),
+  admin: {
+    analytics: (days: number, signal?: AbortSignal) => request<Analytics>(`/admin/analytics${toQuery({ days })}`, { signal }),
+    evaluation: (signal?: AbortSignal) => request<EvaluationReports>("/admin/evaluation", { signal }),
+    documents: (signal?: AbortSignal) => request<DocumentRecord[]>("/admin/documents", { signal }),
+    upload: (file: File) => { const body = new FormData(); body.append("file", file); return request<DocumentRecord>("/admin/documents", { method: "POST", body }); },
+    importBuiltin: () => post<{ added: number }>("/admin/documents/import-builtin", {}),
+    reprocess: (id: number) => post<unknown>(`/admin/documents/${id}/reprocess`, {}),
+    updateDocument: (id: number, patch: { archived?: boolean; selected_version?: number }) =>
+      request<DocumentRecord>(`/admin/documents/${id}`, { method: "PATCH", body: JSON.stringify(patch) }),
+    documentUrl: (id: number, version: number) => `${BASE}/admin/documents/${id}/versions/${version}/file`,
+    preview: () => request<PublishResult>("/admin/catalog/preview"),
+    publish: (confirm_removals: boolean) => post<PublishResult>("/admin/catalog/publish", { confirm_removals }),
+    snapshots: (signal?: AbortSignal) => request<Snapshot[]>("/admin/catalog/snapshots", { signal }),
+    activate: (name: string) => post<unknown>(`/admin/catalog/snapshots/${encodeURIComponent(name)}/activate`, {}),
+    users: (signal?: AbortSignal) => request<TeamUser[]>("/admin/users", { signal }),
+    addUser: (email: string, password: string, role: string) => post<TeamUser>("/admin/users", { email, password, role }),
+    updateUser: (id: number, patch: { role?: string; active?: boolean }) =>
+      request<TeamUser>(`/admin/users/${id}`, { method: "PATCH", body: JSON.stringify(patch) }),
+    saveAssistant: (s: AssistantSettings) => request<AssistantSettings>("/admin/assistant-settings", { method: "PUT", body: JSON.stringify(s) }),
+  },
   /** Original PDF served by the backend; most viewers honour #page=N. */
   datasheetUrl: (productId: string, page?: number) =>
     `${BASE}/datasheets/${encodeURIComponent(productId)}${page ? `#page=${page}` : ""}`,

@@ -156,6 +156,12 @@ export default function RecommendPage() {
       {busy && !result && <div aria-busy="true" aria-label="Finding products" className="space-y-4">{[0, 1].map((i) => <div key={i} className="surface space-y-3 p-6"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-24" /></div>)}</div>}
       {result && (
         <section aria-label="Recommendations" className="space-y-5">
+          <ol aria-label="How these results were reached" className="grid gap-2 sm:grid-cols-4">
+            {[["Requirements", result.requirements_applied.length], ["Products checked", result.evaluated],
+              ["Confirmed", full.length], ["Need verification or miss", result.recommendations.length - full.length]].map(([label, n], i) => (
+              <li key={label} className="surface p-3"><p className="label">{i + 1}. {label}</p><p className="num text-xl font-semibold">{n}</p></li>
+            ))}
+          </ol>
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="text-2xl font-semibold">Results</h2><Badge tone={full.length ? "green" : "amber"}>{full.length} confirmed match{full.length === 1 ? "" : "es"}</Badge>
             <span className="text-xs text-subtle">from {result.evaluated} products</span>

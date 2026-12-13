@@ -1,3 +1,4 @@
+import { scoped } from "@/lib/storageScope";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export const MAX_COMPARE = 6;
@@ -6,12 +7,12 @@ interface Ctx { ids: string[]; add: (id: string) => void; remove: (id: string) =
 const C = createContext<Ctx | null>(null);
 
 function load(): string[] {
-  try { const v = JSON.parse(localStorage.getItem(KEY) ?? "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, MAX_COMPARE) : []; } catch { return []; }
+  try { const v = JSON.parse(localStorage.getItem(scoped(KEY)) ?? "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, MAX_COMPARE) : []; } catch { return []; }
 }
 
 export function CompareProvider({ children }: { children: ReactNode }) {
   const [ids, setIds] = useState<string[]>(load);
-  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch { /* storage unavailable */ } }, [ids]);
+  useEffect(() => { try { localStorage.setItem(scoped(KEY), JSON.stringify(ids)); } catch { /* storage unavailable */ } }, [ids]);
   const add = useCallback((id: string) => setIds((s) => (s.includes(id) || s.length >= MAX_COMPARE ? s : [...s, id])), []);
   const remove = useCallback((id: string) => setIds((s) => s.filter((x) => x !== id)), []);
   const toggle = useCallback((id: string) => setIds((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= MAX_COMPARE ? s : [...s, id])), []);

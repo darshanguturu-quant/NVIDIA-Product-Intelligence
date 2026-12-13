@@ -1,8 +1,10 @@
 import clsx from "clsx";
-import { Bot, GitCompareArrows, Home, LayoutGrid, Moon, Sparkles, Sun, type LucideIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bot, Boxes, GitCompareArrows, Home, LayoutGrid, Menu, Moon, Network, Plug, Search, Settings, Sparkles, Sun, User, type LucideIcon } from "lucide-react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useCompareSelection } from "@/hooks/useCompareSelection";
 import { useTheme } from "@/hooks/useTheme";
+import { useMe, useOtherOrg } from "@/hooks/useAuth";
 
 const NAV: { to: string; label: string; short: string; end?: boolean; Icon: LucideIcon }[] = [
   { to: "/assistant", label: "AI Assistant", short: "Assistant", Icon: Bot },
@@ -11,15 +13,46 @@ const NAV: { to: string; label: string; short: string; end?: boolean; Icon: Luci
   { to: "/recommend", label: "Recommend", short: "Recommend", Icon: Sparkles },
 ];
 
+const MORE: { to: string; label: string; Icon: LucideIcon }[] = [
+  { to: "/discover", label: "Discover", Icon: Search },
+  { to: "/compatibility", label: "Compatibility", Icon: Plug },
+  { to: "/twin", label: "Digital twin", Icon: Boxes },
+  { to: "/architecture", label: "Architecture", Icon: Network },
+];
+
+/** Secondary destinations. Admin appears only for signed-in administrators (the API enforces it regardless). */
+function MoreMenu({ mobile }: { mobile?: boolean }) {
+  const me = useMe();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
+  const items = [...MORE, ...(me?.role === "admin" ? [{ to: "/admin", label: "Admin", Icon: Settings }] : []),
+    { to: "/login", label: me?.authenticated ? "Account" : "Sign in", Icon: User }];
+  return (
+    <div className="relative" onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}
+        className={mobile ? "flex w-full flex-col items-center gap-1 py-2.5 text-2xs font-medium text-subtle" : "rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition hover:text-fg"}>
+        {mobile && <Menu className="h-5 w-5" />}More
+      </button>
+      {open && (
+        <ul className={clsx("surface absolute z-40 w-48 p-1.5", mobile ? "bottom-full right-1 mb-2" : "left-0 top-full mt-2")}>
+          {items.map((n) => <li key={n.to}><NavLink to={n.to} className={({ isActive }) => clsx("flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-sunken", isActive ? "text-accent-strong" : "text-fg")}><n.Icon className="h-4 w-4" />{n.label}</NavLink></li>)}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function Logo() {
+  const org = useOtherOrg();
   return (
     <div className="flex items-center gap-3">
       <div className="relative grid h-9 w-9 place-items-center rounded-xl bg-accent text-accent-on shadow-glow" aria-hidden>
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 18V7l6 8V7M13 7h3a4.5 4.5 0 010 9h-3zM21 7v9" /></svg>
       </div>
       <div className="leading-tight">
-        <p className="text-sm font-semibold tracking-tight">NVIDIA Marketplace</p>
-        <p className="hidden text-2xs text-subtle lg:block">Jetson &amp; IGX product assistant</p>
+        <p className="text-sm font-semibold tracking-tight">{org ? org.org_name : "NVIDIA Marketplace"}</p>
+        <p className="hidden text-2xs text-subtle lg:block">{org ? "Product intelligence" : "Jetson & IGX product assistant"}</p>
       </div>
     </div>
   );
@@ -53,6 +86,7 @@ export function Shell() {
                 {({ isActive }) => (<>{n.label}<span aria-hidden className={clsx("absolute inset-x-3 -bottom-[17px] h-0.5 rounded-full bg-accent transition-all duration-300", isActive ? "opacity-100" : "scale-x-0 opacity-0")} /></>)}
               </NavLink>
             ))}
+            <MoreMenu />
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <button onClick={() => nav("/compare")} aria-label={`Comparison list: ${cmp.ids.length} selected`}
@@ -75,7 +109,7 @@ export function Shell() {
 
       {/* Mobile: app-style bottom tab bar */}
       <nav aria-label="Main (mobile)" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
-        <ul className="mx-auto grid max-w-md grid-cols-5">
+        <ul className="mx-auto grid max-w-md grid-cols-6">
           {[{ to: "/", label: "Home", short: "Home", end: true, Icon: Home }, ...NAV].map((n) => (
             <li key={n.to}>
               <NavLink to={n.to} end={n.end} className={({ isActive }) => clsx("flex flex-col items-center gap-1 py-2.5 text-2xs font-medium transition", isActive ? "text-accent-strong" : "text-subtle")}>
@@ -83,6 +117,7 @@ export function Shell() {
               </NavLink>
             </li>
           ))}
+          <li><MoreMenu mobile /></li>
         </ul>
       </nav>
     </div>

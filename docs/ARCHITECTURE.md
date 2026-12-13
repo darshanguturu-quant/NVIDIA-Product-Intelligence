@@ -13,6 +13,8 @@ flowchart LR
   AST --> DET
   AST --> REG{"LLM_PROVIDER"}
   REG --> GROQ["Groq adapter"]
+  REG -.->|optional, not verified live| NIM["NIM adapter"]
+  API --> DB[("SQLite<br/>users, documents, events")]
   PDF["Datasheet PDFs"] -->|"scripts/build_catalog.py<br/>(no LLM)"| CAT
 ```
 
