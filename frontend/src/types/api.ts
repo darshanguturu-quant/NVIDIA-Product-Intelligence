@@ -229,7 +229,7 @@ export interface Health {
 export interface AssistantSettings { name: string; greeting: string; scope_note: string; out_of_scope_reply: string }
 export interface Me {
   authenticated: boolean; email: string | null; role: "admin" | "customer"; org_id: string; org_name: string; is_default_org?: boolean;
-  assistant: AssistantSettings; auth_mode: string;
+  assistant: AssistantSettings; auth_mode: string; signup_enabled?: boolean;
 }
 export interface HybridHit {
   product: ProductSummary; score: number; matched_by: ("keyword" | "semantic")[]; matches: SpecOut[];

@@ -24,6 +24,7 @@ class Settings(BaseSettings):
 
     embeddings: str = "auto"          # auto | off (local model only; never downloaded at request time)
     auth_mode: str = "open"           # open: anonymous visitors see the default organization; required: sign-in only
+    signup_enabled: bool = True       # self-service customer accounts; ignored (off) when auth_mode is required
     app_data_dir: Path = PROJECT_ROOT / "data" / "tenants"   # database and per-organization files (git-ignored)
     session_secret: SecretStr | None = None                  # generated into app_data_dir when unset
     session_ttl_hours: int = 12

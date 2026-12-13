@@ -132,3 +132,22 @@ def test_required_mode_blocks_anonymous_access(world, client, monkeypatch):
     assert client.get("/api/health").json() == {"status": "ok"}
     assert client.get("/api/assistant/status").status_code == 401
     assert signed_in("admin@nvidia.test").get("/api/products").json()["total"] == 20
+
+
+def test_signup_creates_only_a_default_org_customer(world):
+    with TestClient(app) as c:
+        r = c.post("/api/auth/signup", json={"email": "New@Person.test", "password": PW, "role": "admin", "org_id": "acme"})
+        assert r.status_code == 201, r.text
+        assert (r.json()["role"], r.json()["org_id"], r.json()["email"]) == ("customer", "nvidia", "new@person.test")
+        assert c.get("/api/auth/me").json()["authenticated"] is True
+        assert c.get("/api/admin/users").status_code == 403
+        again = c.post("/api/auth/signup", json={"email": "new@person.test", "password": PW})
+        assert again.status_code == 422 and "already registered" in again.text
+        assert c.post("/api/auth/signup", json={"email": "short@person.test", "password": "short"}).status_code == 422
+
+
+@pytest.mark.parametrize("name,value", [("auth_mode", "required"), ("signup_enabled", False)])
+def test_signup_can_be_off(world, client, monkeypatch, name, value):
+    monkeypatch.setattr(get_settings(), name, value)
+    r = client.post("/api/auth/signup", json={"email": "blocked@person.test", "password": PW})
+    assert r.status_code == 403

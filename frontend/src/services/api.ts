@@ -136,6 +136,7 @@ export const api = {
     post<ChatResponse>("/assistant/chat", { message, history: history.slice(-8) }, signal),
   me: (signal?: AbortSignal) => request<Me>("/auth/me", { signal }),
   login: (email: string, password: string) => post<Me>("/auth/login", { email, password }),
+  signup: (email: string, password: string) => post<Me>("/auth/signup", { email, password }),
   logout: () => post<{ ok: boolean }>("/auth/logout", {}),
   hybridSearch: (query: string, requirements?: Requirements, signal?: AbortSignal) =>
     post<HybridSearchResponse>("/search/hybrid", { query, requirements, limit: 8 }, signal),
