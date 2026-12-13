@@ -76,7 +76,7 @@ def chat(body: ChatRequest, tenant: Tenant = Depends(get_tenant), llm: LLM = Dep
 def status(llm: LLM = Depends(get_llm), _: Principal = Depends(get_principal)):
     if isinstance(llm, NullLLM):
         return AssistantStatus(configured=False, provider=get_settings().llm_provider, model=get_settings().groq_model, model_available=None,
-                               message="GROQ_API_KEY is not set in backend/.env; the assistant is disabled. "
+                               message=f"{llm.reason.rstrip('.')}; the assistant is disabled. "
                                        "Product, search, compare and recommend endpoints are unaffected.")
     provider = getattr(llm, "provider", "custom")
     try:

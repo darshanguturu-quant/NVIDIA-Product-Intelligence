@@ -105,11 +105,14 @@ class NullLLM:
     provider = "none"
     model = "(not configured)"
 
+    def __init__(self, reason: str = "GROQ_API_KEY is not set in backend/.env."):
+        self.reason = reason
+
     def complete(self, messages, *, json_mode=True, max_tokens=1500):
-        raise LLMError("not_configured", "GROQ_API_KEY is not set in backend/.env.")
+        raise LLMError("not_configured", self.reason)
 
     def list_models(self):
-        raise LLMError("not_configured", "GROQ_API_KEY is not set in backend/.env.")
+        raise LLMError("not_configured", self.reason)
 
 
 def extract_json(text: str) -> dict:
@@ -218,7 +221,12 @@ def _build_groq(s: Settings) -> LLM:
 
 
 # Provider adapters register here; LLM_PROVIDER selects one.
-PROVIDERS: dict[str, Callable[[Settings], LLM]] = {"groq": _build_groq}
+def _build_nim(s: Settings) -> LLM:
+    from app.services.nim import build_nim   # imported here: nim imports from this module
+    return build_nim(s)
+
+
+PROVIDERS: dict[str, Callable[[Settings], LLM]] = {"groq": _build_groq, "nim": _build_nim}
 
 
 def build_llm(s: Settings) -> LLM:

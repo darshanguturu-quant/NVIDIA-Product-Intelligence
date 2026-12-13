@@ -146,7 +146,7 @@ Question text is stored by default and may contain customer information; set
 
 ## Model providers
 `app/services/llm.py` defines the `LLM` protocol and a `PROVIDERS` registry selected by `LLM_PROVIDER`.
-Only `groq` is registered. Adapters raise `LLMError` (never invent an answer) and report token counts with
+`groq` (default) and `nim` are registered; see [NVIDIA.md](NVIDIA.md). Adapters raise `LLMError` (never invent an answer) and report token counts with
 `record_tokens`.
 
 ## Telemetry
@@ -169,5 +169,4 @@ Calls and time are measured by the `MeteredLLM` wrapper. Token counts come from 
 | Verifier | Comparative wording is not checked; Unicode minus handling | Deferred |
 
 ## Not implemented
-NVIDIA NIM
-adapter, digital twin. NVIDIA NeMo, Triton and Omniverse are not integrated.
+NVIDIA NeMo, Triton and Omniverse are not integrated; NIM has not been verified live.

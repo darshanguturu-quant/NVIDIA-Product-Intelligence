@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     catalog_path: Path = PROJECT_ROOT / "data" / "nvidia_product_catalog.xlsx"
     datasheet_dir: Path = PROJECT_ROOT / "datasheets"
     llm_provider: str = "groq"
+    nim_api_key: SecretStr | None = None
+    nim_base_url: str = "https://integrate.api.nvidia.com/v1"
+    nim_model: str = ""
     groq_api_key: SecretStr | None = None
     groq_model: str = "openai/gpt-oss-120b"
     groq_timeout_s: float = 25.0
