@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import threading
 import time
-from collections import defaultdict, deque
+from collections import deque
 
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
@@ -16,17 +16,20 @@ from app.services import accounts
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 WINDOW_S, MAX_FAILURES = 300, 5
-_failures: dict[str, deque] = defaultdict(deque)
+_failures: dict[str, deque] = {}       # only keys with recent failures are kept
 _lock = threading.Lock()
 
 
 def _throttle(key: str, record_failure: bool = False) -> None:
     with _lock:
-        q = _failures[key]
+        q = _failures.get(key, deque())
         while q and q[0] < time.monotonic() - WINDOW_S:
             q.popleft()
         if record_failure:
             q.append(time.monotonic())
+            _failures[key] = q
+        elif not q:
+            _failures.pop(key, None)
         elif len(q) >= MAX_FAILURES:
             raise ApiError(429, "TOO_MANY_ATTEMPTS", "Too many failed sign-ins. Try again in a few minutes.")
 
