@@ -4,14 +4,19 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 
-from app.api.deps import get_catalog
+from app.api.deps import get_catalog, get_datasheet_dir, require_product
+from app.core.config import get_settings
 from app.core.errors import ApiError
 from app.schemas.query import FEATURES
-from app.schemas.results import (CompareRequest, CompareResponse, RecommendRequest, RecommendResponse,
-                                 SearchHit, SearchResponse)
+from app.schemas.results import (CompareRequest, CompareResponse, CompatibilityRequest, CompatibilityResponse,
+                                 HybridHit, HybridSearchRequest, HybridSearchResponse, ModulePairResponse, PassageOut,
+                                 RecommendRequest, RecommendResponse, SearchHit, SearchResponse)
 from app.services import presenters as pr
 from app.services.catalog import Catalog
 from app.services.compare import compare
+from app.services.compatibility import module_pair, requirement_check
+from app.services.criteria import evaluate
+from app.services.retrieval.index import get_index
 from app.services.recommend import recommend
 from app.services.search import search_product, tokenize
 
@@ -34,6 +39,44 @@ def search(q: Annotated[str, Query(min_length=1, max_length=200)], limit: Annota
                                   matches=[pr.spec_out(s) for s in specs[:8]]))
     hits.sort(key=lambda h: (-h.score, h.product.name.lower()))
     return SearchResponse(query=q, total=len(hits), hits=hits[:limit])
+
+
+@router.post("/search/hybrid", response_model=HybridSearchResponse, tags=["search"],
+             summary="Keyword + semantic search over products and datasheet text, with structured filters")
+def hybrid_search(body: HybridSearchRequest, catalog: Catalog = Depends(get_catalog),
+                  datasheets=Depends(get_datasheet_dir)):
+    index = get_index(catalog, datasheets, get_settings().embeddings)
+    hits, excluded = [], 0
+    for h in index.search(body.query, limit=max(len(catalog.products), 1)):
+        p = catalog.products[h.product_id]
+        unverified: list[str] = []
+        if body.requirements and body.requirements.active():
+            res = evaluate(p, body.requirements)
+            if any(r.status == "NOT_MET" for r in res):
+                excluded += 1
+                continue
+            unverified = [r.label for r in res if r.status == "UNVERIFIED"]
+        hits.append(HybridHit(product=pr.summary(p), score=round(h.score, 5), matched_by=h.matched_by, unverified=unverified,
+                              matches=[pr.spec_out(s) for s in h.specs],
+                              passages=[PassageOut(datasheet=x.datasheet, page=x.page, text=x.text[:320]) for x in h.passages]))
+    return HybridSearchResponse(query=body.query, mode=index.mode, hits=hits[:body.limit], excluded_by_requirements=excluded)
+
+
+@router.post("/compatibility", response_model=CompatibilityResponse, tags=["compatibility"],
+             summary="Check one product against deployment requirements")
+def compatibility(body: CompatibilityRequest, catalog: Catalog = Depends(get_catalog)):
+    if not body.requirements.active():
+        raise ApiError(422, "NO_REQUIREMENTS", "Provide at least one requirement.")
+    p = require_product(catalog, body.product_id)
+    overall, res = requirement_check(p, body.requirements)
+    return CompatibilityResponse(product_id=p.product_id, overall=overall, criteria=[pr.criterion_out(r) for r in res])
+
+
+@router.get("/compatibility/modules", response_model=ModulePairResponse, tags=["compatibility"],
+            summary="Does a system's datasheet list a module?")
+def compatibility_modules(a: str, b: str, catalog: Catalog = Depends(get_catalog)):
+    r = module_pair(require_product(catalog, a), require_product(catalog, b))
+    return ModulePairResponse(verdict=r.verdict, summary=r.summary, evidence=[pr.spec_out(s) for _, s in r.evidence])
 
 
 def _run_compare(catalog: Catalog, ids: list[str], attributes, diff_only) -> CompareResponse:

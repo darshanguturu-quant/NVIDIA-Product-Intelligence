@@ -62,6 +62,51 @@ class SourcesResponse(BaseModel):
     sources: list[SourceRef]
 
 
+class HybridSearchRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=300)
+    requirements: QuerySpec | None = None
+    limit: int = Field(8, ge=1, le=20)
+
+
+class PassageOut(BaseModel):
+    datasheet: str
+    page: int
+    text: str
+
+
+class HybridHit(BaseModel):
+    product: ProductSummary
+    score: float
+    matched_by: list[Literal["keyword", "semantic"]]
+    matches: list[SpecOut]
+    passages: list[PassageOut]
+    unverified: list[str] = Field([], description="Requirements the catalog cannot confirm for this product")
+
+
+class HybridSearchResponse(BaseModel):
+    query: str
+    mode: str = Field(description="keyword | keyword+semantic")
+    hits: list[HybridHit]
+    excluded_by_requirements: int = 0
+
+
+class CompatibilityRequest(BaseModel):
+    product_id: str = Field(max_length=120)
+    requirements: QuerySpec
+
+
+class CompatibilityResponse(BaseModel):
+    product_id: str
+    overall: Literal["COMPATIBLE", "INCOMPATIBLE", "UNVERIFIED"]
+    criteria: list[CriterionOut]
+
+
+class ModulePairResponse(BaseModel):
+    verdict: Literal["LISTED", "SAME_FAMILY_UNCONFIRMED", "NOT_STATED", "UNVERIFIABLE", "NOT_A_PAIR"]
+    summary: str
+    evidence: list[SpecOut]
+
+
 class CompareRequest(BaseModel):
     product_ids: list[Annotated[str, Field(max_length=120)]] = Field(min_length=2, max_length=6)
     attributes: list[Annotated[str, Field(max_length=120)]] | None = Field(None, max_length=50, description="Restrict to these attribute names")

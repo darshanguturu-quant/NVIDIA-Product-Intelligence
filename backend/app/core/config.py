@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     groq_timeout_s: float = 25.0
     groq_max_attempts: int = 3
 
+    embeddings: str = "auto"          # auto | off (local model only; never downloaded at request time)
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     def resolved(self, p: Path) -> Path:

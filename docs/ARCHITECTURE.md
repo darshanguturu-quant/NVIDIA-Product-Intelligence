@@ -36,6 +36,33 @@ sequenceDiagram
   S-->>U: answer, sources, grounding, telemetry
 ```
 
+## Retrieval and routing
+
+```mermaid
+flowchart TD
+  Q["Question"] --> R{"router.classify"}
+  R -->|compatibility + named product| C["compatibility service<br/>no model call"]
+  R -->|otherwise| U["LLM: intent + requirements"]
+  U --> F["follow-up context from history"]
+  F --> G["deterministic retrieval / filtering"]
+  G -->|no requirements to filter on| H["hybrid search<br/>shown as unconfirmed matches"]
+  G --> E["evidence with spec ids"]
+  C --> E
+  H --> E
+```
+
+- **Hybrid search** (`services/retrieval/`): BM25 over one record per product plus datasheet page passages, fused
+  by reciprocal rank with optional local `all-MiniLM-L6-v2` embeddings. The model is loaded in the background;
+  until it is ready, and when it is unavailable (`EMBEDDINGS=off` or not cached), search is keyword only and the
+  response says so. `sentence-transformers` is not a required dependency. Passages help find products; values
+  always come from catalog rows.
+- **Compatibility** (`services/compatibility.py`): module/system verdicts are `LISTED`,
+  `SAME_FAMILY_UNCONFIRMED`, `NOT_STATED`, `UNVERIFIABLE` or `NOT_A_PAIR`. Absence is never read as "incompatible".
+- **Confidence** (`services/assistant/confidence.py`): high / medium / low from citations, confirmation status,
+  datasheet flags and measurement basis, with reasons.
+
+Endpoints: `POST /api/search/hybrid`, `POST /api/compatibility`, `GET /api/compatibility/modules?a=&b=`.
+
 ## Model providers
 `app/services/llm.py` defines the `LLM` protocol and a `PROVIDERS` registry selected by `LLM_PROVIDER`.
 Only `groq` is registered. Adapters raise `LLMError` (never invent an answer) and report token counts with
@@ -52,7 +79,7 @@ Calls and time are measured by the `MeteredLLM` wrapper. Token counts come from 
 |---|---|---|
 | Grounding | Verbatim values with datasheet + page; answer verifier with catalog-value fallback | Existing strength |
 | Tenancy / auth | One global catalog, no authentication or roles | Open |
-| Search | Keyword AND-match only; no datasheet passage search | Open |
+| Search | Keyword AND-match only; no datasheet passage search | Addressed by hybrid search |
 | Prompts | "NVIDIA Jetson/IGX" hardcoded | Open |
 | Observability | No latency or token capture | Addressed |
 | Observability | No request history | Open |
@@ -61,5 +88,5 @@ Calls and time are measured by the `MeteredLLM` wrapper. Token counts come from 
 | Verifier | Comparative wording is not checked; Unicode minus handling | Deferred |
 
 ## Not implemented
-Hybrid search, guardrails and evaluation, multi-company access, document management, analytics, NVIDIA NIM
+Guardrails and evaluation, multi-company access, document management, analytics, NVIDIA NIM
 adapter, digital twin. NVIDIA NeMo, Triton and Omniverse are not integrated.

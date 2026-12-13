@@ -53,6 +53,12 @@ class Telemetry(BaseModel):
     completion_tokens: int | None = None
 
 
+class Confidence(BaseModel):
+    """Derived from verification result, statuses, flags and citations - not a model-reported score."""
+    level: Literal["high", "medium", "low", "not_applicable"]
+    reasons: list[str] = []
+
+
 class ChatResponse(BaseModel):
     answer: str = Field(description="Markdown: answer with [n] citations, then Limitations and Sources")
     intent: str
@@ -66,6 +72,9 @@ class ChatResponse(BaseModel):
     trace: list[str] = []
     model: str | None = None
     telemetry: Telemetry | None = None
+    confidence: Confidence | None = None
+    follow_ups: list[str] = []
+    route: str = Field("catalog", description="catalog | compatibility | retrieval")
 
 
 class AssistantStatus(BaseModel):
