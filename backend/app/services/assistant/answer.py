@@ -21,6 +21,14 @@ STRICT RULES
    This applies to EVERY section including **Explanation**: any sentence containing a number must carry the id of the
    fact containing it, or restate no number (say "the minimum operating temperature" instead of repeating "-25 C").
    Always use plain ASCII brackets like [S0123], one id per bracket.
+   **Answer** and **Explanation** sentences are claims too. A summary, ranking or comparison sentence carries the ids of
+   ALL the facts it summarizes, in that sentence ("all three", "higher", "ranked first" included). The headline and the
+   question are not evidence: do not repeat a number from them unless a fact you cite there contains it (the user's own
+   threshold, as in "below -20 °C", is the exception). Product totals from "counts" have no id: state them without one.
+   A sentence saying the catalog lacks something has no id. Never attach an id just to have one.
+   Write minus signs and ranges with the plain ASCII hyphen "-".
+   Wrong: "Both products reach -40 C." Right: "Both products reach -40 C [id of the first][id of the second]."
+   If you do not want to list the ids, write the summary with no number: "Both meet the requested temperature."
 3. Keep INT8 / FP4 / FP32, sparse / dense and Base / Super distinctions exactly as written; a TOPS figure, an FP4 TFLOPS figure
    and an FP32 TFLOPS figure are different measures - never compare or merge them. If a basis is "not stated", say so.
 4. Products with status UNVERIFIED or NOT_MET are NOT matches. Never present them as confirmed. Mention them only to say
@@ -45,6 +53,16 @@ _HEDGE = re.compile(r"unverif|not (?:a )?confirm|(?:could|can)\s?not be verif|ca
                     r"(?:lacks?|missing) (?:a |the |any )?(?:catalog |verified )?(?:value|data|information|entry)|pending verification|"
                     r"needs? (?:to be )?verif|not listed|not stated|not a match|no confirmed", re.I)
 _THRESHOLD = re.compile(r"\b(?:below|under|above|over|than|least|most|beyond|exceed\w*|within|down to|up to|minimum|maximum|requested|required|threshold|target)\b[^\d]*$", re.I)
+
+
+# Hyphen, non-breaking hyphen, figure dash, en dash, minus sign, small and full-width hyphen-minus.
+_DASHES = re.compile("[\u2010-\u2013\u2212\ufe63\uff0d]")
+
+
+def _plain(text: str) -> str:
+    """One ASCII "-" for every dash that can act as a minus sign, so "\u221225" and "\u201325" are read as -25, not 25.
+    Ranges ("10\u201325 W") stay positive: a "-" right after a digit is never taken as a sign."""
+    return _DASHES.sub("-", text)
 
 
 def normalize_citations(text: str) -> str:
@@ -100,7 +118,7 @@ def _name_variants(names: set[str]) -> list[tuple[re.Pattern[str], str]]:
     """Regexes for every way the model may write a product name (with/without brand prefix, '16GB' vs '16 GB')."""
     out = []
     for name in sorted(names, key=len, reverse=True):
-        toks = name.split()
+        toks = _plain(name).split()
         for i in range(len(toks)):
             tail = toks[i:]
             if len(tail) < 2 and i > 0:   # a lone trailing token such as "64GB" is a value, not a product name (a one-word full name like "EAC-2100" is)
@@ -121,6 +139,7 @@ def verify(answer: str, ev: Evidence, question: str) -> list[str]:
       * numbers from the question are only allowed as threshold phrases ("below -20 °C") or in sentences without citations;
       * unconfirmed (UNVERIFIED / NOT_MET) products may only be mentioned with explicit 'not a confirmed match' wording."""
     problems = []
+    answer, question = _plain(answer), _plain(question)          # checked text only; the shown answer is left as written
     cited = set(_CITE.findall(answer))
     unknown = sorted(c for c in cited if c not in ev.specs)
     if unknown:
@@ -138,7 +157,7 @@ def verify(answer: str, ev: Evidence, question: str) -> list[str]:
         supported: set[float] = set(); units: set[str] = set(); unit_nums: dict[str, set[float]] = {}
         for c in ids:
             sp = ev.specs[c]
-            blob = f"{sp.value or ''} {sp.attribute} {notes.get(c, '')}"
+            blob = _plain(f"{sp.value or ''} {sp.attribute} {notes.get(c, '')}")
             supported |= _nums_loose(blob)
             for m in _CLAIM.finditer(blob):
                 if m.group(2):
@@ -172,7 +191,7 @@ def verify(answer: str, ev: Evidence, question: str) -> list[str]:
     bad_status = [n for n, st in ev.statuses.items() if st != "CONFIRMED"]
     for seg in re.split(r"(?<=[.!?])\s+|\n+", answer):
         for name in bad_status:
-            if name.lower() in seg.lower() and not _HEDGE.search(seg):
+            if _plain(name).lower() in seg.lower() and not _HEDGE.search(seg):
                 problems.append(f"presents unconfirmed product '{name}' without qualification")
     return problems
 

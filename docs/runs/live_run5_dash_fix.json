@@ -1,0 +1,490 @@
+{
+ "run_at": "2026-12-13T19:07:17+00:00",
+ "base": "http://127.0.0.1:8000",
+ "model": "openai/gpt-oss-120b",
+ "mock": false,
+ "queries": [
+  {
+   "category": "Product lookup",
+   "question": "Which NVIDIA Jetson module offers the highest AI performance?",
+   "http_status": 200,
+   "seconds": 2.76,
+   "intent": "rank",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "verified",
+    "checks": [
+     "citations_resolve",
+     "numbers_in_evidence",
+     "unverified_not_presented_as_match"
+    ],
+    "attempts": 2
+   },
+   "answer": "**Answer**\nJetson AGX Thor T5000 offers the highest AI performance with 1,035 TOPS [1].\n\n**Key specifications**\n- Max AI Performance (TOPS): 1,035 TOPS [1]\n- Max FP4 AI Performance (TFLOPS): 2,070 TFLOPS [2]\n\n**Explanation**\nThe ranking shows Jetson AGX Thor T5000 ranked first for both TOPS and FP4 TFLOPS, surpassing Jetson T4000 (600 TOPS, 1,200 TFLOPS) and Jetson AGX Orin 64GB (275 TOPS) [1][3][4][2][5].\n\n**Limitations**\n- Jetson AGX Thor T5000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.\n- Jetson T4000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.\n- 2 product(s) in scope list no AI performance (TOPS) figure and are not ranked by it.\n- 9 product(s) in scope list no FP4 AI performance (TFLOPS) figure and are not ranked by it.\n- Each metric is ranked separately; INT8/other TOPS, FP4 TFLOPS and FP32 TFLOPS are different measures and are never converted or merged into one ranking.\n- [Ambiguous] Jetson AGX Thor T5000: 'Max AI Performance (TOPS)' = 1,035 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.\n- [Ambiguous] Jetson T4000: 'Max AI Performance (TOPS)' = 600 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.\n- [Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity.\n\n**Sources**\n[1] NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, page 1 - Max AI Performance (TOPS): 1,035 TOPS\n[2] NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, page 1 - Max FP4 AI Performance (TFLOPS): 2,070 TFLOPS\n[3] NVIDIA_Jetson_T4000_datasheet.pdf, page 1 - Max AI Performance (TOPS): 600 TOPS\n[4] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - Max AI Performance (TOPS): 275 TOPS\n[5] NVIDIA_Jetson_T4000_datasheet.pdf, page 1 - Max FP4 AI Performance (TFLOPS): 1,200 TFLOPS",
+   "sources": [
+    {
+     "n": 1,
+     "product": "Jetson AGX Thor T5000",
+     "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "1,035 TOPS",
+     "spec_id": "S0188"
+    },
+    {
+     "n": 2,
+     "product": "Jetson AGX Thor T5000",
+     "datasheet": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "2,070 TFLOPS",
+     "spec_id": "S0189"
+    },
+    {
+     "n": 3,
+     "product": "Jetson T4000",
+     "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "600 TOPS",
+     "spec_id": "S0299"
+    },
+    {
+     "n": 4,
+     "product": "Jetson AGX Orin 64GB",
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "275 TOPS",
+     "spec_id": "S0156"
+    },
+    {
+     "n": 5,
+     "product": "Jetson T4000",
+     "datasheet": "NVIDIA_Jetson_T4000_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max FP4 AI Performance (TFLOPS)",
+     "value": "1,200 TFLOPS",
+     "spec_id": "S0300"
+    }
+   ],
+   "limitations": [
+    "Jetson AGX Thor T5000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.",
+    "Jetson T4000: the Max AI Performance (TOPS) figure has no precision/sparsity basis stated in its datasheet.",
+    "2 product(s) in scope list no AI performance (TOPS) figure and are not ranked by it.",
+    "9 product(s) in scope list no FP4 AI performance (TFLOPS) figure and are not ranked by it.",
+    "Each metric is ranked separately; INT8/other TOPS, FP4 TFLOPS and FP32 TFLOPS are different measures and are never converted or merged into one ranking.",
+    "[Ambiguous] Jetson AGX Thor T5000: 'Max AI Performance (TOPS)' = 1,035 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+    "[Ambiguous] Jetson T4000: 'Max AI Performance (TOPS)' = 600 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+    "[Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity."
+   ],
+   "products": [
+    "NVIDIA_Jetson_AGX_Thor_T5000",
+    "NVIDIA_Jetson_T4000",
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=rank",
+    "retrieve: rank -> 5 catalog facts",
+    "generate: attempts=2",
+    "verify: passed"
+   ],
+   "understanding": {
+    "intent": "rank",
+    "product_names": [],
+    "requirements": {
+     "category": [
+      "module"
+     ],
+     "platform": "Jetson"
+    },
+    "rank_by": [
+     "ai_tops",
+     "fp4_tflops"
+    ],
+    "order": "desc",
+    "limit": 3
+   }
+  },
+  {
+   "category": "Product comparison",
+   "question": "Compare Jetson Orin NX 16GB and AGX Orin 64GB",
+   "http_status": 200,
+   "seconds": 5.11,
+   "intent": "compare",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "verified",
+    "checks": [
+     "citations_resolve",
+     "numbers_in_evidence",
+     "unverified_not_presented_as_match"
+    ],
+    "attempts": 2
+   },
+   "answer": "**Answer** - The Jetson AGX Orin 64GB provides a larger memory capacity (64 GB [1]) versus 16 GB [2], higher memory bandwidth (204.8 GB/s [3] vs 102 GB/s [4]), a wider power envelope (15–60 W [5] vs 10–25 W [6]), more CPU cores (12 [7] vs 8 [8]), twice the GPU CUDA cores (2,048 [9] vs 1,024 [10]), double the tensor cores (64 [11] vs 32 [12]), and greater max AI performance (275 TOPS [13] vs 100 TOPS [14]), though the TOPS figures have different precision/sparsity bases.\n\n**Key specifications**\n- Power envelope: 15–60 W [5] (AGX) vs 10–25 W [6] (NX)\n- Memory: 64 GB [1] vs 16 GB [2]\n- Memory bandwidth: 204.8 GB/s [3] vs 102 GB/s [4]\n- CPU cores: 12 [7] vs 8 [8]\n- Tensor cores: 64 [11] vs 32 [12]\n- GPU CUDA cores: 2,048 [9] vs 1,024 [10]\n- Max AI performance (TOPS): 275 TOPS [13] vs 100 TOPS [14] (different precision bases)\n\n**Limitations**\n- 'Max AI Performance (TOPS)' is not directly comparable: Precision/sparsity basis differs or is not stated: NVIDIA_Jetson_Orin_NX_16GB: not stated; NVIDIA_Jetson_AGX_Orin_64GB: 275 INT8 TOPS (sparse)\n- 4 conflict/ambiguity flag(s) apply to the compared values (listed below the table header).\n- [Ambiguous] Jetson Orin NX 16GB: 'Max AI Performance (TOPS)' = 100 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.\n- [Ambiguous] Jetson Orin NX 16GB: Table lists 'Max AI Performance, Super mode (TOPS)' = 157 TOPS without a precision/sparsity basis; the summary qualifies it as '157 INT8 TOPS (Super mode)'. Use the summary wording for precision/sparsity.\n- [Ambiguous] Jetson Orin NX 16GB: Summary power '10–40W' equals the Super-mode envelope (10–40 W); base mode is 10–25 W.\n- [Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity.\n\n**Sources**\n[1] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - Memory: 64 GB\n[2] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, page 1 - Memory: 16 GB\n[3] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - Memory Bandwidth (GB/s): 204.8\n[4] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, page 1 - Memory Bandwidth (GB/s): 102\n[5] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - Power Envelope: 15–60 W\n[6] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, page 1 - Power Envelope: 10–25 W\n[7] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - CPU Cores: 12\n[8] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, page 1 - CPU Cores: 8\n[9] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - GPU CUDA Cores: 2,048\n[10] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, page 1 - GPU CUDA Cores: 1,024\n[11] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - Tensor Cores: 64\n[12] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, page 1 - Tensor Cores: 32\n[13] NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, page 1 - Max AI Performance (TOPS): 275 TOPS\n[14] NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, page 1 - Max AI Performance (TOPS): 100 TOPS",
+   "sources": [
+    {
+     "n": 1,
+     "product": "Jetson AGX Orin 64GB",
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Memory",
+     "value": "64 GB",
+     "spec_id": "S0145"
+    },
+    {
+     "n": 2,
+     "product": "Jetson Orin NX 16GB",
+     "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Memory",
+     "value": "16 GB",
+     "spec_id": "S0228"
+    },
+    {
+     "n": 3,
+     "product": "Jetson AGX Orin 64GB",
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Memory Bandwidth (GB/s)",
+     "value": "204.8",
+     "spec_id": "S0147"
+    },
+    {
+     "n": 4,
+     "product": "Jetson Orin NX 16GB",
+     "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Memory Bandwidth (GB/s)",
+     "value": "102",
+     "spec_id": "S0230"
+    },
+    {
+     "n": 5,
+     "product": "Jetson AGX Orin 64GB",
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Power Envelope",
+     "value": "15–60 W",
+     "spec_id": "S0144"
+    },
+    {
+     "n": 6,
+     "product": "Jetson Orin NX 16GB",
+     "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Power Envelope",
+     "value": "10–25 W",
+     "spec_id": "S0226"
+    },
+    {
+     "n": 7,
+     "product": "Jetson AGX Orin 64GB",
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "CPU Cores",
+     "value": "12",
+     "spec_id": "S0148"
+    },
+    {
+     "n": 8,
+     "product": "Jetson Orin NX 16GB",
+     "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "CPU Cores",
+     "value": "8",
+     "spec_id": "S0232"
+    },
+    {
+     "n": 9,
+     "product": "Jetson AGX Orin 64GB",
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "GPU CUDA Cores",
+     "value": "2,048",
+     "spec_id": "S0151"
+    },
+    {
+     "n": 10,
+     "product": "Jetson Orin NX 16GB",
+     "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "GPU CUDA Cores",
+     "value": "1,024",
+     "spec_id": "S0235"
+    },
+    {
+     "n": 11,
+     "product": "Jetson AGX Orin 64GB",
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Tensor Cores",
+     "value": "64",
+     "spec_id": "S0149"
+    },
+    {
+     "n": 12,
+     "product": "Jetson Orin NX 16GB",
+     "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Tensor Cores",
+     "value": "32",
+     "spec_id": "S0233"
+    },
+    {
+     "n": 13,
+     "product": "Jetson AGX Orin 64GB",
+     "datasheet": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "275 TOPS",
+     "spec_id": "S0156"
+    },
+    {
+     "n": 14,
+     "product": "Jetson Orin NX 16GB",
+     "datasheet": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+     "page": 1,
+     "attribute": "Max AI Performance (TOPS)",
+     "value": "100 TOPS",
+     "spec_id": "S0240"
+    }
+   ],
+   "limitations": [
+    "'Max AI Performance (TOPS)' is not directly comparable: Precision/sparsity basis differs or is not stated: NVIDIA_Jetson_Orin_NX_16GB: not stated; NVIDIA_Jetson_AGX_Orin_64GB: 275 INT8 TOPS (sparse)",
+    "4 conflict/ambiguity flag(s) apply to the compared values (listed below the table header).",
+    "[Ambiguous] Jetson Orin NX 16GB: 'Max AI Performance (TOPS)' = 100 TOPS has no stated precision (INT8/FP4/...) or sparse/dense basis.",
+    "[Ambiguous] Jetson Orin NX 16GB: Table lists 'Max AI Performance, Super mode (TOPS)' = 157 TOPS without a precision/sparsity basis; the summary qualifies it as '157 INT8 TOPS (Super mode)'. Use the summary wording for precision/sparsity.",
+    "[Ambiguous] Jetson Orin NX 16GB: Summary power '10–40W' equals the Super-mode envelope (10–40 W); base mode is 10–25 W.",
+    "[Ambiguous] Jetson AGX Orin 64GB: Table lists 'Max AI Performance (TOPS)' = 275 TOPS without a precision/sparsity basis; the summary qualifies it as '275 INT8 TOPS (sparse)'. Use the summary wording for precision/sparsity."
+   ],
+   "products": [
+    "NVIDIA_Jetson_Orin_NX_16GB",
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=compare",
+    "retrieve: compare -> 26 catalog facts",
+    "generate: attempts=2",
+    "verify: passed"
+   ],
+   "understanding": {
+    "intent": "compare",
+    "product_names": [
+     "Jetson Orin NX 16GB",
+     "AGX Orin 64GB"
+    ],
+    "requirements": {},
+    "rank_by": [],
+    "order": "desc",
+    "limit": 3
+   }
+  },
+  {
+   "category": "Technical filtering",
+   "question": "Which products operate below -20°C?",
+   "http_status": 200,
+   "seconds": 3.08,
+   "intent": "filter",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "template_fallback",
+    "checks": [
+     "claim not supported by its own citation(s): '-25\\u202f°C' in \"AIB-MN33-S1, Blox - MX1010-1 and NRU-120S all have a minimum operating temperature of -25 \" (uncited)",
+     "claim not supported by its own citation(s): '-25\\u202f°C' in \"All three confirmed products meet the “operates below -20 °C” requirement because their li\" (uncited)"
+    ],
+    "attempts": 2
+   },
+   "answer": "**Answer** - 3 product(s) confirmed by the catalog: AIB-MN33-S1, Blox - MX1010-1, NRU-120S.\n\n**Key specifications**\n- AIB-MN33-S1: Min Operating Temp (device) = -25 °C [1]\n- AIB-MN33-S1: Operating Temp Condition = Depends on power mode [2]\n- Blox - MX1010-1: Min Operating Temp (device) = -25 °C [3]\n- NRU-120S: Min Operating Temp (device) = -25 °C [4]\n- NRU-120S: Operating Temp Condition = Depends on power mode, Depends on installed peripherals [5]\n\n**Limitations**\n- AIB-MN33-S1: Operating range is conditional: Depends on power mode.\n- NRU-120S: Operating range is conditional: Depends on power mode, Depends on installed peripherals.\n- 14 product(s) could not be verified for: Operates below -20 °C - the catalog has no value to confirm or rule them out (IGX Orin 700, IGX T5000, IGX Thor Developer Kit Mini, Jetson AGX Orin 32GB, Jetson AGX Orin 64GB, Jetson AGX Orin Industrial, Jetson AGX Thor T5000, Jetson AGX Xavier 32GB...). They are not confirmed matches.\n- [Ambiguous] AIB-MN33-S1: Operating temperature range is conditional: Depends on power mode\n- [Ambiguous] NRU-120S: Operating temperature range is conditional: Depends on power mode, Depends on installed peripherals\n\n**Sources**\n[1] Aetina_AIB_MN33_S1_datasheet.pdf, page 1 - Min Operating Temp (device): -25 °C\n[2] Aetina_AIB_MN33_S1_datasheet.pdf, page 1 - Operating Temp Condition: Depends on power mode\n[3] AI_Blox_Blox_MX1010_1_datasheet.pdf, page 1 - Min Operating Temp (device): -25 °C\n[4] Neousys_NRU_120S_datasheet.pdf, page 1 - Min Operating Temp (device): -25 °C\n[5] Neousys_NRU_120S_datasheet.pdf, page 1 - Operating Temp Condition: Depends on power mode, Depends on installed peripherals",
+   "sources": [
+    {
+     "n": 1,
+     "product": "AIB-MN33-S1",
+     "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+     "page": 1,
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "spec_id": "S0061"
+    },
+    {
+     "n": 2,
+     "product": "AIB-MN33-S1",
+     "datasheet": "Aetina_AIB_MN33_S1_datasheet.pdf",
+     "page": 1,
+     "attribute": "Operating Temp Condition",
+     "value": "Depends on power mode",
+     "spec_id": "S0062"
+    },
+    {
+     "n": 3,
+     "product": "Blox - MX1010-1",
+     "datasheet": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+     "page": 1,
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "spec_id": "S0020"
+    },
+    {
+     "n": 4,
+     "product": "NRU-120S",
+     "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+     "page": 1,
+     "attribute": "Min Operating Temp (device)",
+     "value": "-25 °C",
+     "spec_id": "S0368"
+    },
+    {
+     "n": 5,
+     "product": "NRU-120S",
+     "datasheet": "Neousys_NRU_120S_datasheet.pdf",
+     "page": 1,
+     "attribute": "Operating Temp Condition",
+     "value": "Depends on power mode, Depends on installed peripherals",
+     "spec_id": "S0369"
+    }
+   ],
+   "limitations": [
+    "AIB-MN33-S1: Operating range is conditional: Depends on power mode.",
+    "NRU-120S: Operating range is conditional: Depends on power mode, Depends on installed peripherals.",
+    "14 product(s) could not be verified for: Operates below -20 °C - the catalog has no value to confirm or rule them out (IGX Orin 700, IGX T5000, IGX Thor Developer Kit Mini, Jetson AGX Orin 32GB, Jetson AGX Orin 64GB, Jetson AGX Orin Industrial, Jetson AGX Thor T5000, Jetson AGX Xavier 32GB...). They are not confirmed matches.",
+    "[Ambiguous] AIB-MN33-S1: Operating temperature range is conditional: Depends on power mode",
+    "[Ambiguous] NRU-120S: Operating temperature range is conditional: Depends on power mode, Depends on installed peripherals"
+   ],
+   "products": [
+    "Aetina_AIB_MN33_S1",
+    "AI_Blox_Blox_MX1010_1",
+    "Neousys_NRU_120S"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=filter",
+    "retrieve: filter -> 5 catalog facts",
+    "generate: attempts=2",
+    "verify: failed -> deterministic template (claim not supported by its own citation(s): '-25\\u202f°C' in \"AIB-MN33-S1, Blox - MX1010-1 and NRU-120S all have a minimum operating temperature of -25 \" (uncited); claim not supported by its own citation(s): '-25\\u202f°C' in \"All three confirmed products meet the “operates below -20 °C” requirement because their li\" (uncited))"
+   ],
+   "understanding": {
+    "intent": "filter",
+    "product_names": [],
+    "requirements": {
+     "min_temp_c_lt": -20
+    },
+    "rank_by": [],
+    "order": "desc",
+    "limit": 3
+   }
+  },
+  {
+   "category": "Product recommendation",
+   "question": "Recommend an industrial edge AI system supporting four GMSL2 camera inputs",
+   "http_status": 200,
+   "seconds": 1.98,
+   "intent": "recommend",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "verified",
+    "checks": [
+     "citations_resolve",
+     "numbers_in_evidence",
+     "unverified_not_presented_as_match"
+    ],
+    "attempts": 1
+   },
+   "answer": "**Answer**\nEAC-2100 is the only confirmed industrial edge AI system that supports four GMSL2 camera inputs.\n\n**Key specifications**\n- Manufacturer: Vecow [1]\n- GMSL Camera Inputs: 4 [2]\n\n**Explanation**\nThe catalog confirms that EAC-2100 meets both the system category requirement and the minimum of four GMSL2 camera inputs, making it the suitable recommendation. The other listed systems lack verified GMSL input information and are therefore not confirmed matches.\n\n**Limitations**\n- AIB-MN33-S1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match.\n- Blox - MX1010-1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match.\n\n**Sources**\n[1] Vecow_EAC_2100_datasheet.pdf, page 1 - Manufacturer: Vecow\n[2] Vecow_EAC_2100_datasheet.pdf, page 1 - GMSL Camera Inputs: 4",
+   "sources": [
+    {
+     "n": 1,
+     "product": "EAC-2100",
+     "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+     "page": 1,
+     "attribute": "Manufacturer",
+     "value": "Vecow",
+     "spec_id": "S0469"
+    },
+    {
+     "n": 2,
+     "product": "EAC-2100",
+     "datasheet": "Vecow_EAC_2100_datasheet.pdf",
+     "page": 1,
+     "attribute": "GMSL Camera Inputs",
+     "value": "4",
+     "spec_id": "S0459"
+    }
+   ],
+   "limitations": [
+    "AIB-MN33-S1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match.",
+    "Blox - MX1010-1: could not verify GMSL Camera Inputs >= 4 from the catalog - not a confirmed match."
+   ],
+   "products": [
+    "Vecow_EAC_2100",
+    "Aetina_AIB_MN33_S1",
+    "AI_Blox_Blox_MX1010_1"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=recommend",
+    "retrieve: recommend -> 4 catalog facts",
+    "generate: attempts=1",
+    "verify: passed"
+   ],
+   "understanding": {
+    "intent": "recommend",
+    "product_names": [],
+    "requirements": {
+     "category": [
+      "system"
+     ],
+     "min_gmsl_inputs": 4
+    },
+    "rank_by": [],
+    "order": "desc",
+    "limit": 3
+   }
+  },
+  {
+   "category": "Unanswerable query",
+   "question": "What is the price of Jetson AGX Orin 64GB?",
+   "http_status": 200,
+   "seconds": 1.35,
+   "intent": "spec_lookup",
+   "model": "openai/gpt-oss-120b",
+   "grounding": {
+    "status": "verified",
+    "checks": [
+     "citations_resolve",
+     "numbers_in_evidence",
+     "unverified_not_presented_as_match"
+    ],
+    "attempts": 1
+   },
+   "answer": "**Answer** – The catalog does not provide a price for the Jetson AGX Orin 64GB.\n\n**Explanation** – The catalog lists many technical attributes for this product, but the price field is missing, so no price information can be given.\n\n**Limitations**\n- The catalog has no 'price' for Jetson AGX Orin 64GB. Attributes available for it: CPU Cores, Compute Module Families, Compute Platforms, Device Type, Form Factor, GPU Architecture, GPU CUDA Cores, Max AI Performance (TOPS), Max FP32 TFLOPS, Memory, Memory Bandwidth (GB/s), Memory Type, Module Max TTP Temperature, NVDLA Engines....",
+   "sources": [],
+   "limitations": [
+    "The catalog has no 'price' for Jetson AGX Orin 64GB. Attributes available for it: CPU Cores, Compute Module Families, Compute Platforms, Device Type, Form Factor, GPU Architecture, GPU CUDA Cores, Max AI Performance (TOPS), Max FP32 TFLOPS, Memory, Memory Bandwidth (GB/s), Memory Type, Module Max TTP Temperature, NVDLA Engines...."
+   ],
+   "products": [
+    "NVIDIA_Jetson_AGX_Orin_64GB"
+   ],
+   "clarification": null,
+   "trace": [
+    "understand: intent=spec_lookup",
+    "retrieve: spec_lookup -> 0 catalog facts",
+    "generate: attempts=1",
+    "verify: passed"
+   ],
+   "understanding": {
+    "intent": "spec_lookup",
+    "product_names": [
+     "Jetson AGX Orin 64GB"
+    ],
+    "attribute": "price",
+    "requirements": {},
+    "rank_by": [],
+    "order": "desc",
+    "limit": 3
+   }
+  }
+ ]
+}

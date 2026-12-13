@@ -261,3 +261,25 @@ def test_dimensions_written_differently_from_the_catalog_still_verify(catalog):
 def test_non_finite_filter_values_are_rejected(client, query):
     r = client.get(f"/api/products?{query}")
     assert r.status_code == 422 and r.json()["error"]["code"] == "INVALID_REQUEST"
+
+
+# ---------------- verifier: models write minus signs and ranges with typographic dashes
+MINUS_SIGNS = ["-", "−", "–", "‐", "‑", "‒"]   # ASCII, minus, en dash, hyphen, non-breaking, figure dash
+
+
+@pytest.mark.parametrize("dash", MINUS_SIGNS)
+def test_negative_temperature_verifies_with_any_minus_sign(catalog, dash):
+    ev = _ev(catalog, ("Aetina_AIB_MN33_S1", "Min Operating Temp (device)"))  # -25 °C
+    sid, q = ev.facts[0]["id"], f"Which products operate below {dash}20 °C?"
+    assert verify(f"AIB-MN33-S1 operates down to {dash}25 °C [{sid}], below the requested {dash}20 °C.", ev, q) == []
+    assert verify(f"AIB-MN33-S1 operates down to 25 °C [{sid}].", ev, q)            # dropped sign is still wrong
+    assert verify(f"AIB-MN33-S1 operates down to {dash}40 °C [{sid}].", ev, q)      # wrong figure is still wrong
+    assert verify(f"AIB-MN33-S1 operates down to {dash}25 °C.", ev, "q")            # still needs its citation
+
+
+@pytest.mark.parametrize("dash", MINUS_SIGNS)
+def test_range_dash_is_not_read_as_a_minus_sign(catalog, dash):
+    ev = _ev(catalog, ("NVIDIA_Jetson_Orin_NX_16GB", "Power Envelope"))      # 10–25 W
+    sid = ev.facts[0]["id"]
+    assert verify(f"Jetson Orin NX 16GB draws 10{dash}25 W [{sid}].", ev, "q") == []
+    assert verify(f"Jetson Orin NX 16GB draws {dash}25 W [{sid}].", ev, "q")     # an invented negative is rejected

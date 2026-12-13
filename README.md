@@ -69,6 +69,7 @@ question -> Groq (intent + structured requirements, JSON only; never answers)
          -> backend verification (every cited id exists, every number appears in the evidence,
             unverified products never presented as matches) -> numbered citations + Limitations + Sources
 ```
+Before checking, minus signs and typographic dashes are read as ASCII `-`, so `−25 °C` and `–25 °C` mean -25, while ranges such as `10–25 W` stay positive.
 If verification fails twice the answer is rebuilt directly from catalog values (`grounding.status = template_fallback`).
 If Groq is unavailable the endpoint returns a structured error (`LLM_RATE_LIMITED` 429, `LLM_TIMEOUT` 504,
 `LLM_NOT_CONFIGURED` / `LLM_UNREACHABLE` / `LLM_AUTH_FAILED` / `LLM_MODEL_UNAVAILABLE` 503) and never an invented answer;
@@ -175,7 +176,7 @@ python scripts/check_groq.py                      # verifies the key AND that GR
 cd backend && uvicorn app.main:app --port 8000    # terminal 1
 cd frontend && npm install && npm run dev         # terminal 2 -> http://localhost:5173
 ```
-Tests: `python -m pytest` (backend + catalog + audit regressions, 183) and `cd frontend && npm test` (95). `pip install -r requirements-dev.txt` installs everything the suite and scripts need; the PDF-vs-catalog tests skip themselves when `datasheets/*.pdf` (git-ignored) are absent. Neither calls Groq.
+Tests: `python -m pytest` (backend + catalog + audit regressions, 214) and `cd frontend && npm test` (95). `pip install -r requirements-dev.txt` installs everything the suite and scripts need; the PDF-vs-catalog tests skip themselves when `datasheets/*.pdf` (git-ignored) are absent. Neither calls Groq.
 Real-Groq demo recording (needs the backend running with a valid key; both refuse to record otherwise):
 `python scripts/live_demo.py [--burst 12]` (API level, writes `docs/live_demo_results.{json,md}`) and
 `cd frontend && npm run e2e:live` (drives the React UI, writes `docs/live_demo_ui.json` + screenshots).
@@ -192,7 +193,7 @@ Real-Groq results are in the next section. The automated tests mock Groq and use
 ## Final live validation (real Groq API, `openai/gpt-oss-120b`)
 Everything in this section was produced by the real Groq API and the real Excel catalog; nothing is mocked and nothing was edited by hand.
 Raw outputs are committed: `docs/live_demo_results.{json,md}` (API run 3), `docs/live_demo_ui.json` + `docs/live_demo_ui-1..5.png`
-(React UI run), and `docs/runs/` (earlier runs). Model availability was confirmed by `scripts/check_groq.py` (the account lists
+(React UI run), and `docs/runs/` (other runs; the newest are in section C2). Model availability was confirmed by `scripts/check_groq.py` (the account lists
 `openai/gpt-oss-120b` and `openai/gpt-oss-20b`, no Llama models) and `GET /api/assistant/status`.
 
 ### A. Five demo queries through the API (`python scripts/live_demo.py`, run 3, final code)
@@ -325,16 +326,32 @@ They surfaced as `LLM_RATE_LIMITED` with the retry hint, and no answer was inven
 Other real-API error paths verified earlier: invalid key -> `LLM_AUTH_FAILED` (HTTP 503, 0.3 s), unreachable Groq -> `LLM_UNREACHABLE` (503, ~11 s).
 The UI's 429 countdown/retry was tested with a mock only; it was not triggered in the live UI run.
 
+### C2. Latest runs, after the minus-sign fix and tighter citation prompt
+Raw output: `docs/runs/live_run5_dash_fix.{json,md}` and `docs/runs/live_run6_prompt_example.{json,md}`. All ten requests returned HTTP 200, 35 s apart.
+
+| Query type | Run 5 | Run 6 |
+|---|---|---|
+| Product lookup | `verified` (attempts 2) | `verified` (attempts 2) |
+| Product comparison | `verified` (attempts 2) | `template_fallback` |
+| Technical filtering | `template_fallback` | `verified` (attempts 2) |
+| Product recommendation | `verified` (attempts 1) | `verified` (attempts 1) |
+| Unanswerable query | `verified` (attempts 1) | `verified` (attempts 1) |
+
+- Each run: **4 model-written answers, 1 catalog-value fallback**, with a different question falling back. Both fallbacks were uncited summary sentences on both attempts. Wording varies between identical requests, so two runs are not a success rate.
+- Run 6 added a worked citation example to the prompt. It also ran while unrelated backend work was uncommitted in the same tree (routing and retrieval in `service.py` and new modules).
+- A `verified` answer can still be loose in words. In run 6 the filtering answer said the three products' ranges are conditional "on power mode and installed peripherals", but the catalog lists no condition for MX1010-1 and only power mode for AIB-MN33-S1. The check does not cover statements without figures.
+
 ### D. Frontend and tests
 - Frontend: `npm test` **95 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
 - Cursor: 27 real-browser checks passed (dot + ring only, small sizes, subtle hover scaling, input/typing/scroll/selection unaffected, touch and reduced-motion untouched, ~61 fps while moving, loop sleeps at rest).
-- Backend: `python -m pytest` **183 passed** (mocked LLM; none of these call Groq).
+- Backend: `python -m pytest` **214 passed** (mocked LLM; none of these call Groq).
 
 ### E. Remaining limitations
-- LLM-wording variance: roughly 2 of 5 live UI answers needed the catalog-value fallback; the strict verifier trades prose quality for traceability.
+- LLM-wording variance: live runs have needed the catalog-value fallback for 0 to 3 of 5 answers; the strict verifier trades prose quality for traceability.
 - Comparative wording is not verified. In API run 3 the comparison answer said the Orin NX offers "less AI performance (100 TOPS)" than the AGX Orin 64GB (275 TOPS) although the two TOPS figures have different/unstated bases; the backend flagged this in the Limitations panel, but the model's sentence did not hedge.
 - The free Groq tier rate-limits aggressively (two calls per question); keep >=30 s between scripted questions. A 429 burst test (`--burst`) was not run to avoid exhausting the daily quota.
 - The grounding checks verify numbers, citations and unconfirmed-product handling; they cannot judge the quality of explanatory prose.
+- Two uncited figures are still accepted: `1` or `2` with any unit, and a number copied from the question (for example an uncited "It has 16 GB" after asking for at least 16 GB). The prompt asks for citations on these, but the verifier does not enforce it.
 - Datasheet PDFs are not committed (git-ignored); the "Open datasheet" links work only where `datasheets/` exists next to the backend.
 
 ## Full code audit (all layers) - what was found and fixed
