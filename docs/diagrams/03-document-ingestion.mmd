@@ -1,0 +1,21 @@
+---
+title: "3. Datasheet ingestion"
+---
+%% Source of truth for this diagram. Traced from: api/documents.py, services/documents.py, ingestion.py
+flowchart TD
+  ADMIN(["Company admin"]) -->|"upload PDF"| VAL{"Admin, .pdf, PDF header,<br/>10 MB, not a duplicate"}
+  VAL -->|rejected| ERR["4xx with reason"]
+  VAL -->|accepted| SAVE["New version<br/>status queued"]
+  SAVE --> BG["Background task"]
+  BG --> EXT["build_catalog.extract_pdf<br/>table rows with page numbers"]
+  EXT --> CHK{"All page text accounted for,<br/>50 pages max,<br/>no instruction-like text"}
+  CHK -->|no| FAIL["status failed<br/>problems shown"]
+  CHK -->|yes| FLAG["detect_flags<br/>conflicts and ambiguities"]
+  FLAG --> OK["status extracted"]
+  OK --> PREV["Preview publish<br/>added, changed, removed"]
+  PREV -->|"admin publishes"| BUILD["Write snapshot<br/>catalog.xlsx and PDFs"]
+  BUILD --> LOAD{"Catalog.load validates"}
+  LOAD -->|invalid| DROP["Snapshot deleted,<br/>live catalog unchanged"]
+  LOAD -->|valid| PTR["Atomically switch active.txt"]
+  PTR --> LIVE["New catalog is live"]
+  LIVE -.->|"activate an older snapshot"| PTR

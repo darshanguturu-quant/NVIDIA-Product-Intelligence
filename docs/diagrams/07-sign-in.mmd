@@ -1,0 +1,23 @@
+---
+title: "5b. Sign-up, sign-in and sessions"
+---
+%% Source of truth for this diagram. Traced from: api/auth.py, core/security.py
+sequenceDiagram
+  participant B as Browser
+  participant A as Auth API
+  participant D as SQLite
+  opt new visitor, AUTH_MODE open and SIGNUP_ENABLED
+    B->>A: POST /api/auth/signup
+    A->>A: limit 10 attempts per hour per address
+    A->>D: create customer in the default organization
+    A-->>B: session cookie, email not verified
+  end
+  B->>A: POST /api/auth/login
+  A->>A: block after 5 failures in 5 minutes
+  A->>D: find user by email
+  A->>A: scrypt verify, same work if unknown
+  A-->>B: HttpOnly SameSite=Strict cookie, 12 hours
+  B->>A: later request with the cookie
+  A->>D: reload user, reject if deactivated
+  B->>A: POST /api/auth/logout
+  A-->>B: cookie cleared

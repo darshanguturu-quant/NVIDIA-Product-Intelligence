@@ -1,0 +1,11 @@
+---
+title: "8. Browser digital twin"
+---
+%% Source of truth for this diagram. Traced from: frontend digital twin page
+flowchart LR
+  CFG(["Cameras, connection,<br/>temperature, memory, speed"]) --> SIM["Scripted three.js scene<br/>or 2D top view"]
+  CFG --> RQ["requirementsFor"]
+  RQ -->|"POST /api/recommend"| REC["Criteria engine on<br/>the organization's catalog"]
+  REC --> RES["Systems: confirmed,<br/>unverified, misses"]
+  RES --> BRIEF["Deployment brief JSON"]
+  CFG --> USD["OpenUSD text export"]

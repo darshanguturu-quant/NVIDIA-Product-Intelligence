@@ -1,0 +1,21 @@
+---
+title: "6. Analytics"
+---
+%% Source of truth for this diagram. Traced from: services/analytics.py and the routes that call it
+flowchart LR
+  subgraph SRC["Routes that record events"]
+    E1["assistant: chat, chat_error"]
+    E2["hybrid search: search"]
+    E3["compare: compare"]
+    E4["recommend form: recommend"]
+    E5["product detail: product_view"]
+  end
+  REC["analytics.record<br/>best effort"] --> DB[("SQLite events<br/>org, time, kind, JSON")]
+  E1 --> REC
+  E2 --> REC
+  E3 --> REC
+  E4 --> REC
+  E5 --> REC
+  DB --> AGG["summary, on request"]
+  CAT[("Organization catalog")] --> AGG
+  AGG -->|"GET /api/admin/analytics"| DASH["Admin dashboard"]

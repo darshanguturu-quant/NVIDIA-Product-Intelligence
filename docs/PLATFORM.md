@@ -25,6 +25,10 @@ python scripts/manage.py create-user acme admin@acme.example --role admin
 
 Passwords are prompted for (10+ characters). Sign in at `/login`; administrators get `/admin`.
 
+Visitors can also create their own account on `/login`. It is always a `customer` in the default organization;
+administrator accounts are still created as above or by an administrator. Email addresses are not verified.
+Set `SIGNUP_ENABLED=false` to turn sign-up off; it is always off when `AUTH_MODE=required`.
+
 A new organization starts with an empty catalog. Its admin uploads datasheets under **Admin → Documents**,
 chooses **Preview publish**, then **Publish**. To bring the NVIDIA datasheets under management, the default
 organization's admin uses **Import repository datasheets**.
@@ -38,7 +42,7 @@ Set `AUTH_MODE=required` to require sign-in for everything, and `COOKIE_SECURE=t
 | `/discover` | Hybrid search with catalog-checked filters |
 | `/compatibility` | Module ↔ system statement check; product vs deployment requirements |
 | `/twin` | Browser simulation of an inspection cell, hardware check, OpenUSD text export |
-| `/architecture` | Interactive diagrams rendered from these documents |
+| `/architecture` | Interactive diagrams rendered from [diagrams/](diagrams/README.md) |
 | `/admin` | Analytics, documents, AI evaluation, team and assistant settings |
 
 ## Status of each capability

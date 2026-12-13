@@ -1,0 +1,18 @@
+---
+title: "5. Multi-tenant isolation"
+---
+%% Source of truth for this diagram. Traced from: api/deps.py, services/tenancy.py
+flowchart TD
+  REQ["Request"] --> CRED{"Session cookie<br/>or Bearer token"}
+  CRED -->|"valid"| ROW["Active user row:<br/>organization and role"]
+  CRED -->|"invalid or expired"| E401["401"]
+  CRED -->|"none"| MODE{"AUTH_MODE"}
+  MODE -->|required| E401
+  MODE -->|open| ANON["Anonymous customer<br/>of nvidia"]
+  ROW --> ROLE{"Admin route and<br/>not an admin?"}
+  ROLE -->|yes| E403["403"]
+  ROLE -->|no| REG["TenantRegistry.get<br/>by organization"]
+  ANON --> REG
+  REG --> N[("nvidia<br/>repository catalog<br/>or its snapshot")]
+  REG --> A[("acme<br/>own snapshot,<br/>or empty")]
+  REG --> B[("globex<br/>own snapshot,<br/>or empty")]

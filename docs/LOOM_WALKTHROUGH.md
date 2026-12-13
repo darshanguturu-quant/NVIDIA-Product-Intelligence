@@ -1,6 +1,6 @@
 # Loom walkthrough
 
-About 9 minutes. Diagrams are at `/architecture` in the app (or in [ARCHITECTURE.md](ARCHITECTURE.md)). Lines in
+About 9 minutes. Diagrams are at `/architecture` in the app (source files in [diagrams/](diagrams/README.md)). Lines in
 quotes are suggested speech; rewrite them in your own voice.
 
 ## Before recording

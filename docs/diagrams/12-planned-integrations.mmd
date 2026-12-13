@@ -1,0 +1,15 @@
+---
+title: "PLANNED integrations - none of this is built"
+---
+%% Design options from docs/NVIDIA.md
+flowchart LR
+  API["FastAPI<br/>built"] --> P{"LLM_PROVIDER<br/>built"}
+  P --> NIM["NIM endpoint<br/>adapter built, tested with a mock only"]:::mockonly
+  API -.-> T["PLANNED<br/>Triton Inference Server"]:::planned
+  T -.-> E["PLANNED<br/>embedding model, ONNX"]:::planned
+  T -.-> R["PLANNED<br/>re-ranker"]:::planned
+  API -.-> G["PLANNED<br/>NeMo Guardrails"]:::planned
+  API -.-> EV["PLANNED<br/>NeMo Evaluator"]:::planned
+  TWIN["Browser twin, OpenUSD text export<br/>built"] -.-> OV["PLANNED<br/>Omniverse / Isaac Sim"]:::planned
+  classDef planned stroke-dasharray:6 4
+  classDef mockonly stroke-dasharray:2 3

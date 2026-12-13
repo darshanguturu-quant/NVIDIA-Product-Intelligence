@@ -1,0 +1,27 @@
+---
+title: "4. Search and retrieval"
+---
+%% Source of truth for this diagram. Traced from: services/assistant/, services/retrieval/
+flowchart TD
+  AQ(["Assistant question"]) --> R{"Route"}
+  R -->|"requirement check, no model"| RCHK["requirements.py rules:<br/>check every constraint"]
+  R -->|"compatibility, product named"| COMP["Compatibility service"]
+  R -->|otherwise| INT["Model: intent<br/>and requirements"]
+  INT --> STRUCT["Criteria engine<br/>MET, NOT MET, UNVERIFIED"]
+  STRUCT --> HAS{"Anything<br/>to filter on?"}
+  HAS -->|yes| EVID["Evidence: spec rows"]
+  HAS -->|"no"| IDX
+  DQ(["Discover page query"]) --> IDX
+  subgraph HYB["Hybrid index, one per catalog"]
+    IDX["Product records and<br/>PDF page passages"]
+    IDX --> BM["BM25 keywords"]
+    IDX -.-> VEC["Local embeddings,<br/>optional"]
+    BM --> RRF["Reciprocal rank fusion"]
+    VEC -.-> RRF
+  end
+  RRF -->|"assistant: unconfirmed matches"| EVID
+  RRF -->|"Discover page"| REQ["Requirement filter,<br/>results with passages"]
+  COMP --> EVID
+  RCHK --> DONE["Backend-written answer<br/>with citations"]
+  EVID --> WORD["Model wording and verification,<br/>or backend template"]
+  WORD --> CONF["Confidence with reasons"]

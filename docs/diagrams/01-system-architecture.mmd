@@ -1,0 +1,46 @@
+---
+title: "1. System architecture"
+---
+%% Source of truth for this diagram. Traced from: api/, services/, frontend/src
+flowchart LR
+  USER(["Customer or company admin"])
+  subgraph BROWSER["Browser - frontend"]
+    UI["React + TypeScript + Vite + Tailwind"]
+    LS[("localStorage<br/>chat history, compare list, theme")]
+  end
+  subgraph BACKEND["FastAPI backend - one Python process"]
+    AUTH["Auth and tenant resolution"]
+    DET["Deterministic services<br/>filter, compare, recommend,<br/>compatibility, search"]
+    AST["Assistant pipeline<br/>guardrails, routing,<br/>verification"]
+    ING["Document ingestion<br/>PyMuPDF, no model"]
+    ANA["Analytics"]
+    PROV{"Model provider"}
+  end
+  subgraph STORE["Storage on the server disk"]
+    XLSX[("Excel catalogs<br/>one per organization")]
+    PDF[("Datasheet PDFs")]
+    SQL[("SQLite<br/>orgs, users,<br/>documents, events")]
+  end
+  subgraph EXT["External services"]
+    GROQ["Groq API"]
+    NIM["NVIDIA NIM endpoint<br/>optional, tested with a mock only"]:::mockonly
+  end
+  USER --> UI
+  UI --> LS
+  UI -->|"REST and SSE /api"| AUTH
+  AUTH --> DET
+  AUTH --> AST
+  AUTH --> ING
+  AUTH --> ANA
+  AUTH --> SQL
+  AST --> DET
+  AST --> PROV
+  DET -->|"read into memory"| XLSX
+  DET --> PDF
+  ING --> PDF
+  ING -->|"publish"| XLSX
+  ING --> SQL
+  ANA --> SQL
+  PROV -->|"HTTPS"| GROQ
+  PROV -.->|"only if selected"| NIM
+  classDef mockonly stroke-dasharray:2 3

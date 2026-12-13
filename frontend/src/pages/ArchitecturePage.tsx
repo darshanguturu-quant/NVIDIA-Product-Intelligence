@@ -2,11 +2,7 @@ import { Maximize, Minus, Plus, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button, PageHeader, Spinner } from "@/components/ui";
 import { useTheme } from "@/hooks/useTheme";
-import { extractDiagrams } from "@/lib/diagrams";
-import architecture from "../../../docs/ARCHITECTURE.md?raw";
-import nvidia from "../../../docs/NVIDIA.md?raw";
-
-const DIAGRAMS = [...extractDiagrams(architecture), ...extractDiagrams(nvidia).map((d) => ({ ...d, title: `${d.title} — not implemented` }))];
+import { DIAGRAMS } from "@/lib/diagrams";
 
 export default function ArchitecturePage() {
   const { theme } = useTheme();
@@ -32,7 +28,7 @@ export default function ArchitecturePage() {
 
   return (
     <>
-      <PageHeader eyebrow="Architecture" title="How the platform works" subtitle="Rendered from the project's own documentation. Each diagram fits the view; zoom in with the buttons and drag to pan." />
+      <PageHeader eyebrow="Architecture" title="How the platform works" subtitle="Rendered from docs/diagrams. Anything marked PLANNED is not built. Each diagram fits the view; zoom in with the buttons and drag to pan." />
       <div role="tablist" aria-label="Diagrams" className="mb-4 flex flex-wrap gap-2">
         {DIAGRAMS.map((d, i) => <Button key={d.title} role="tab" aria-selected={i === index} size="sm" variant={i === index ? "dark" : "secondary"} onClick={() => { setIndex(i); setZoom(1); }}>{d.title}</Button>)}
       </div>

@@ -1,15 +1,15 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
-import architecture from "../../../docs/ARCHITECTURE.md?raw";
 import { AssistantMessage } from "@/components/chat/AssistantMessage";
 import { AuthProvider } from "@/hooks/useAuth";
-import { extractDiagrams } from "@/lib/diagrams";
+import { DIAGRAMS } from "@/lib/diagrams";
 import { scoped, setStorageScope } from "@/lib/storageScope";
 import AdminPage from "@/pages/admin/AdminPage";
 import AssistantPage from "@/pages/AssistantPage";
 import CompatibilityPage from "@/pages/CompatibilityPage";
 import DiscoverPage from "@/pages/DiscoverPage";
+import LoginPage from "@/pages/LoginPage";
 import type { ChatResponse } from "@/types/api";
 import chatPrice from "./fixtures/mock-llm/chat_price.json";
 import productsAll from "./fixtures/real/products_all.json";
@@ -75,6 +75,23 @@ describe("platform pages", () => {
     expect(screen.queryByText("private app")).toBeNull();
   });
 
+  it("visitors can create an account, and mismatched passwords are not sent", async () => {
+    const { calls } = mockFetch({ "GET /api/auth/me": { ...ADMIN, authenticated: false, role: "customer", signup_enabled: true },
+      "POST /api/auth/signup": [422, { error: { code: "SIGNUP_REJECTED", message: "nope" } }] });
+    renderApp(<AuthProvider><LoginPage /></AuthProvider>);
+    await userEvent.click(await screen.findByRole("button", { name: "Create an account" }));
+    await userEvent.type(screen.getByLabelText("Email"), "new@person.test");
+    await userEvent.type(screen.getByLabelText("Password (10+ characters)"), "correct-horse-battery");
+    await userEvent.type(screen.getByLabelText("Confirm password"), "something-else-entirely");
+    await userEvent.click(screen.getByRole("button", { name: "Create account" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("The passwords do not match.");
+    expect(calls.some((c) => c.url.includes("/auth/signup"))).toBe(false);
+    await userEvent.clear(screen.getByLabelText("Confirm password"));
+    await userEvent.type(screen.getByLabelText("Confirm password"), "correct-horse-battery");
+    await userEvent.click(screen.getByRole("button", { name: "Create account" }));
+    expect(calls.find((c) => c.url.includes("/auth/signup"))?.body).toEqual({ email: "new@person.test", password: "correct-horse-battery" });
+  });
+
   it("chat shows confidence with reasons and sends a suggested follow-up", async () => {
     const sent: string[] = [];
     const r = { ...(chatPrice as unknown as ChatResponse), confidence: { level: "low" as const, reasons: ["No datasheet citation supports this answer."] }, follow_ups: ["What is its power envelope?"] };
@@ -84,11 +101,14 @@ describe("platform pages", () => {
     expect(sent).toEqual(["What is its power envelope?"]);
   });
 
-  it("the architecture explorer's diagrams come from the documentation", () => {
-    const d = extractDiagrams(architecture);
-    expect(d.map((x) => x.title)).toContain("2. End-to-end request flow");
-    expect(d.length).toBeGreaterThanOrEqual(5);
-    expect(d.every((x) => /^(flowchart|sequenceDiagram|stateDiagram)/.test(x.code))).toBe(true);
+  it("every diagram file has a title and parses", async () => {
+    const { default: mermaid } = await import("mermaid");
+    expect(DIAGRAMS.map((d) => d.title)).toContain("2. Assistant request flow");
+    expect(DIAGRAMS.length).toBeGreaterThanOrEqual(12);
+    for (const d of DIAGRAMS) {
+      expect(d.code.startsWith("---\ntitle:"), d.title).toBe(true);
+      await expect(mermaid.parse(d.code), d.title).resolves.toBeTruthy();
+    }
   });
 });
 

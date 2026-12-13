@@ -1,0 +1,23 @@
+---
+title: "7. Deployment and integrations"
+---
+%% Source of truth for this diagram. Traced from: vite.config.ts, main.py
+flowchart TB
+  subgraph DEV["Runs today: local development"]
+    VITE["Vite dev server :5173<br/>serves UI, proxies /api"]
+    API["Uvicorn + FastAPI :8000"]
+    FS[("catalog xlsx, data/tenants,<br/>datasheets")]
+    VITE --> API --> FS
+  end
+  API -->|"assistant only"| GROQ["Groq API"]
+  API -.->|"LLM_PROVIDER=nim"| NIM["NIM endpoint<br/>tested with a mock only"]:::mockonly
+  API -.->|"optional"| EMB["Local embedding model"]
+  subgraph PROD["PLANNED - production is not configured in this repository"]
+    PROXY["Reverse proxy with TLS,<br/>one origin"]:::planned
+    STATIC["frontend/dist"]:::planned
+    APP["FastAPI service"]:::planned
+    PROXY -.-> STATIC
+    PROXY -.-> APP
+  end
+  classDef planned stroke-dasharray:6 4
+  classDef mockonly stroke-dasharray:2 3

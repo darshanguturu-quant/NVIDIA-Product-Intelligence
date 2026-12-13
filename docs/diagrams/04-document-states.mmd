@@ -1,0 +1,12 @@
+---
+title: "3b. Document version states"
+---
+%% Source of truth for this diagram. Traced from: services/documents.py
+stateDiagram-v2
+  [*] --> queued: upload
+  queued --> processing
+  processing --> extracted
+  processing --> failed
+  failed --> processing: reprocess
+  extracted --> processing: reprocess
+  extracted --> [*]: included at publish

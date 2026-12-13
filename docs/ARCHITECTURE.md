@@ -1,7 +1,7 @@
 # Architecture
 
 How the platform works, traced from the code. Anything listed as a limitation or "not implemented" is not in the
-product. Related: [PLATFORM.md](PLATFORM.md) (setup) · [LOOM_WALKTHROUGH.md](LOOM_WALKTHROUGH.md) (presentation
+product. The diagrams below are generated from [diagrams/](diagrams/README.md): edit those files, not this copy. Related: [PLATFORM.md](PLATFORM.md) (setup) · [LOOM_WALKTHROUGH.md](LOOM_WALKTHROUGH.md) (presentation
 script) · [NVIDIA.md](NVIDIA.md) · [PERFORMANCE.md](PERFORMANCE.md) · [README](../README.md).
 
 **Three ideas explain most of the design**
@@ -13,7 +13,13 @@ script) · [NVIDIA.md](NVIDIA.md) · [PERFORMANCE.md](PERFORMANCE.md) · [README
 
 ## 1. High-level system architecture
 
+<!-- diagram:01-system-architecture.mmd -->
+<!-- Generated from diagrams/01-system-architecture.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "1. System architecture"
+---
+%% Source of truth for this diagram. Traced from: api/, services/, frontend/src
 flowchart LR
   USER(["Customer or company admin"])
   subgraph BROWSER["Browser - frontend"]
@@ -35,7 +41,7 @@ flowchart LR
   end
   subgraph EXT["External services"]
     GROQ["Groq API"]
-    NIM["NVIDIA NIM endpoint<br/>optional, not verified live"]
+    NIM["NVIDIA NIM endpoint<br/>optional, tested with a mock only"]:::mockonly
   end
   USER --> UI
   UI --> LS
@@ -55,7 +61,10 @@ flowchart LR
   ANA --> SQL
   PROV -->|"HTTPS"| GROQ
   PROV -.->|"only if selected"| NIM
+  classDef mockonly stroke-dasharray:2 3
 ```
+<!-- /diagram -->
+Source: [diagrams/01-system-architecture.mmd](diagrams/01-system-architecture.mmd) · also at `/architecture` in the app.
 
 **What it shows.** A React single-page app talking to one FastAPI service, which reads Excel catalogs and PDFs from
 disk, keeps accounts and events in SQLite, and calls a hosted model only for the assistant.
@@ -84,7 +93,13 @@ There is no separate database server, queue or cache server.
 
 ## 2. End-to-end request flow
 
+<!-- diagram:02-request-flow.mmd -->
+<!-- Generated from diagrams/02-request-flow.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "2. Assistant request flow"
+---
+%% Source of truth for this diagram. Traced from: api/assistant.py, services/assistant/service.py
 sequenceDiagram
   autonumber
   actor U as Customer
@@ -101,6 +116,9 @@ sequenceDiagram
   S->>S: guardrail screen
   alt injection pattern found
     S-->>A: refusal, no model call
+  else requirement check, a product or compatibility plus constraints
+    S->>C: check every requirement per product
+    C-->>S: confirmed, unverified or not met, no model call
   else compatibility question naming a product
     S->>C: module and system statements
     C-->>S: cited facts, no model call
@@ -124,8 +142,11 @@ sequenceDiagram
   F->>A: GET /api/datasheets/id
   A-->>U: the PDF, opened at the cited page
 ```
+<!-- /diagram -->
+Source: [diagrams/02-request-flow.mmd](diagrams/02-request-flow.mmd) · also at `/architecture` in the app.
 
-**What it shows.** One question from keystroke to rendered answer.
+**What it shows.** One question from keystroke to rendered answer. A question that names a product (or asks about
+compatibility) and states requirements is answered by rules in `requirements.py`, without calling the model.
 
 | Step | Detail |
 |---|---|
@@ -156,7 +177,13 @@ copied from the question.
 
 ## 3. Datasheet ingestion architecture
 
+<!-- diagram:03-document-ingestion.mmd -->
+<!-- Generated from diagrams/03-document-ingestion.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "3. Datasheet ingestion"
+---
+%% Source of truth for this diagram. Traced from: api/documents.py, services/documents.py, ingestion.py
 flowchart TD
   ADMIN(["Company admin"]) -->|"upload PDF"| VAL{"Admin, .pdf, PDF header,<br/>10 MB, not a duplicate"}
   VAL -->|rejected| ERR["4xx with reason"]
@@ -175,6 +202,8 @@ flowchart TD
   PTR --> LIVE["New catalog is live"]
   LIVE -.->|"activate an older snapshot"| PTR
 ```
+<!-- /diagram -->
+Source: [diagrams/03-document-ingestion.mmd](diagrams/03-document-ingestion.mmd) · also at `/architecture` in the app.
 
 **What it shows.** How a PDF becomes searchable catalog data.
 
@@ -203,7 +232,13 @@ are not pruned. Spec ids are renumbered on every publish.
 
 ### Document version states
 
+<!-- diagram:04-document-states.mmd -->
+<!-- Generated from diagrams/04-document-states.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "3b. Document version states"
+---
+%% Source of truth for this diagram. Traced from: services/documents.py
 stateDiagram-v2
   [*] --> queued: upload
   queued --> processing
@@ -213,15 +248,24 @@ stateDiagram-v2
   extracted --> processing: reprocess
   extracted --> [*]: included at publish
 ```
+<!-- /diagram -->
+Source: [diagrams/04-document-states.mmd](diagrams/04-document-states.mmd) · also at `/architecture` in the app.
 
 Archiving a document leaves it out of the next publish. Selecting an earlier extracted version rolls a single
 document back; activating an earlier snapshot rolls back the whole catalog.
 
 ## 4. AI search and retrieval architecture
 
+<!-- diagram:05-search-retrieval.mmd -->
+<!-- Generated from diagrams/05-search-retrieval.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "4. Search and retrieval"
+---
+%% Source of truth for this diagram. Traced from: services/assistant/, services/retrieval/
 flowchart TD
   AQ(["Assistant question"]) --> R{"Route"}
+  R -->|"requirement check, no model"| RCHK["requirements.py rules:<br/>check every constraint"]
   R -->|"compatibility, product named"| COMP["Compatibility service"]
   R -->|otherwise| INT["Model: intent<br/>and requirements"]
   INT --> STRUCT["Criteria engine<br/>MET, NOT MET, UNVERIFIED"]
@@ -239,9 +283,12 @@ flowchart TD
   RRF -->|"assistant: unconfirmed matches"| EVID
   RRF -->|"Discover page"| REQ["Requirement filter,<br/>results with passages"]
   COMP --> EVID
+  RCHK --> DONE["Backend-written answer<br/>with citations"]
   EVID --> WORD["Model wording and verification,<br/>or backend template"]
   WORD --> CONF["Confidence with reasons"]
 ```
+<!-- /diagram -->
+Source: [diagrams/05-search-retrieval.mmd](diagrams/05-search-retrieval.mmd) · also at `/architecture` in the app.
 
 **What it shows.** Two kinds of retrieval. **Structured** retrieval (exact filters over catalog values) drives the
 assistant's answers. **Hybrid** text search drives the Discover page and only a fallback in the assistant.
@@ -263,13 +310,17 @@ assistant's answers. **Hybrid** text search drives the Discover page and only a 
 **Technologies.** In-memory Python BM25, optional sentence-transformers. No vector database.
 
 **Implemented / limits.** Implemented. Semantic ranking was checked manually once and tests use a stand-in. First
-model load took 47 s; search is keyword-only until then. Known routing limitation: a requirement question
-containing wording such as "based on <module>" goes to the compatibility route and its other requirements are
-ignored. A follow-up such as "is it compatible with the EAC-2100?" does not resolve "it" on that route.
+model load took 47 s; search is keyword-only until then. Known routing limitation: a follow-up such as "is it compatible with the EAC-2100?" does not resolve "it" on that route.
 
 ## 5. Multi-tenant architecture
 
+<!-- diagram:06-multi-tenant.mmd -->
+<!-- Generated from diagrams/06-multi-tenant.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "5. Multi-tenant isolation"
+---
+%% Source of truth for this diagram. Traced from: api/deps.py, services/tenancy.py
 flowchart TD
   REQ["Request"] --> CRED{"Session cookie<br/>or Bearer token"}
   CRED -->|"valid"| ROW["Active user row:<br/>organization and role"]
@@ -285,6 +336,8 @@ flowchart TD
   REG --> A[("acme<br/>own snapshot,<br/>or empty")]
   REG --> B[("globex<br/>own snapshot,<br/>or empty")]
 ```
+<!-- /diagram -->
+Source: [diagrams/06-multi-tenant.mmd](diagrams/06-multi-tenant.mmd) · also at `/architecture` in the app.
 
 **What it shows.** Where the isolation boundary is. The organization id is **never read from the URL, body or
 header**; it comes from the user's row. `acme` and `globex` are example companies.
@@ -309,11 +362,23 @@ context. Publishing by the `nvidia` admin changes what anonymous visitors see.
 
 ### Sign-in and authorization
 
+<!-- diagram:07-sign-in.mmd -->
+<!-- Generated from diagrams/07-sign-in.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "5b. Sign-up, sign-in and sessions"
+---
+%% Source of truth for this diagram. Traced from: api/auth.py, core/security.py
 sequenceDiagram
   participant B as Browser
   participant A as Auth API
   participant D as SQLite
+  opt new visitor, AUTH_MODE open and SIGNUP_ENABLED
+    B->>A: POST /api/auth/signup
+    A->>A: limit 10 attempts per hour per address
+    A->>D: create customer in the default organization
+    A-->>B: session cookie, email not verified
+  end
   B->>A: POST /api/auth/login
   A->>A: block after 5 failures in 5 minutes
   A->>D: find user by email
@@ -324,13 +389,25 @@ sequenceDiagram
   B->>A: POST /api/auth/logout
   A-->>B: cookie cleared
 ```
+<!-- /diagram -->
+Source: [diagrams/07-sign-in.mmd](diagrams/07-sign-in.mmd) · also at `/architecture` in the app.
 
 Passwords are stored as scrypt hashes; tokens are HMAC-SHA256 signed. Logout clears the cookie but does not revoke
 a copied token before it expires (deactivating the user does). No password reset, SSO, MFA or audit log.
 
+Visitors can register with `POST /api/auth/signup`, which signs them in. The account is always a `customer` of the
+default organization, the email address is not verified, and attempts are limited per client address. Sign-up is off
+when `AUTH_MODE=required` or `SIGNUP_ENABLED=false`.
+
 ## 6. Analytics architecture
 
+<!-- diagram:08-analytics.mmd -->
+<!-- Generated from diagrams/08-analytics.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "6. Analytics"
+---
+%% Source of truth for this diagram. Traced from: services/analytics.py and the routes that call it
 flowchart LR
   subgraph SRC["Routes that record events"]
     E1["assistant: chat, chat_error"]
@@ -349,6 +426,8 @@ flowchart LR
   CAT[("Organization catalog")] --> AGG
   AGG -->|"GET /api/admin/analytics"| DASH["Admin dashboard"]
 ```
+<!-- /diagram -->
+Source: [diagrams/08-analytics.mmd](diagrams/08-analytics.mmd) · also at `/architecture` in the app.
 
 **What it shows.** Events written during normal use and aggregated when an admin opens the dashboard.
 
@@ -366,7 +445,13 @@ are deleted when analytics are read. Question text is stored, and may contain cu
 
 ## 7. Deployment and integration architecture
 
+<!-- diagram:09-deployment.mmd -->
+<!-- Generated from diagrams/09-deployment.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "7. Deployment and integrations"
+---
+%% Source of truth for this diagram. Traced from: vite.config.ts, main.py
 flowchart TB
   subgraph DEV["Runs today: local development"]
     VITE["Vite dev server :5173<br/>serves UI, proxies /api"]
@@ -375,16 +460,20 @@ flowchart TB
     VITE --> API --> FS
   end
   API -->|"assistant only"| GROQ["Groq API"]
-  API -.->|"LLM_PROVIDER=nim"| NIM["NIM endpoint"]
+  API -.->|"LLM_PROVIDER=nim"| NIM["NIM endpoint<br/>tested with a mock only"]:::mockonly
   API -.->|"optional"| EMB["Local embedding model"]
-  subgraph PROD["Production: not configured in this repository"]
-    PROXY["Reverse proxy with TLS,<br/>one origin"]
-    STATIC["frontend/dist"]
-    APP["FastAPI service"]
+  subgraph PROD["PLANNED - production is not configured in this repository"]
+    PROXY["Reverse proxy with TLS,<br/>one origin"]:::planned
+    STATIC["frontend/dist"]:::planned
+    APP["FastAPI service"]:::planned
     PROXY -.-> STATIC
     PROXY -.-> APP
   end
+  classDef planned stroke-dasharray:6 4
+  classDef mockonly stroke-dasharray:2 3
 ```
+<!-- /diagram -->
+Source: [diagrams/09-deployment.mmd](diagrams/09-deployment.mmd) · also at `/architecture` in the app.
 
 **What it shows.** The two processes that run now, their external dependencies, and what a deployment would need.
 
@@ -402,15 +491,24 @@ not send credentials. Add TLS, `COOKIE_SECURE=true`, a request body limit and `A
 
 ### Model provider adapters and NVIDIA NIM
 
+<!-- diagram:10-model-providers.mmd -->
+<!-- Generated from diagrams/10-model-providers.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "7b. Model provider adapters"
+---
+%% Source of truth for this diagram. Traced from: services/llm.py, nim.py
 flowchart LR
   S["Assistant service"] --> W["MeteredLLM<br/>calls, errors, time"]
   W --> REG{"PROVIDERS"}
   REG --> G["GroqLLM<br/>Groq SDK, retries"]
-  REG -.-> N["NimLLM<br/>httpx, OpenAI-compatible"]
+  REG -.-> N["NimLLM<br/>httpx, OpenAI-compatible<br/>tested with a mock only"]:::mockonly
   G -->|"chat.completions"| GA["Groq"]
   N -.->|"/chat/completions, /models"| NA["NIM"]
+  classDef mockonly stroke-dasharray:2 3
 ```
+<!-- /diagram -->
+Source: [diagrams/10-model-providers.mmd](diagrams/10-model-providers.mmd) · also at `/architecture` in the app.
 
 Both adapters take a message list and return text, map failures to the same error kinds and report token usage.
 **NIM is implemented but has only been tested against a mock transport.** It also has no automatic retry, unlike the
@@ -418,7 +516,13 @@ Groq adapter. NeMo, Triton and Omniverse are not integrated: see [NVIDIA.md](NVI
 
 ## 8. Browser digital twin
 
+<!-- diagram:11-digital-twin.mmd -->
+<!-- Generated from diagrams/11-digital-twin.mmd: edit that file, then run scripts/embed_diagrams.py -->
 ```mermaid
+---
+title: "8. Browser digital twin"
+---
+%% Source of truth for this diagram. Traced from: frontend digital twin page
 flowchart LR
   CFG(["Cameras, connection,<br/>temperature, memory, speed"]) --> SIM["Scripted three.js scene<br/>or 2D top view"]
   CFG --> RQ["requirementsFor"]
@@ -427,6 +531,8 @@ flowchart LR
   RES --> BRIEF["Deployment brief JSON"]
   CFG --> USD["OpenUSD text export"]
 ```
+<!-- /diagram -->
+Source: [diagrams/11-digital-twin.mmd](diagrams/11-digital-twin.mmd) · also at `/architecture` in the app.
 
 **What it shows.** A design aid: choose a cell's needs, then check real catalog systems against them. The hardware
 check is its only server call.
@@ -482,7 +588,7 @@ unseen attacks fare. No live evaluation has been run.
 | Products | `GET /api/products`, `/products/{id}`, `/products/{id}/sources`, `/specs/{id}`, `/datasheets/{id}`, `/flags`, `/meta/filters`, `/health` |
 | Tools | `GET /api/search`, `POST /api/search/hybrid`, `GET,POST /api/compare`, `POST /api/recommend`, `POST /api/compatibility`, `GET /api/compatibility/modules` |
 | Assistant | `POST /api/assistant/chat`, `/chat/stream`, `GET /api/assistant/status` |
-| Auth | `POST /api/auth/login`, `/logout`, `GET /api/auth/me` |
+| Auth | `POST /api/auth/signup`, `/login`, `/logout`, `GET /api/auth/me` |
 | Admin | `/api/admin/users`, `/assistant-settings`, `/documents…`, `/catalog/preview`, `/catalog/publish`, `/catalog/snapshots…`, `/analytics`, `/evaluation…` |
 
 Errors use one shape: `{"error": {"code", "message", "details"}}`.

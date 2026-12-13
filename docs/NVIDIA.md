@@ -39,14 +39,7 @@ have this service supply the hardware candidates. That needs an RTX workstation 
 
 ## Triton (future architecture, not implemented)
 
-```mermaid
-flowchart LR
-  API["FastAPI"] --> P{"LLM_PROVIDER"}
-  P --> NIM["NIM endpoint"]
-  API -.future.-> T["Triton Inference Server"]
-  T -.-> E["embedding model (ONNX)"]
-  T -.-> R["re-ranker"]
-```
+**Diagram:** [diagrams/12-planned-integrations.mmd](diagrams/12-planned-integrations.mmd)
 
 Triton becomes worthwhile when embedding or re-ranking volume is too high for in-process CPU inference. The
 seam is the `Embedder` protocol in `services/retrieval/embeddings.py`: a Triton client would implement

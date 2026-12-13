@@ -1,0 +1,12 @@
+---
+title: "7b. Model provider adapters"
+---
+%% Source of truth for this diagram. Traced from: services/llm.py, nim.py
+flowchart LR
+  S["Assistant service"] --> W["MeteredLLM<br/>calls, errors, time"]
+  W --> REG{"PROVIDERS"}
+  REG --> G["GroqLLM<br/>Groq SDK, retries"]
+  REG -.-> N["NimLLM<br/>httpx, OpenAI-compatible<br/>tested with a mock only"]:::mockonly
+  G -->|"chat.completions"| GA["Groq"]
+  N -.->|"/chat/completions, /models"| NA["NIM"]
+  classDef mockonly stroke-dasharray:2 3

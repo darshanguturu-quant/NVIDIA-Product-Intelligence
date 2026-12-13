@@ -1,0 +1,45 @@
+---
+title: "2. Assistant request flow"
+---
+%% Source of truth for this diagram. Traced from: api/assistant.py, services/assistant/service.py
+sequenceDiagram
+  autonumber
+  actor U as Customer
+  participant F as React page
+  participant A as Assistant API
+  participant S as Assistant service
+  participant M as Model
+  participant C as Catalog services
+  participant D as SQLite
+  U->>F: types a question
+  F->>A: POST /api/assistant/chat/stream
+  A->>A: resolve organization, take 1 of 4 slots
+  A->>S: question, history, that catalog
+  S->>S: guardrail screen
+  alt injection pattern found
+    S-->>A: refusal, no model call
+  else requirement check, a product or compatibility plus constraints
+    S->>C: check every requirement per product
+    C-->>S: confirmed, unverified or not met, no model call
+  else compatibility question naming a product
+    S->>C: module and system statements
+    C-->>S: cited facts, no model call
+  else normal question
+    S->>M: call 1 - intent and requirements as JSON
+    M-->>S: intent, product names, filters
+    S->>S: validate schema, resolve names to ids
+    S->>C: rank, filter, compare, recommend or look up
+    C-->>S: facts with spec ids, statuses, limitations
+    S->>M: call 2 - word an answer from these facts
+    M-->>S: markdown with spec ids
+    S->>S: verify ids, numbers, units, products
+    Note over S: one retry, then catalog values
+  end
+  S->>S: confidence, follow-ups, telemetry
+  S-->>A: ChatResponse
+  A->>D: record analytics event
+  A-->>F: SSE stage events, then one result
+  F->>U: answer, citations, limitations, sources
+  U->>F: clicks a citation
+  F->>A: GET /api/datasheets/id
+  A-->>U: the PDF, opened at the cited page
