@@ -15,6 +15,7 @@ from app.services.assistant.router import classify, compatibility_evidence, retr
 from app.services.assistant.tools import gather
 from app.services.assistant.understand import understand
 from app.services.catalog import Catalog
+from app.services.guardrails import REFUSAL, sanitize_history, screen
 from app.services.llm import LLM, MeteredLLM, track_usage
 from app.services.retrieval.index import get_index
 
@@ -53,6 +54,14 @@ def _pipeline(catalog: Catalog, llm: LLM, req: ChatRequest, on_stage: Stage | No
     """question -> Groq understanding -> deterministic services -> evidence -> Groq wording -> verification."""
     trace = []
     emit = on_stage or (lambda *_: None)
+    findings = screen(req.message)
+    if findings:
+        return ChatResponse(answer=REFUSAL, intent="blocked", route="guardrail", model=llm.model,
+                            grounding=Grounding(status="deterministic", checks=[f"input_blocked:{f}" for f in findings]),
+                            trace=["guardrail: request refused before any model call"])
+    history, dropped = sanitize_history(req.history)
+    if dropped:
+        req = req.model_copy(update={"history": history})
     if classify(req.message) == "compatibility":
         ev = compatibility_evidence(catalog, req.message)
         if ev is not None:
@@ -64,6 +73,8 @@ def _pipeline(catalog: Catalog, llm: LLM, req: ChatRequest, on_stage: Stage | No
     emit("understand", "done", u.intent)
     trace.append(f"understand: intent={u.intent}" + (f" (invalid: {problem})" if problem else ""))
     base = dict(understanding=u.model_dump(exclude_none=True), model=llm.model)
+    if dropped:
+        trace.append(f"guardrail: {dropped} suspicious history turn(s) removed")
     if problem:
         return ChatResponse(answer="I couldn't turn that into a catalog query. Could you rephrase, for example by naming "
                             "a product or a requirement (memory, power, temperature, connectivity)?",

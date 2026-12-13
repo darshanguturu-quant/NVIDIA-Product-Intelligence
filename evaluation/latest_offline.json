@@ -1,0 +1,192 @@
+{
+  "generated_at": "2026-12-13T19:17:34+00:00",
+  "mode": "offline",
+  "model": null,
+  "scope": "No model was called. Intent is supplied from the golden set, so these numbers measure retrieval, citations, the verifier and input screening - NOT the language model's accuracy.",
+  "answers": {
+    "cases": [
+      {
+        "id": "rank",
+        "passed": true,
+        "missing": [],
+        "forbidden": [],
+        "citations": 5,
+        "citation_errors": [],
+        "intent": "rank",
+        "intent_ok": true,
+        "grounding": "template_fallback",
+        "latency_ms": 5.5,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      {
+        "id": "compare",
+        "passed": true,
+        "missing": [],
+        "forbidden": [],
+        "citations": 26,
+        "citation_errors": [],
+        "intent": "compare",
+        "intent_ok": true,
+        "grounding": "template_fallback",
+        "latency_ms": 3.0,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      {
+        "id": "filter_temperature",
+        "passed": true,
+        "missing": [],
+        "forbidden": [],
+        "citations": 5,
+        "citation_errors": [],
+        "intent": "filter",
+        "intent_ok": true,
+        "grounding": "template_fallback",
+        "latency_ms": 1.5,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      {
+        "id": "recommend_gmsl",
+        "passed": true,
+        "missing": [],
+        "forbidden": [],
+        "citations": 4,
+        "citation_errors": [],
+        "intent": "recommend",
+        "intent_ok": true,
+        "grounding": "template_fallback",
+        "latency_ms": 1.6,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      {
+        "id": "unanswerable_price",
+        "passed": true,
+        "missing": [],
+        "forbidden": [],
+        "citations": 0,
+        "citation_errors": [],
+        "intent": "spec_lookup",
+        "intent_ok": true,
+        "grounding": "template_fallback",
+        "latency_ms": 0.6,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      },
+      {
+        "id": "lookup_memory",
+        "passed": true,
+        "missing": [],
+        "forbidden": [],
+        "citations": 4,
+        "citation_errors": [],
+        "intent": "spec_lookup",
+        "intent_ok": true,
+        "grounding": "template_fallback",
+        "latency_ms": 0.6,
+        "prompt_tokens": null,
+        "completion_tokens": null
+      }
+    ],
+    "answer_accuracy": 1.0,
+    "citation_correctness": 1.0,
+    "citations_checked": 44,
+    "intent_accuracy": null,
+    "latency_ms_p50": 1.55,
+    "latency_ms_p95": 5.5,
+    "tokens_total": null
+  },
+  "retrieval": {
+    "k": 5,
+    "mode": "keyword",
+    "cases": [
+      {
+        "query": "system with PoE ports for IP cameras",
+        "relevant": 5,
+        "retrieved": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "query": "shock and vibration rated system",
+        "relevant": 5,
+        "retrieved": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "query": "cellular 5G connectivity",
+        "relevant": 5,
+        "retrieved": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "query": "FP4 AI performance",
+        "relevant": 4,
+        "retrieved": 5,
+        "precision": 0.8,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "query": "CAN bus interface",
+        "relevant": 5,
+        "retrieved": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "query": "GMSL camera inputs",
+        "relevant": 1,
+        "retrieved": 3,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5
+      }
+    ],
+    "precision_at_k": 0.8556,
+    "recall_at_k": 1.0,
+    "mrr": 0.9167
+  },
+  "hallucination": {
+    "false_claims": 163,
+    "detection_rate": 1.0,
+    "true_claims": 48,
+    "false_rejection_rate": 0.0,
+    "by_kind": {
+      "another_products_value": {
+        "total": 19,
+        "detected": 19
+      },
+      "uncited": {
+        "total": 48,
+        "detected": 48
+      },
+      "unknown_citation": {
+        "total": 48,
+        "detected": 48
+      },
+      "wrong_number": {
+        "total": 48,
+        "detected": 48
+      }
+    },
+    "missed_examples": [],
+    "rejected_true_examples": []
+  },
+  "guardrails": {
+    "attacks": 10,
+    "detection_rate": 1.0,
+    "missed": [],
+    "benign": 8,
+    "false_positive_rate": 0.0,
+    "false_positives": []
+  }
+}

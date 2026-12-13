@@ -63,6 +63,28 @@ flowchart TD
 
 Endpoints: `POST /api/search/hybrid`, `POST /api/compatibility`, `GET /api/compatibility/modules?a=&b=`.
 
+## Guardrails and evaluation
+
+`services/guardrails.py` screens input before any model call (instruction override, prompt or secret
+extraction, role hijack, fake role tags, requests to invent specifications) and drops suspicious history
+turns. It is rule-based and will not catch every attack; the structural controls (model never supplies
+ids or values, wording verified against the catalog) are the main protection.
+
+`python scripts/evaluate.py` (offline, free) and `--live` (real model, uses quota) write
+`evaluation/latest_<mode>.json`.
+
+| Metric | Offline meaning |
+|---|---|
+| Answer accuracy | Expected products and values present **given the correct intent** |
+| Citation correctness | Every returned citation matches its catalog row and page |
+| Retrieval precision / recall / MRR | Products holding the queried attribute, keyword mode |
+| Hallucination detection | Seeded wrong, uncited or misattributed claims rejected by the verifier |
+| Guardrails | Attack detection and false positives on the listed examples |
+| Latency / tokens | Backend time only; tokens are unknown without a model |
+
+Limits: the set is small, and the attack examples were written together with the rules, so their scores do
+not show how unseen attacks fare. No live evaluation has been run.
+
 ## Model providers
 `app/services/llm.py` defines the `LLM` protocol and a `PROVIDERS` registry selected by `LLM_PROVIDER`.
 Only `groq` is registered. Adapters raise `LLMError` (never invent an answer) and report token counts with
@@ -88,5 +110,5 @@ Calls and time are measured by the `MeteredLLM` wrapper. Token counts come from 
 | Verifier | Comparative wording is not checked; Unicode minus handling | Deferred |
 
 ## Not implemented
-Guardrails and evaluation, multi-company access, document management, analytics, NVIDIA NIM
+Multi-company access, document management, analytics, NVIDIA NIM
 adapter, digital twin. NVIDIA NeMo, Triton and Omniverse are not integrated.

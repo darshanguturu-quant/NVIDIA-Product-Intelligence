@@ -74,7 +74,7 @@ class ChatResponse(BaseModel):
     telemetry: Telemetry | None = None
     confidence: Confidence | None = None
     follow_ups: list[str] = []
-    route: str = Field("catalog", description="catalog | compatibility | retrieval")
+    route: str = Field("catalog", description="catalog | compatibility | retrieval | guardrail")
 
 
 class AssistantStatus(BaseModel):
