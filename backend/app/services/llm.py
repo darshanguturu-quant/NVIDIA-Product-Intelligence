@@ -10,8 +10,10 @@ from dataclasses import dataclass
 from typing import Callable, Iterator, Protocol
 
 import groq
+import httpx
 
 from app.core.config import Settings
+from app.services.net import provider_transport
 
 
 class LLMError(Exception):
@@ -140,7 +142,9 @@ class GroqLLM:
         self.model = model
         self.max_attempts = max(1, max_attempts)
         self._reasoning = "gpt-oss" in model.lower()  # reasoning models spend completion tokens on thinking
-        self._client = groq.Groq(api_key=api_key, timeout=timeout_s, max_retries=0)
+        transport = provider_transport()
+        http = httpx.Client(transport=transport, timeout=timeout_s, follow_redirects=True) if transport else None
+        self._client = groq.Groq(api_key=api_key, timeout=timeout_s, max_retries=0, http_client=http)
 
     def _map(self, e: Exception) -> LLMError:
         if isinstance(e, groq.RateLimitError):

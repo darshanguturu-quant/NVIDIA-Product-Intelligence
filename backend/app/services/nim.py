@@ -8,6 +8,7 @@ import httpx
 
 from app.core.config import Settings
 from app.services.llm import LLMError, NullLLM, record_tokens
+from app.services.net import provider_transport
 
 HOSTED_URL = "https://integrate.api.nvidia.com/v1"
 
@@ -19,7 +20,8 @@ class NimLLM:
                  transport: httpx.BaseTransport | None = None):
         self.model = model
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
-        self._client = httpx.Client(base_url=base_url.rstrip("/"), headers=headers, timeout=timeout_s, transport=transport)
+        self._client = httpx.Client(base_url=base_url.rstrip("/"), headers=headers, timeout=timeout_s,
+                                    transport=transport or provider_transport())
 
     def _request(self, method: str, path: str, **kw) -> httpx.Response:
         try:

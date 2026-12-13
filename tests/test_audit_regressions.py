@@ -255,6 +255,8 @@ def test_dimensions_written_differently_from_the_catalog_still_verify(catalog):
     text = f"Form factor: 699\u2011pin B2B 100\u00d787\u202fmm [{a}] vs 260\u2011pin SO\u2011DIMM 69.6\u00d745\u202fmm [{b}]"
     assert verify(text.replace("Form factor:", "AGX Orin 64GB:", 0), ev, "q") == []
     assert verify(f"Form factor: 100\u00d788 mm [{a}]", ev, "q")                     # a wrong dimension is still caught
+    assert verify(f"Form factor: 100x87 mm [{a}] vs 69.6x45mm [{b}]", ev, "q") == []  # ASCII "x": 69.6 is not read as "69"
+    assert verify(f"Form factor: 69.5x45mm [{b}]", ev, "q")
 
 
 @pytest.mark.parametrize("query", ["min_temp_c_lt=nan", "max_temp_c_gte=nan", "max_power_w=inf", "min_ram_gb=inf"])
