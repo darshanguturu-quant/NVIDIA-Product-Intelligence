@@ -2,7 +2,7 @@
 
 The assistant and catalog basics are in the [README](../README.md). This file covers the platform features.
 Design and diagrams: [ARCHITECTURE.md](ARCHITECTURE.md) · NVIDIA status: [NVIDIA.md](NVIDIA.md) ·
-Measurements: [PERFORMANCE.md](PERFORMANCE.md).
+Measurements: [PERFORMANCE.md](PERFORMANCE.md) · Presentation: [LOOM_WALKTHROUGH.md](LOOM_WALKTHROUGH.md).
 
 ## Run
 
@@ -50,7 +50,7 @@ Set `AUTH_MODE=required` to require sign-in for everything, and `COOKIE_SECURE=t
 | Guardrails | Implemented, rule-based |
 | Evaluation | Offline run implemented; **no live model evaluation has been run** |
 | Organizations, roles, documents, analytics | Implemented and tested |
-| Groq | Existing provider; the new platform code was tested with mocked models only |
+| Groq | Existing provider; one live question was run through the new pipeline on 2026-12-14, automated tests use mocks |
 | NVIDIA NIM | Implemented, **mock-tested only** |
 | Digital twin | Browser simulation, **not Omniverse** |
 | NeMo, Triton | **Not implemented** |

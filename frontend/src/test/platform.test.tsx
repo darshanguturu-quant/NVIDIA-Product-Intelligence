@@ -86,7 +86,7 @@ describe("platform pages", () => {
 
   it("the architecture explorer's diagrams come from the documentation", () => {
     const d = extractDiagrams(architecture);
-    expect(d.map((x) => x.title)).toContain("Assistant request");
+    expect(d.map((x) => x.title)).toContain("2. End-to-end request flow");
     expect(d.length).toBeGreaterThanOrEqual(5);
     expect(d.every((x) => /^(flowchart|sequenceDiagram|stateDiagram)/.test(x.code))).toBe(true);
   });

@@ -10,6 +10,11 @@ AI-powered product assistant for NVIDIA Jetson and IGX products (Rapidflare FDE 
 
 Status: catalog, backend, Groq assistant and frontend are all built; see the run instructions and test status below.
 
+## Platform features and architecture
+Multi-company accounts, datasheet management, analytics, hybrid search and more are described in
+**[docs/PLATFORM.md](docs/PLATFORM.md)** (setup and what is implemented, mocked or planned).
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the diagrams; [docs/LOOM_WALKTHROUGH.md](docs/LOOM_WALKTHROUGH.md) is a presentation script.
+
 ## Grounding rules
 The Excel catalog is the only source of specifications. Units, precision formats (INT8/FP4/FP32), sparse/dense and base/Super modes are preserved; module and system specs are never mixed; missing values are reported as unavailable.
 
@@ -148,7 +153,7 @@ cd frontend
 npm install
 npm run dev            # http://localhost:5173
 ```
-Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 95 tests).
+Other commands: `npm run build`, `npm run typecheck`, `npm test` (Vitest + Testing Library, 107 tests).
 Set `VITE_BACKEND_URL` to point the dev proxy at a different backend (default `http://127.0.0.1:8000`).
 
 | Page | Route | Backend |
@@ -176,7 +181,7 @@ python scripts/check_groq.py                      # verifies the key AND that GR
 cd backend && uvicorn app.main:app --port 8000    # terminal 1
 cd frontend && npm install && npm run dev         # terminal 2 -> http://localhost:5173
 ```
-Tests: `python -m pytest` (backend + catalog + audit regressions, 214) and `cd frontend && npm test` (95). `pip install -r requirements-dev.txt` installs everything the suite and scripts need; the PDF-vs-catalog tests skip themselves when `datasheets/*.pdf` (git-ignored) are absent. Neither calls Groq.
+Tests: `python -m pytest` (244 tests) and `cd frontend && npm test` (107). `pip install -r requirements-dev.txt` installs everything the suite and scripts need; the PDF-vs-catalog tests skip themselves when `datasheets/*.pdf` (git-ignored) are absent. Neither calls Groq.
 Real-Groq demo recording (needs the backend running with a valid key; both refuse to record otherwise):
 `python scripts/live_demo.py [--burst 12]` (API level, writes `docs/live_demo_results.{json,md}`) and
 `cd frontend && npm run e2e:live` (drives the React UI, writes `docs/live_demo_ui.json` + screenshots).
@@ -342,9 +347,9 @@ Raw output: `docs/runs/live_run5_dash_fix.{json,md}` and `docs/runs/live_run6_pr
 - A `verified` answer can still be loose in words. In run 6 the filtering answer said the three products' ranges are conditional "on power mode and installed peripherals", but the catalog lists no condition for MX1010-1 and only power mode for AIB-MN33-S1. The check does not cover statements without figures.
 
 ### D. Frontend and tests
-- Frontend: `npm test` **95 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
+- Frontend: `npm test` **107 passed**, production build OK, 41-check Edge regression passed (catalog/filters/detail/compare/recommend/assistant/mobile/backend-down).
 - Cursor: 27 real-browser checks passed (dot + ring only, small sizes, subtle hover scaling, input/typing/scroll/selection unaffected, touch and reduced-motion untouched, ~61 fps while moving, loop sleeps at rest).
-- Backend: `python -m pytest` **214 passed** (mocked LLM; none of these call Groq).
+- Backend: `python -m pytest` **244 passed** (mocked LLM; none of these call Groq).
 
 ### E. Remaining limitations
 - LLM-wording variance: live runs have needed the catalog-value fallback for 0 to 3 of 5 answers; the strict verifier trades prose quality for traceability.
