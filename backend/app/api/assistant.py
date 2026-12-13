@@ -15,6 +15,7 @@ from app.core.db import data_dir
 from app.core.errors import ApiError
 from app.schemas.assistant import AssistantStatus, ChatRequest, ChatResponse
 from app.services.assistant.service import chat as run_chat
+from app.services import analytics
 from app.services.accounts import AssistantSettings, organization
 from app.services.tenancy import Tenant
 from app.services.llm import LLM, LLMError, NullLLM
@@ -61,8 +62,11 @@ def chat(body: ChatRequest, tenant: Tenant = Depends(get_tenant), llm: LLM = Dep
     if not _SLOTS.acquire(blocking=False):
         raise _BUSY
     try:
-        return run_chat(tenant.catalog, llm, body, datasheet_dir=tenant.datasheet_dir, assistant=assistant)
+        res = run_chat(tenant.catalog, llm, body, datasheet_dir=tenant.datasheet_dir, assistant=assistant)
+        analytics.record_chat(tenant.org_id, body.message, res)
+        return res
     except LLMError as e:
+        analytics.record(tenant.org_id, "chat_error", code=_llm_api_error(e).code, question=body.message)
         raise _llm_api_error(e) from e
     finally:
         _SLOTS.release()
@@ -105,12 +109,15 @@ def chat_stream(body: ChatRequest, tenant: Tenant = Depends(get_tenant), llm: LL
         try:
             res = run_chat(tenant.catalog, llm, body, datasheet_dir=tenant.datasheet_dir, assistant=assistant,
                            on_stage=lambda s, st, d: q.put(("stage", {"stage": s, "status": st, "detail": d})))
+            analytics.record_chat(tenant.org_id, body.message, res)
             q.put(("result", res.model_dump(mode="json")))
         except LLMError as e:
             ae = _llm_api_error(e)
+            analytics.record(tenant.org_id, "chat_error", code=ae.code, question=body.message)
             q.put(("error", {"status": ae.status, "error": {"code": ae.code, "message": ae.message, "details": ae.details}}))
         except Exception:  # never leave the client hanging, and never swallow the cause silently
             log.exception("assistant stream failed")
+            analytics.record(tenant.org_id, "chat_error", code="INTERNAL_ERROR", question=body.message)
             q.put(("error", {"status": 500, "error": {"code": "INTERNAL_ERROR", "message": "The assistant failed unexpectedly."}}))
         finally:
             _SLOTS.release()

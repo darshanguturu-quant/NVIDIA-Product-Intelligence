@@ -24,6 +24,9 @@ CREATE TABLE IF NOT EXISTS document_versions (
   status TEXT NOT NULL CHECK (status IN ('queued','processing','extracted','failed')), problems TEXT NOT NULL DEFAULT '[]',
   title TEXT, spec_count INTEGER, flag_count INTEGER, pages INTEGER, sha256 TEXT NOT NULL, uploaded_by TEXT,
   created_at TEXT NOT NULL, processed_at TEXT, UNIQUE (document_id, version));
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY, org_id TEXT NOT NULL, ts TEXT NOT NULL, kind TEXT NOT NULL, data TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS events_org_ts ON events (org_id, ts);
 """
 _ready: set[Path] = set()
 

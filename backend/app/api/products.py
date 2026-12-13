@@ -6,11 +6,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import FileResponse
 
-from app.api.deps import get_catalog, get_datasheet_dir, require_product
+from app.api.deps import Principal, get_catalog, get_datasheet_dir, get_principal, require_product
 from app.core.errors import ApiError
 from app.schemas.common import FlagOut, SpecOut
 from app.schemas.query import ProductQuery
 from app.schemas.results import ProductDetail, ProductList, SourcesResponse
+from app.services import analytics
 from app.services import presenters as pr
 from app.services.catalog import Catalog
 from app.services.listing import run_query
@@ -27,8 +28,10 @@ def list_products(query: Annotated[ProductQuery, Query()], catalog: Catalog = De
 
 
 @router.get("/products/{product_id}", response_model=ProductDetail, summary="Full product detail")
-def get_product(product_id: str, catalog: Catalog = Depends(get_catalog)):
-    return pr.detail(require_product(catalog, product_id))
+def get_product(product_id: str, catalog: Catalog = Depends(get_catalog), p: Principal = Depends(get_principal)):
+    product = require_product(catalog, product_id)
+    analytics.record(p.org_id, "product_view", products=[product_id])
+    return pr.detail(product)
 
 
 @router.get("/products/{product_id}/sources", response_model=SourcesResponse,

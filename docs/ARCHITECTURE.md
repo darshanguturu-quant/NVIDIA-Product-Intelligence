@@ -133,6 +133,17 @@ stateDiagram-v2
   table per page). Other layouts appear as extraction failures; supporting one needs a new extractor.
 - Background processing is in-process; a server restart leaves a job `processing` until it is reprocessed.
 
+## Analytics
+
+Routes record events (`chat`, `chat_error`, `search`, `compare`, `recommend`, `product_view`) into the
+`events` table with the caller's organization. `GET /api/admin/analytics` aggregates **only those events**
+plus the organization's catalog: activity, referenced products, repeated questions, unanswered questions,
+latency percentiles, model calls, tokens and errors, and catalog completeness. A new organization shows empty
+states. Events are deleted after `ANALYTICS_RETENTION_DAYS` (90) when analytics are read.
+
+Question text is stored by default and may contain customer information; set
+`ANALYTICS_STORE_QUESTIONS=false` to store none, or `ANALYTICS_ENABLED=false` to record nothing.
+
 ## Model providers
 `app/services/llm.py` defines the `LLM` protocol and a `PROVIDERS` registry selected by `LLM_PROVIDER`.
 Only `groq` is registered. Adapters raise `LLMError` (never invent an answer) and report token counts with
@@ -152,11 +163,11 @@ Calls and time are measured by the `MeteredLLM` wrapper. Token counts come from 
 | Search | Keyword AND-match only; no datasheet passage search | Addressed by hybrid search |
 | Prompts | "NVIDIA Jetson/IGX" hardcoded | Open |
 | Observability | No latency or token capture | Addressed |
-| Observability | No request history | Open |
+| Observability | No request history | Addressed |
 | Ingestion | Expects one `Spec type / Attribute / Value` table per page; other layouts fail loudly | Constraint |
 | Ingestion | Spec ids are positional and change on rebuild | Constraint: version whole catalog snapshots |
 | Verifier | Comparative wording is not checked; Unicode minus handling | Deferred |
 
 ## Not implemented
-Analytics, NVIDIA NIM
+NVIDIA NIM
 adapter, digital twin. NVIDIA NeMo, Triton and Omniverse are not integrated.

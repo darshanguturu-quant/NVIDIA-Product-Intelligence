@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     session_secret: SecretStr | None = None                  # generated into app_data_dir when unset
     session_ttl_hours: int = 12
     cookie_secure: bool = False                              # set true behind HTTPS
+    analytics_enabled: bool = True
+    analytics_store_questions: bool = True    # question text may contain customer information
+    analytics_retention_days: int = 90
     default_org: str = "nvidia"
     default_org_name: str = "NVIDIA Marketplace"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
