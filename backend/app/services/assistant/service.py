@@ -11,6 +11,7 @@ from app.services import presenters as pr
 from app.services.assistant import answer as ans
 from app.services.assistant.confidence import assess
 from app.services.assistant.followups import suggest, with_context
+from app.services.assistant.requirements import requirement_evidence
 from app.services.assistant.router import classify, compatibility_evidence, retrieval_evidence
 from app.services.assistant.tools import gather
 from app.services.assistant.understand import understand
@@ -70,6 +71,20 @@ def _pipeline(catalog: Catalog, llm: LLM, req: ChatRequest, on_stage: Stage | No
     history, dropped = sanitize_history(req.history)
     if dropped:
         req = req.model_copy(update={"history": history})
+    found = requirement_evidence(catalog, req.message, req.history)
+    if found is not None:
+        ev, text, understanding = found
+        emit("retrieve", "start", "Checking each requirement against the catalog")
+        emit("retrieve", "done", f"{len(ev.facts)} catalog facts")
+        base = dict(understanding=understanding, model=llm.model)
+        trace = ["route: requirements (no model call)"]
+        if ev.direct_reply is not None:
+            return _deterministic(catalog, ev, "requirements", trace, base)
+        final, cites, limits = ans.compose(text, ev)
+        by_name = {p.name: p.product_id for p in ev.products}
+        return ChatResponse(answer=final, intent=ev.intent, products=[pr.summary(p) for p in ev.products], route="requirements",
+                            product_statuses={by_name[n]: s for n, s in ev.statuses.items()}, sources=cites, limitations=limits,
+                            grounding=Grounding(status="deterministic", checks=["built_from_catalog_values"]), trace=trace, **base)
     if classify(req.message) == "compatibility":
         ev = compatibility_evidence(catalog, req.message)
         if ev is not None:

@@ -19,18 +19,38 @@ def _phrases(p: Product) -> list[str]:
     return out
 
 
-def find_mentions(catalog: Catalog, text: str) -> list[list[Product]]:
-    """Each element is the candidate set for one mention (len 1 = unambiguous), in order of appearance."""
+def find_mention_spans(catalog: Catalog, text: str) -> list[tuple[str, list[Product]]]:
+    """(matched phrase, candidates) in order of appearance. One candidate means unambiguous."""
     hay = f" {_norm(text)} "
     owners: dict[str, list[Product]] = {}
     for p in catalog.products.values():
         for ph in set(_phrases(p)):
             owners.setdefault(ph, []).append(p)
-    out: list[tuple[int, list[Product]]] = []
+    out: list[tuple[int, str, list[Product]]] = []
     for ph in sorted(owners, key=len, reverse=True):
-        m = re.search(rf"(?<![a-z0-9]){re.escape(ph)}(?![a-z0-9])", hay)
-        if m:
+        while m := re.search(rf"(?<![a-z0-9]){re.escape(ph)}(?![a-z0-9])", hay):
             exact = [p for p in owners[ph] if _norm(p.name) == ph]
-            out.append((m.start(), exact or owners[ph]))
+            out.append((m.start(), ph, exact or owners[ph]))
             hay = hay[:m.start()] + "#" * len(ph) + hay[m.end():]
-    return [c for _, c in sorted(out, key=lambda t: t[0])]
+    return [(ph, c) for _, ph, c in sorted(out, key=lambda t: t[0])]
+
+
+def find_mentions(catalog: Catalog, text: str) -> list[list[Product]]:
+    """Each element is the candidate set for one mention, in order of appearance."""
+    out: list[list[Product]] = []
+    for _, candidates in find_mention_spans(catalog, text):
+        if candidates not in out:
+            out.append(candidates)
+    return out
+
+
+def wrong_variant(after: str, candidates: list[Product]) -> tuple[str, str] | None:
+    """A capacity or variant written right after a name that the product doesn't have ("Orin NX 8GB" when only 16GB
+    exists, "TX2 NX" when only TX2 exists) names a different product: never substitute it. Returns (text, variant)."""
+    m = re.match(r"\s*(?:(\d+)\s*(gb|tb)\b(?!\s*(?:of\s+)?(?:memory|ram))|(nx|super|lite)\b)", after, re.I)
+    if not m:
+        return None
+    variant = m[3] or f"{m[1]}{m[2]}"
+    if any(variant.lower() in _norm(p.name).split() for p in candidates):
+        return None
+    return m[0], variant

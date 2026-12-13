@@ -7,7 +7,8 @@ from app.schemas.assistant import Clarification, ClarificationOption
 from app.services.assistant.tools import Evidence
 from app.services.catalog import Catalog
 from app.services.compatibility import VERDICT_TEXT, module_pair, systems_for
-from app.services.mentions import find_mentions
+from app.services.assistant.resolve import _norm
+from app.services.mentions import find_mention_spans, find_mentions, wrong_variant
 from app.services.retrieval.index import SearchIndex
 
 _COMPAT = re.compile(r"\bcompatib\w*|\b(?:built|based) on\b|\bfits? (?:in|into|with)\b|\bworks? with (?:the )?(?:jetson|igx)\b|"
@@ -24,6 +25,14 @@ def compatibility_evidence(catalog: Catalog, message: str) -> Evidence | None:
     if not mentions:
         return None
     ev = Evidence("compatibility")
+    hay = _norm(message)
+    for phrase, cands in find_mention_spans(catalog, message):       # "Orin NX 8GB" must not be answered as 16GB
+        other = wrong_variant(hay.partition(phrase)[2], cands)
+        if other:
+            ev.clarification = Clarification(question=f"'{phrase} {other[1].upper()}' is not in the catalog. Did you mean {cands[0].name}?",
+                                             options=[ClarificationOption(product_id=c.product_id, name=c.name) for c in cands[:6]])
+            ev.direct_reply = ev.clarification.question
+            return ev
     for cands in mentions:
         if len(cands) > 1:
             ev.clarification = Clarification(question="That name matches several catalog products. Which one do you mean?",

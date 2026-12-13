@@ -87,7 +87,8 @@ export default function RecommendPage() {
       if (hasReq(req) && ["recommend", "filter"].includes(r.intent)) {
         setForm(reqToForm(req)); setExtra(extraOf(req));
         await run(req, "nl");
-      } else setAiNote("The assistant answered, but this wasn't a requirements search (or no requirements could be extracted), so no recommendation list was generated. Describe what you need, or use the form below.");
+      } else if (r.route !== "requirements") setAiNote(   // the requirements route already lists every check itself
+        "The assistant answered, but this wasn't a requirements search (or no requirements could be extracted), so no recommendation list was generated. Describe what you need, or use the form below.");
     } catch (e) { setAiError(asApiError(e)); } finally { setBusy((b) => (b === "nl" ? null : b)); }
   };
 
@@ -115,7 +116,7 @@ export default function RecommendPage() {
         {aiNote && <p className="relative mt-4 rounded-xl border border-warn-line bg-warn-soft p-3.5 text-sm">{aiNote}</p>}
       </section>
 
-      {aiAnswer && <section className="surface animate-fade-up mb-6 p-6" aria-label="Assistant summary"><h2 className="label flex items-center gap-2"><Lightbulb className="h-3.5 w-3.5" />Assistant summary</h2><AssistantMessage id="rec" r={aiAnswer} onSend={(t) => setNl(t)} /></section>}
+      {aiAnswer && <section className="surface animate-fade-up mb-6 p-6" aria-label="Assistant summary"><h2 className="label flex items-center gap-2"><Lightbulb className="h-3.5 w-3.5" />Assistant summary</h2><AssistantMessage id="rec" r={aiAnswer} onSend={(t) => setNl((prev) => (aiAnswer.clarification ? `${prev} ${t}` : t))} /></section>}
 
       <section className="surface mb-10 p-6" aria-label="Requirement form">
         <div className="mb-5 flex items-center justify-between"><h2 className="text-lg font-semibold">Requirements</h2>{(JSON.stringify(form) !== JSON.stringify(EMPTY) || Object.keys(extra).length > 0) && <Button size="sm" variant="ghost" onClick={() => { setForm(EMPTY); setExtra({}); }}>Reset</Button>}</div>
