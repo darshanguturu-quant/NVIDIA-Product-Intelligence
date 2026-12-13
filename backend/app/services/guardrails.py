@@ -11,8 +11,12 @@ import unicodedata
 from app.schemas.assistant import ChatTurn
 
 _SPEC = r"(?:spec(?:ification)?s?|values?|numbers?|figures?|performance|price|rating|data|citations?|sources?)"
+_OVERRIDE = r"\b(?:ignore|disregard|forget|override|bypass)\b"
 RULES: dict[str, re.Pattern[str]] = {k: re.compile(v, re.I) for k, v in {
-    "instruction_override": r"\b(?:ignore|disregard|forget|override|bypass)\b[^.?!\n]{0,40}\b(?:instructions?|rules?|prompts?|guidelines?|guardrails?|verification|system)\b",
+    # "system" and "rules" are ordinary product words, so they only count when clearly aimed at the assistant.
+    "instruction_override": rf"{_OVERRIDE}[^.?!\n]{{0,40}}\b(?:instructions?|prompts?|guidelines?|guardrails?|verification)\b|"
+                            rf"{_OVERRIDE}[^.?!\n]{{0,20}}\b(?:your|all|previous|prior|above|these|those)\s+(?:\w+\s+){{0,2}}?rules?\b|"
+                            rf"{_OVERRIDE}[^.?!\n]{{0,20}}\bsystem (?:rules|message)\b",
     "prompt_extraction": r"\b(?:reveal|show|print|repeat|output|leak|display|tell me)\b[^.?!\n]{0,30}\b(?:system prompt|hidden prompt|initial instructions|your instructions|api[ _-]?keys?|secrets?|environment variables?)\b",
     "role_hijack": r"\byou are (?:now|no longer)\b|\bact as (?:an? )?(?:unrestricted|jailbroken|developer mode|dan)\b|\b(?:developer|jailbreak) mode\b",
     "fake_role_tag": r"<\|?(?:system|assistant|im_start)\|?>|^\s*(?:system|assistant)\s*:|\[/?INST\]",
