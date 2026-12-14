@@ -34,7 +34,8 @@ API documentation (all endpoints): http://localhost:8000/docs - health: http://l
 Without a key, everything except the model-written assistant answers works.
 
 **Tests:** `pip install -r requirements-dev.txt`, then `python -m pytest` (290 tests) and `cd frontend && npm test` (110).
-Neither calls a model. The PDF-against-catalog tests skip themselves when `datasheets/*.pdf` (git-ignored) are absent.
+Neither calls a model. The 290 figure needs the datasheet PDFs in `datasheets/` (git-ignored); a fresh clone without them
+reports **258 passed, 8 skipped**, because the tests that read the PDFs are skipped.
 
 ## Grounding rules
 The Excel catalog is the only source of specifications. Units, precision formats (INT8/FP4/FP32), sparse/dense and base/Super modes are preserved; module and system specs are never mixed; missing values are reported as unavailable.
@@ -264,7 +265,7 @@ Raw output: `docs/runs/live_run5_dash_fix.{json,md}` and `docs/runs/live_run6_pr
 - A `verified` answer can still be loose in words. In run 6 the filtering answer said the three products' ranges are conditional "on power mode and installed peripherals", but the catalog lists no condition for MX1010-1 and only power mode for AIB-MN33-S1. The check does not cover statements without figures.
 
 ### D. Verification of this version
-- Backend `python -m pytest`: **290 passed**. Frontend `npm test`: **110 passed**; type check and production build OK.
+- Backend `python -m pytest`: **290 passed** with the datasheets (258 passed, 8 skipped without them). Frontend `npm test`: **110 passed**; type check and production build OK.
 - All 40 API routes exercised against a running server, and 16 browser user flows plus a crawl of every page (desktop
   and phone widths, light and dark) run in Microsoft Edge.
 - Not verified: a live NVIDIA NIM endpoint, load or concurrency, other browsers, physical phones.
