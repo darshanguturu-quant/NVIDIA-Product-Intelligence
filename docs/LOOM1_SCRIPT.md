@@ -2,9 +2,9 @@
 
 **Audience:** the Rapidflare team.
 
-**Two lengths in one script.** The brief asks for about 5 minutes.
-- Read only the **★** parts: about 5 and a half minutes. **Use this for your submission.**
-- Read ★ and ➕ parts: about 9 and a half minutes, if you want to explain everything.
+**Two lengths in one script.**
+- The **★** parts alone: about 5 and a half minutes.
+- ★ and ➕ parts: about 9 and a half minutes.
 
 **Show** = what is on screen. **Say** = read aloud.
 
@@ -112,7 +112,7 @@ catalog or the new one, never half. They can roll back. Analytics show what cust
 
 **Show:** terminal with test results, then tab **PLANNED integrations**.
 
-**Say:** "285 backend tests and 109 frontend tests pass. An offline evaluation checks retrieval, citations and the
+**Say:** "290 backend tests and 110 frontend tests pass. An offline evaluation checks retrieval, citations and the
 verifier; it does not grade the model. There's an NVIDIA NIM adapter, tested only against a mock. NeMo, Triton and
 Omniverse are not integrated, and the diagrams say so."
 
@@ -126,7 +126,7 @@ are regexes written for these documents. I'd add a profile per layout.
 **Catalog:** good for code, poor for a human. I'd add a wide sheet with key specs as typed columns. Spec ids are
 positional, so they change on rebuild.
 
-**Agent:** some model answers took about 45 seconds in testing, and the free tier rate-limits. Some fail verification
+**Agent:** the free model tier rate-limits after a few questions. Some fail verification
 and come out plainer. And it checks numbers, not phrasing: once it said one module had 'less performance' when the two
 figures weren't comparable."
 

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Badge, Button, ErrorBanner, Skeleton } from "@/components/ui";
 import { useAsync } from "@/hooks/useAsync";
+import { useMe } from "@/hooks/useAuth";
+import { localTime } from "@/lib/time";
 import { api, asApiError, type ApiError } from "@/services/api";
 import type { DocumentVersion, PublishResult } from "@/types/api";
 
@@ -12,6 +14,7 @@ export default function DocumentsPanel() {
   const [error, setError] = useState<ApiError | null>(null);
   const [preview, setPreview] = useState<PublishResult | null>(null);
   const [message, setMessage] = useState("");
+  const hasRepositoryCatalog = useMe()?.is_default_org === true;
   const pending = docs.data?.some((d) => d.versions.some((v) => v.status === "queued" || v.status === "processing")) ?? false;
   useEffect(() => { if (!pending) return; const t = setInterval(docs.reload, 1500); return () => clearInterval(t); }, [pending, docs.reload]);
 
@@ -76,7 +79,11 @@ export default function DocumentsPanel() {
       {!!snaps.data?.length && (
         <section className="surface p-4 text-sm" aria-label="Published versions">
           <h3 className="mb-2 text-sm">Published catalog versions</h3>
-          <ul className="divide-y divide-line">{snaps.data.map((s) => <li key={s.name} className="flex items-center justify-between gap-3 py-1.5"><span className="num text-xs">{s.created_at.slice(0, 16).replace("T", " ")} · {s.products} products</span>{s.active ? <Badge tone="green">active</Badge> : <Button size="sm" onClick={() => act(() => api.admin.activate(s.name))}>Activate</Button>}</li>)}</ul>
+          <ul className="divide-y divide-line">{snaps.data.map((s) => <li key={s.name} className="flex items-center justify-between gap-3 py-1.5"><span className="num text-xs">{localTime(s.created_at)} · {s.products} products</span>{s.active ? <Badge tone="green">active</Badge> : <Button size="sm" onClick={() => act(() => api.admin.activate(s.name))}>Activate</Button>}</li>)}
+            {hasRepositoryCatalog && (
+              <li className="flex items-center justify-between gap-3 py-1.5"><span className="text-xs">Original repository catalog</span>{snaps.data.some((s) => s.active) ? <Button size="sm" onClick={() => act(() => api.admin.activate("builtin"))}>Activate</Button> : <Badge tone="green">active</Badge>}</li>
+            )}
+          </ul>
         </section>
       )}
     </div>

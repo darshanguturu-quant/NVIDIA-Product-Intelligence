@@ -20,10 +20,13 @@ Detail, compare, recommend and assistant figures include writing an analytics ev
 **Semantic search (optional, one manual run, CPU):** model load 47 s cold and first search with embedding 10 s;
 later searches about 50 ms. This is why warm-up runs in the background and search stays keyword-only meanwhile.
 
+**Connection delay (fixed).** On a network where IPv6 does not work, the first model call waited about 42 s; provider
+connections now try IPv4 first. Observed afterwards on the same machine: 0.2 to 4.3 s per question, excluding rate-limit waits.
+
 **Model-backed answers** are dominated by the provider. The last recorded live timings are in the README; they
 predate these platform changes.
 
-**Frontend build:** main bundle 319 KB (97 KB gzipped), up from 290 KB. Admin, architecture (Mermaid) and 3D code
+**Frontend build:** main bundle 320 KB (98 KB gzipped), up from 290 KB. Admin, architecture (Mermaid) and 3D code
 load only on their own pages.
 
 **Scale limits to address first:** catalogs are held in memory per organization; search scores every passage

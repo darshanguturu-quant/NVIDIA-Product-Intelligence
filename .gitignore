@@ -25,7 +25,7 @@ datasheets/*.pdf
 # Build / temp / IDE
 *.log
 *.tmp
-~$*.xlsx
+~$*
 .vscode/
 .idea/
 .DS_Store
@@ -33,3 +33,15 @@ Thumbs.db
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Local databases and secrets created at run time (also if APP_DATA_DIR is moved)
+*.db
+*.sqlite
+*.sqlite3
+.session_secret
+
+# Coverage and tool caches
+coverage/
+htmlcov/
+.coverage
+.vite/

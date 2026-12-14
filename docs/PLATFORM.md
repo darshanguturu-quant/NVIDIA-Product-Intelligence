@@ -2,7 +2,7 @@
 
 The assistant and catalog basics are in the [README](../README.md). This file covers the platform features.
 Design and diagrams: [ARCHITECTURE.md](ARCHITECTURE.md) · NVIDIA status: [NVIDIA.md](NVIDIA.md) ·
-Measurements: [PERFORMANCE.md](PERFORMANCE.md) · Presentation: [LOOM_WALKTHROUGH.md](LOOM_WALKTHROUGH.md).
+Measurements: [PERFORMANCE.md](PERFORMANCE.md) · Presentation: [LOOM1_SCRIPT.md](LOOM1_SCRIPT.md).
 
 ## Run
 
@@ -54,7 +54,7 @@ Set `AUTH_MODE=required` to require sign-in for everything, and `COOKIE_SECURE=t
 | Guardrails | Implemented, rule-based |
 | Evaluation | Offline run implemented; **no live model evaluation has been run** |
 | Organizations, roles, documents, analytics | Implemented and tested |
-| Groq | Existing provider; one live question was run through the new pipeline on 2026-12-14, automated tests use mocks |
+| Groq | Implemented; live questions run through this pipeline on 2026-12-14 (see the demo pack), automated tests use mocks |
 | NVIDIA NIM | Implemented, **mock-tested only** |
 | Digital twin | Browser simulation, **not Omniverse** |
 | NeMo, Triton | **Not implemented** |
@@ -67,5 +67,5 @@ Set `AUTH_MODE=required` to require sign-in for everything, and `COOKIE_SECURE=t
 - Anonymous visitors in `open` mode can use the assistant and so consume model quota.
 - No password reset, SSO, MFA, audit log, or per-organization quotas. SQLite, single server.
 - Put a reverse proxy in front with a request body limit; old catalog snapshots are never pruned.
-- `npm audit` reports issues in the existing `vite`, `vitest` and `react-router` versions (and a low-severity one
-  in KaTeX via `mermaid`). Upgrading them is a separate, possibly breaking, change.
+- `npm audit` reports 10 advisories (2 low, 4 moderate, 2 high, 2 critical, on 2026-12-14) in `react-router`, KaTeX
+  (via `mermaid`) and the Vite/Vitest development tools. Fixing them needs major upgrades, which have not been done.

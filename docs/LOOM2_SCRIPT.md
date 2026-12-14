@@ -12,9 +12,8 @@ minus twenty degrees. What do I buy?"* Every screen helps answer it.
 4. **Comparison** button (top right) → **Clear all**.
 5. Open a **private window** on `http://localhost:5173/login` (signed out). You show sign-up from there.
 6. Start on the home page, scrolled to the top.
-7. Practise once with a timer. Speak slowly on the opening; move quickly after it.
 
-**Two queries answer instantly (2 and 3). Two can take about 45 seconds (1 and 4): pause Loom while they load.**
+**Queries 2 and 3 use no model and answer instantly. Queries 1 and 4 call the model, usually a few seconds. On a free Groq key, leave a minute between model questions.**
 
 ---
 
@@ -32,7 +31,7 @@ minus twenty degrees. What do I buy?"* Every screen helps answer it.
 | Point / Do | Say |
 |---|---|
 | Click **Ask the AI assistant**. Sweep over the starter questions. | "Customers don't need your filter names. They just ask." |
-| **Query 1** (below). Pause Loom. | "First, that power question." |
+| **Query 1** (below). | "First, that power question." |
 | Point at both figures, then the yellow **Limitations** box. | "Base and Super, both, and it warns that the summary line quotes only one." |
 | Click the source chip **p.1**. PDF opens. Close it. | "One click to the page. Don't trust it, check it." |
 | **Query 2** (instant). | "Now the hard one, from a real design." |
@@ -40,7 +39,7 @@ minus twenty degrees. What do I buy?"* Every screen helps answer it.
 | Point: **Low confidence** badge → **How this was answered** → a follow-up chip → left sidebar. | "It tells you how sure it is and how it got there, suggests the next question, and keeps the conversation." |
 | **Query 3** (instant). | "Will an Orin NX fit that box?" |
 | Point at the answer. | "The datasheet doesn't say so. So neither do we." |
-| **Query 4**. Pause Loom. | "And the trap every chatbot falls into: price." |
+| **Query 4**. | "And the trap every chatbot falls into: price." |
 | Point at "does not provide a price". | "No price in your datasheets, so no invented price." |
 
 ## Scene 3 · Or explore it yourself (1:55–3:05)
@@ -84,8 +83,6 @@ your numbers, the page, and an honest 'the datasheet doesn't say'.
 Give us the twenty questions your engineers are most tired of. In two weeks we'll show you which ones they never have
 to type again."
 
-*Stop talking. Smile. Stop recording.*
-
 ---
 
 ## Queries to copy
@@ -95,9 +92,7 @@ to type again."
 3. `Is the EAC-2100 compatible with Jetson Orin NX?`
 4. `What is the price of Jetson AGX Orin 64GB?`
 
-## Watch out
+## Notes
 
-- **Admin analytics shows "Median answer time 43.5 s".** Do not point at it, and scroll past the top tiles quickly.
-  If asked: the model service was slow in testing; searches and requirement checks answer instantly.
-- **Running long?** Cut Architecture and dark mode first, then Discover.
+- **Admin analytics** shows only what this installation has recorded, so numbers depend on what you have asked.
 - **Rate limit message?** Wait for the countdown. Queries 2 and 3 use no model and still work.

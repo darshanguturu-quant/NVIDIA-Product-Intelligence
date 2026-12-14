@@ -54,6 +54,22 @@ describe("platform pages", () => {
     expect(within(region).getByRole("status")).toHaveTextContent("Does not verify carrier pinout");
   });
 
+  it("the default organization can go back to the repository catalog after publishing", async () => {
+    const fetchMock = mockFetch({
+      "GET /api/auth/me": { ...ADMIN, is_default_org: true },
+      "GET /api/admin/analytics": ANALYTICS,
+      "GET /api/admin/documents": [],
+      "GET /api/admin/catalog/snapshots": [{ name: "20260101T000000-abc", active: true, products: 1, created_at: "2026-01-01T00:00:00+00:00" }],
+      "POST /api/admin/catalog/snapshots/builtin/activate": { active: "builtin" },
+    });
+    renderApp(<AuthProvider><AdminPage /></AuthProvider>);
+    await userEvent.click(await screen.findByRole("tab", { name: "Documents" }));
+    const versions = await screen.findByRole("region", { name: "Published versions" });
+    expect(versions).toHaveTextContent("Original repository catalog");
+    await userEvent.click(within(versions).getByRole("button", { name: "Activate" }));
+    expect(fetchMock.last("/snapshots/builtin/activate")?.method).toBe("POST");
+  });
+
   it("admin page asks anonymous visitors to sign in", async () => {
     mockFetch({ "GET /api/auth/me": { ...ADMIN, authenticated: false, role: "customer" } });
     renderApp(<AuthProvider><AdminPage /></AuthProvider>);

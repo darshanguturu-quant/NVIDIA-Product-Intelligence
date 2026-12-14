@@ -45,7 +45,6 @@
   .label { @apply mb-1.5 block text-2xs font-semibold uppercase tracking-[0.08em] text-subtle; }
   .num { @apply font-mono tabular-nums tracking-tight; }
   .eyebrow { @apply text-2xs font-semibold uppercase tracking-[0.14em] text-accent-strong; }
-  .hairline { @apply border-t border-line; }
   .text-gradient { background: linear-gradient(120deg, rgb(var(--fg)) 30%, rgb(var(--accent-strong)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .grid-bg {
     background-image: linear-gradient(rgb(var(--line) / .55) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .55) 1px, transparent 1px);

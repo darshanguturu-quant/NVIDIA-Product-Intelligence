@@ -1,4 +1,4 @@
-import type { Category, CriterionStatus, FigureOut, Recommendation } from "@/types/api";
+import type { Category, FigureOut, Recommendation } from "@/types/api";
 
 export const CATEGORY_LABEL: Record<string, string> = {
   module: "Module", developer_kit: "Developer kit", board_kit: "Board kit", system: "Complete system", unknown: "Unclassified",
@@ -12,12 +12,10 @@ export const CATEGORIES: Category[] = ["module", "developer_kit", "board_kit", "
 export const METRIC_LABEL: Record<string, string> = {
   AI_TOPS: "AI performance (TOPS)", FP4_TFLOPS: "FP4 AI performance (TFLOPS)", FP32_TFLOPS: "FP32 performance (TFLOPS)",
 };
-export const METRIC_SHORT: Record<string, string> = { AI_TOPS: "TOPS", FP4_TFLOPS: "FP4 TFLOPS", FP32_TFLOPS: "FP32 TFLOPS" };
 
 export const FIT_LABEL: Record<Recommendation["fit"], string> = {
   FULL_MATCH: "Confirmed match", MATCH_PENDING_VERIFICATION: "Needs verification", PARTIAL_MATCH: "Partial match",
 };
-export const STATUS_LABEL: Record<CriterionStatus, string> = { MET: "Confirmed", UNVERIFIED: "Unverified", NOT_MET: "Not met" };
 
 /** Qualifiers exactly as the datasheet states them; unknown basis is shown, never hidden. */
 export function basisChips(f: FigureOut): { text: string; warn?: boolean }[] {

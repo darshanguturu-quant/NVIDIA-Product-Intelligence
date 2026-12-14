@@ -3,13 +3,14 @@ import { useAsync } from "@/hooks/useAsync";
 import { api } from "@/services/api";
 import type { EvaluationReport } from "@/types/api";
 import { Tile } from "./AnalyticsPanel";
+import { localTime } from "@/lib/time";
 
 const pct = (v: number | null) => (v === null ? "—" : `${(v * 100).toFixed(1)}%`);
 
 function Report({ r }: { r: EvaluationReport }) {
   return (
     <section className="space-y-3" aria-label={`${r.mode} evaluation`}>
-      <h3 className="text-sm">{r.mode === "live" ? `Live evaluation (${r.model})` : "Offline evaluation"} <span className="font-normal text-subtle">· {r.generated_at.slice(0, 16).replace("T", " ")}</span></h3>
+      <h3 className="text-sm">{r.mode === "live" ? `Live evaluation (${r.model})` : "Offline evaluation"} <span className="font-normal text-subtle">· {localTime(r.generated_at)}</span></h3>
       <p className="rounded-xl border border-line bg-sunken p-3 text-xs text-muted">{r.scope}</p>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Tile label="Answer accuracy" value={pct(r.answers.answer_accuracy)} /><Tile label="Citation correctness" value={pct(r.answers.citation_correctness)} />

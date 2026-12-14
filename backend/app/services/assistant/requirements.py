@@ -13,7 +13,6 @@ from pydantic import ValidationError
 from app.models.domain import Product
 from app.schemas.assistant import Clarification, ClarificationOption, ChatTurn
 from app.schemas.query import QuerySpec
-from app.services.assistant.resolve import _norm
 from app.services.assistant.tools import Evidence
 from app.services.catalog import Catalog
 from app.services.compatibility import VERDICT_TEXT, module_pair

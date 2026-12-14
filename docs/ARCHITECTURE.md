@@ -1,7 +1,7 @@
 # Architecture
 
 How the platform works, traced from the code. Anything listed as a limitation or "not implemented" is not in the
-product. The diagrams below are generated from [diagrams/](diagrams/README.md): edit those files, not this copy. Related: [PLATFORM.md](PLATFORM.md) (setup) · [LOOM_WALKTHROUGH.md](LOOM_WALKTHROUGH.md) (presentation
+product. The diagrams below are generated from [diagrams/](diagrams/README.md): edit those files, not this copy. Related: [PLATFORM.md](PLATFORM.md) (setup) · [LOOM1_SCRIPT.md](LOOM1_SCRIPT.md) (presentation
 script) · [NVIDIA.md](NVIDIA.md) · [PERFORMANCE.md](PERFORMANCE.md) · [README](../README.md).
 
 **Three ideas explain most of the design**
